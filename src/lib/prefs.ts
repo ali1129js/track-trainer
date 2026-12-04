@@ -1,0 +1,59 @@
+import { z } from "zod";
+
+export const SCHEMES = ["light", "dark"] as const;
+export const MOTIONS = ["static", "animated"] as const;
+export const THEMES = ["clay", "nordic", "gloss", "neon"] as const;
+
+export const SchemeSchema = z.enum(SCHEMES);
+export const MotionSchema = z.enum(MOTIONS);
+export const ThemeSchema = z.enum(THEMES);
+
+export type Scheme = z.infer<typeof SchemeSchema>;
+export type Motion = z.infer<typeof MotionSchema>;
+export type Theme = z.infer<typeof ThemeSchema>;
+
+/** Gloss is the default (in dark). Change this one line to switch. */
+export const DEFAULT_THEME: Theme = "gloss";
+/** First-time visitors get dark. The operating system is not followed. */
+export const DEFAULT_SCHEME: Scheme = "dark";
+
+export const THEME_LABELS: Readonly<Record<Theme, string>> = {
+  clay: "Clay",
+  nordic: "Nordic",
+  gloss: "Gloss",
+  neon: "Neon (optional)",
+};
+
+export const SCHEME_KEY = "track-trainer.scheme";
+export const MOTION_KEY = "track-trainer.motion";
+export const THEME_KEY = "track-trainer.theme";
+
+/** Reads a saved choice and validates it. Anything unknown or unreadable falls back. */
+function read<T>(key: string, schema: z.ZodType<T>, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const parsed = schema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function write(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage can be blocked (private mode); the choice then only lasts for this visit.
+  }
+}
+
+export const loadScheme = (fallback: Scheme = DEFAULT_SCHEME): Scheme =>
+  read(SCHEME_KEY, SchemeSchema, fallback);
+export const loadMotion = (): Motion => read(MOTION_KEY, MotionSchema, "static");
+export const loadTheme = (fallback: Theme = DEFAULT_THEME): Theme =>
+  read(THEME_KEY, ThemeSchema, fallback);
+
+export const saveScheme = (scheme: Scheme): void => write(SCHEME_KEY, scheme);
+export const saveMotion = (motion: Motion): void => write(MOTION_KEY, motion);
+export const saveTheme = (theme: Theme): void => write(THEME_KEY, theme);

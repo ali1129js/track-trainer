@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "region": "German and Brandenburg woods",
+  "measurementNote": "Print width is a range, not a single number. It changes with age, sex, gait and how soft the ground is. The German official wolf figures from the DBBW are measured without the claws. The AlwaysTracking 2021 sheet measures including claws (and excluding dewclaws on hooved animals). Both are cited in SOURCES.md. Treat centimetres as a guide you check against the trail, not a verdict.",
+  "animals": [
+    {
+      "id": "domestic-dog",
+      "commonName": "Domestic dog",
+      "germanName": "Haushund",
+      "scientificName": "Canis familiaris",
+      "presence": "Very common on and beside woodland paths in Brandenburg, including dogs walked off the lead. A dog print is the first thing to rule in or out when a large canid track appears.",
+      "toes": { "front": 4, "hind": 4, "lookup": [4], "note": "Four toes show. A dewclaw is usually held off the ground and does not appear in a normal print." },
+      "claws": { "visible": "usually", "note": "Claw marks usually show. They are often blunter than a fox's." },
+      "widthCm": { "min": 3, "max": 12, "typical": "Varies widely by breed. Medium dogs commonly walked in woods are often about 4–9 cm across. Very small or very large breeds fall outside that.", "buckets": ["under-4", "4-to-6", "over-6"] },
+      "gait": {
+        "typical": "pairs",
+        "also": ["groups-of-4", "straight-line"],
+        "note": "A walking or trotting dog usually leaves a staggered double row: left and right prints sit beside the mid-line rather than on one string. The trail often wanders and the gait changes. A gallop leaves groups of four. Few dogs 'schnüren' in a straight line for a long stretch, except sometimes in deep snow."
+      },
+      "fieldClues": [
+        "Four toes with claw marks, often slightly splayed.",
+        "The print is often broader and rounder than a fox's, with a large triangular or heart-shaped pad.",
+        "Size is a poor ID on its own: it overlaps both fox (small breeds) and wolf (large breeds).",
+        "The trail usually meanders. Left and right prints form a staggered pair, not a tight straight line."
+      ],
+      "lookalikeIds": ["grey-wolf", "red-fox"],
+      "caution": "A single large, tidy dog print can look like a wolf. Follow the trail and look at gait, not just one print.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/dog-print.webp",
+          "avif": "images/tracks/dog-print.avif",
+          "commonsTitle": "File:Trittsiegel Hund 1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trittsiegel_Hund_1.jpg",
+          "author": "Sciencia58",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "alt": "A clear domestic dog paw print in damp sand, showing four toes, claw marks and a large pad.",
+          "changes": "Resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": null,
+        "diagramId": "domestic-dog"
+      }
+    },
+    {
+      "id": "red-fox",
+      "commonName": "Red fox",
+      "germanName": "Rotfuchs",
+      "scientificName": "Vulpes vulpes",
+      "presence": "Common in Brandenburg woods, field edges and even village edges. One of the prints you are most likely to meet on a hike.",
+      "toes": { "front": 4, "hind": 4, "lookup": [4], "note": "Four toes show. The fifth toe (dewclaw) does not register." },
+      "claws": { "visible": "usually", "note": "Fine, often fairly sharp claw marks usually show." },
+      "widthCm": { "min": 4, "max": 5, "typical": "Typically about 4–5 cm wide and about 5 cm long (Naturpark Nassau; Kaczensky et al.). AlwaysTracking, measuring including claws, gives a front print of about 4.7 cm wide and 6 cm long.", "buckets": ["4-to-6"] },
+      "gait": {
+        "typical": "straight-line",
+        "also": [],
+        "note": "A fox often 'schnürt': in a trot the hind foot lands in the front print, so the trail looks like a nearly straight line of single prints, like beads on a string. Stride in that trot is often about 70–80 cm."
+      },
+      "fieldClues": [
+        "Four toes with fine claw marks, in a slim oval rather than a round dog-like print.",
+        "The two middle toes sit close and slightly ahead. There is often a clearer gap between the toes and the pad than in a dog.",
+        "Small: typically about 4–5 cm across, much smaller than an adult wolf.",
+        "Follow the trail: a straight line of nearly single prints is a classic fox sign."
+      ],
+      "lookalikeIds": ["domestic-dog", "domestic-cat"],
+      "caution": "A small dog can overlap a fox in size. Shape, claw sharpness and especially the straight trail help more than width alone.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/fox-print.webp",
+          "avif": "images/tracks/fox-print.avif",
+          "commonsTitle": "File:Trittsiegel Fuchs 1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trittsiegel_Fuchs_1.jpg",
+          "author": "Sciencia58",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "alt": "A red fox paw print in mud, oval, with four toes and fine claw marks.",
+          "changes": "Resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": {
+          "webp": "images/tracks/fox-trail.webp",
+          "avif": "images/tracks/fox-trail.avif",
+          "commonsTitle": "File:Fuchs Schnürfährte.png",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuchs_Schn%C3%BCrf%C3%A4hrte.png",
+          "author": "Sciencia58",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "alt": "A red fox trail along a sandy path, with prints falling almost in a straight line.",
+          "changes": "Cropped to the path, resized and converted to WebP and AVIF for this local preview."
+        },
+        "diagramId": "red-fox"
+      }
+    },
+    {
+      "id": "grey-wolf",
+      "commonName": "Grey wolf",
+      "germanName": "Grauwolf",
+      "scientificName": "Canis lupus",
+      "presence": "Present in Brandenburg. The state environment office (LfU) reports confirmed territories across the Land, so a large canid trail in the woods is no longer automatically 'just a dog'. Still, most large prints on a popular path will be dogs.",
+      "toes": { "front": 4, "hind": 4, "lookup": [4], "note": "Four toes show, as in a dog or fox." },
+      "claws": { "visible": "usually", "note": "Claws are large and usually clearly printed (DBBW)." },
+      "widthCm": { "min": 7, "max": 11, "typical": "Adult front foot, measured without claws: 8–12 cm long and 7–11 cm wide (DBBW). The hind foot is usually about 1 cm shorter and narrower. Kaczensky et al. give a slightly tighter range of about 8–10 cm long and 7–9 cm wide.", "buckets": ["over-6"] },
+      "gait": {
+        "typical": "straight-line",
+        "also": ["groups-of-4"],
+        "note": "Wolves often travel in an energy-saving trot and 'schnüren': a fairly straight, even line, with the hind foot landing in the front print. Stride in that trot is about a metre or a little more. Gallop (groups of four) happens too, but a long, straight, regular trot is the classic picture. After a lead wolf, others often step in the same prints."
+      },
+      "fieldClues": [
+        "Four toes, strong claw marks, and a large, fairly symmetrical oval print.",
+        "Adult front width is typically 7–11 cm without the claws, far above a fox and overlapping only large dogs.",
+        "The trail, not a single print, is the useful clue: straight, even, and often in a direct-register trot.",
+        "A single print cannot reliably be told from a large dog (DBBW, FVA, Kaczensky et al.)."
+      ],
+      "lookalikeIds": ["domestic-dog"],
+      "caution": "Do not call a single large print a wolf. Official German guidance is that wolf and dog cannot be separated from one Trittsiegel. Follow the trail.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/wolf-print.webp",
+          "avif": "images/tracks/wolf-print.avif",
+          "commonsTitle": "File:Fresh Wolf tracks, Białowieża Forest, Poland (4664117735).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_Wolf_tracks,_Bia%C5%82owie%C5%BCa_Forest,_Poland_(4664117735).jpg",
+          "author": "Frank Vassen",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "alt": "Two grey wolf prints in wet forest mud in Białowieża Forest, Poland, showing four toes and claw marks.",
+          "changes": "Cropped to the two prints, resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": null,
+        "diagramId": "grey-wolf"
+      }
+    },
+    {
+      "id": "domestic-cat",
+      "commonName": "Domestic cat",
+      "germanName": "Hauskatze",
+      "scientificName": "Felis catus",
+      "presence": "Common around villages, allotments and forest edges in Brandenburg. House cats use the same muddy paths as wildlife, so a small round print near a car park is often a cat, not a fox cub.",
+      "toes": { "front": 4, "hind": 4, "lookup": [4], "note": "Four toes show. The dewclaw does not register." },
+      "claws": { "visible": "rarely", "note": "Claws are usually retracted when walking, so claw marks are normally absent. They can show if the cat runs, jumps, or walks in deep snow." },
+      "widthCm": { "min": 2.5, "max": 4, "typical": "Naturpark Nassau gives about 3 cm long and 2.5 cm wide for a house cat (wildcat is a little larger, about 4 × 3.5 cm). AlwaysTracking gives about 3.6 × 3.6 cm.", "buckets": ["under-4", "4-to-6"] },
+      "gait": {
+        "typical": "straight-line",
+        "also": [],
+        "note": "Cats often direct-register, so the trail can look like a fairly straight, neat line of single round prints, a little like a very small fox trail but without claw marks."
+      },
+      "fieldClues": [
+        "Four toes in a round print, usually with no claw marks.",
+        "One toe sits slightly ahead of the others (the leading toe). The heel pad is three-lobed.",
+        "Small: typically about 2.5–4 cm across.",
+        "If you see sharp claw marks on a print this size, think fox, not cat."
+      ],
+      "lookalikeIds": ["red-fox"],
+      "caution": "In deep snow or when a cat has leapt, faint claw pricks can appear. The round shape and leading toe still help.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/cat-print.webp",
+          "avif": "images/tracks/cat-print.avif",
+          "commonsTitle": "File:Katzenpfotenabdruck im Schnee 20230122 HOF07937.png",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katzenpfotenabdruck_im_Schnee_20230122_HOF07937.png",
+          "author": "PantheraLeo1359531",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "alt": "A domestic cat paw print in snow, round, with four toes and no claw marks.",
+          "changes": "Cropped, resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": null,
+        "diagramId": "domestic-cat"
+      }
+    },
+    {
+      "id": "roe-deer",
+      "commonName": "Roe deer",
+      "germanName": "Reh",
+      "scientificName": "Capreolus capreolus",
+      "presence": "Very common in Brandenburg woods and along field edges. If you hike here, you will meet roe slots sooner or later, often on the same muddy path you are walking.",
+      "toes": { "front": 2, "hind": 2, "lookup": [2], "note": "Two hoof marks (a cloven hoof). Dewclaws usually stay off hard ground and show mainly in soft mud, snow, or when the animal bounds." },
+      "claws": { "visible": "hooves", "note": "These are hooves, not clawed pads. You should not see the four-toe claw pattern of a fox or dog." },
+      "widthCm": { "min": 3, "max": 4.5, "typical": "Naturpark Nassau: about 4.5 cm long and 3 cm wide. AlwaysTracking (dewclaws not included): front about 4.8 × 4.2 cm, hind about 4.5 × 3.9 cm. A practical field range is about 3–4.5 cm wide.", "buckets": ["under-4", "4-to-6"] },
+      "gait": {
+        "typical": "straight-line",
+        "also": ["groups-of-4"],
+        "note": "A walking roe often leaves a fairly straight line of small slots; the hind foot may land in or near the front slot. When the deer bounds away you get groups of four, and dewclaws are more likely to show."
+      },
+      "fieldClues": [
+        "Two pointed hoof marks, like a small inverted heart or a slim V.",
+        "Typically about 3–4.5 cm wide, clearly smaller than an adult red deer.",
+        "Tips are narrower and more pointed than a wild boar's. Dewclaws are usually absent on a firm path.",
+        "A line of slots means a walk. A cluster of four means it bounded."
+      ],
+      "lookalikeIds": ["wild-boar"],
+      "caution": "A young wild boar can be close in size. Look at the blunt, splayed tips and for dewclaws behind the main hooves.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/roe-print.webp",
+          "avif": "images/tracks/roe-print.avif",
+          "commonsTitle": "File:Roe deer tracks on a muddy path in Tuntorp.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roe_deer_tracks_on_a_muddy_path_in_Tuntorp.jpg",
+          "author": "W.carter",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Several roe deer hoof prints on a muddy woodland path, each showing two pointed slots.",
+          "changes": "Cropped to the clearest prints, resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": null,
+        "diagramId": "roe-deer"
+      }
+    },
+    {
+      "id": "wild-boar",
+      "commonName": "Wild boar",
+      "germanName": "Wildschwein",
+      "scientificName": "Sus scrofa",
+      "presence": "Common in Brandenburg woods. You may also see rooting (upturned soil) near the prints, which a deer does not leave.",
+      "toes": { "front": 2, "hind": 2, "lookup": [2, 4], "note": "Two main hooves, plus dewclaws that often register, especially on the front feet and in soft ground. You may therefore count two marks or four." },
+      "claws": { "visible": "hooves", "note": "Hooves, not clawed pads. The 'extra' marks behind the main hooves are dewclaws, not cat- or dog-style claws." },
+      "widthCm": { "min": 5, "max": 8, "typical": "Size varies with age. Naturpark Nassau says the print can be up to 8 cm long, with dewclaws clearly visible and set more perpendicular to the main hooves than in deer. AlwaysTracking (dewclaws not in the measurement) gives a front print of about 6.6 × 5.9 cm.", "buckets": ["4-to-6", "over-6"] },
+      "gait": {
+        "typical": "pairs",
+        "also": ["groups-of-4"],
+        "note": "A walking boar often leaves a slightly staggered trail, and may wander while rooting. Naturpark Nassau gives a walking stride of about 40 cm. At speed the prints fall in groups of four."
+      },
+      "fieldClues": [
+        "Two rounded, splayed hooves, blunter and often wider than a roe deer's.",
+        "Dewclaws often show behind the main hooves, so you may count four points.",
+        "The outline is more trapezoid than heart-shaped, often widest toward the back.",
+        "Adult prints are commonly around 5–8 cm; piglets are smaller and easier to confuse with roe deer."
+      ],
+      "lookalikeIds": ["roe-deer"],
+      "caution": "On hard ground the dewclaws may not show, and then a smaller boar can look more like a roe deer. Check the rounded tips and any rooting nearby.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/boar-print.webp",
+          "avif": "images/tracks/boar-print.avif",
+          "commonsTitle": "File:Wildschwein Trittsiegel.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wildschwein_Trittsiegel.jpg",
+          "author": "Kiki63",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "A wild boar print in sand beside a ruler, showing two main hooves and two dewclaws behind them.",
+          "changes": "Resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": null,
+        "diagramId": "wild-boar"
+      }
+    },
+    {
+      "id": "european-badger",
+      "commonName": "European badger",
+      "germanName": "Dachs",
+      "scientificName": "Meles meles",
+      "presence": "Common in Brandenburg. Prints often appear on muddy paths near setts, woodland edges and field corners, usually at night, so you find them in the morning.",
+      "toes": { "front": 5, "hind": 5, "lookup": [5], "note": "Five toes on front and hind. The inner toe can print faintly and is sometimes missed, which then looks like four." },
+      "claws": { "visible": "usually", "note": "Long claws, especially on the front feet, usually print clearly." },
+      "widthCm": { "min": 4, "max": 6.5, "typical": "Sources disagree slightly on shape. Naturpark Nassau: about 4 cm wide and 5 cm long, sometimes up to 7 cm long. Kaczensky et al.: front about 5 cm wide and 4–5 cm long (often wider than long). AlwaysTracking: front about 7.1 × 5.4 cm, hind about 6.2 × 4.8 cm. A practical range is about 4–6.5 cm across.", "buckets": ["4-to-6", "over-6"] },
+      "gait": {
+        "typical": "pairs",
+        "also": [],
+        "note": "A badger is plantigrade (it walks on its soles). The walk is often slightly pigeon-toed, leaving a wider staggered pair of left and right prints, not a tight fox-like line. Naturpark Nassau gives a walking stride of about 50 cm, or about 80 cm in a trot."
+      },
+      "fieldClues": [
+        "Five toes in a row, with long claw marks, especially at the front.",
+        "A broad, kidney-shaped pad. The whole print can look a little like a tiny bear print.",
+        "Typically about 4–6.5 cm across.",
+        "The trail is a wider left-right pair, often slightly turned in, not a straight bead-string."
+      ],
+      "lookalikeIds": ["domestic-dog"],
+      "caution": "If the inner toe fails to print, a badger can be mistaken for a wide dog. Look for five toes and the long front claws.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/badger-print.webp",
+          "avif": "images/tracks/badger-print.avif",
+          "commonsTitle": "File:Carcassonne - Empreintes de blaireau.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carcassonne_-_Empreintes_de_blaireau.jpg",
+          "author": "Tylwyth Eldar",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Two European badger prints in cracked mud, showing five toes and claw marks.",
+          "changes": "Cropped to the two prints, resized and converted to WebP and AVIF for this local preview."
+        },
+        "trailPhoto": null,
+        "diagramId": "european-badger"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-fox",
+      "animalId": "red-fox",
+      "image": "trackPhoto",
+      "choices": ["red-fox", "domestic-dog", "domestic-cat", "grey-wolf"],
+      "prompt": "You stop on a sandy path. One small print sits in the mud by your boot. What left it?",
+      "why": "Four toes and fine claw marks are visible, so this is a canid, not a cat. The print is a slim oval, about 4–5 cm across, far below an adult wolf (7–11 cm wide). The two middle toes sit close and slightly ahead, with a clear gap down to the pad. A small dog can overlap this size, but a fox print is usually slimmer and more oval, and if you follow the trail a fox often 'schnürt' in a nearly straight line."
+    },
+    {
+      "id": "q-dog",
+      "animalId": "domestic-dog",
+      "image": "trackPhoto",
+      "choices": ["domestic-dog", "red-fox", "grey-wolf", "european-badger"],
+      "prompt": "A print in damp sand on the forest track, just where people walk their dogs. Who was it?",
+      "why": "Four toes and clear claw marks, with a large triangular pad and slightly splayed toes. That already rules out a badger (five toes, long front claws) and a cat (no claws, rounder). It is broader and less oval than a typical fox. Size alone cannot rule out a wolf if the dog is large, but this print has the slightly messy, splayed look of a dog. On a real walk, confirm with the trail: dogs usually wander, and their left and right prints sit in a staggered pair rather than on one straight line."
+    },
+    {
+      "id": "q-wolf",
+      "animalId": "grey-wolf",
+      "image": "trackPhoto",
+      "choices": ["grey-wolf", "domestic-dog", "red-fox", "european-badger"],
+      "prompt": "Two large prints sit in wet forest mud. You are in a region where wolves live. What is the honest call?",
+      "why": "Four toes and strong claw marks in a large oval print. A fox is far smaller. A badger has five toes. The official German figure for an adult wolf front foot is 8–12 cm long and 7–11 cm wide, measured without the claws (DBBW). That overlaps a large dog, and official guidance is clear: a single print cannot tell wolf from dog. These photographs are of wolves in Białowieża Forest. In Brandenburg you would still need the trail: a long, fairly straight, even trot (schnüren), with a stride around a metre, before you even start to think 'wolf'."
+    },
+    {
+      "id": "q-cat",
+      "animalId": "domestic-cat",
+      "image": "trackPhoto",
+      "choices": ["domestic-cat", "red-fox", "domestic-dog", "european-badger"],
+      "prompt": "A neat round print in light snow, close to a village-edge path. What left it?",
+      "why": "Four toes in a round print and no claw marks. Cats usually retract their claws when they walk, unlike a fox or a dog. One toe sits slightly ahead (the leading toe), and the heel pad is three-lobed. The print is small, typically 2.5–4 cm. A fox of similar size would usually show fine claw pricks and a more oval outline."
+    },
+    {
+      "id": "q-roe",
+      "animalId": "roe-deer",
+      "image": "trackPhoto",
+      "choices": ["roe-deer", "wild-boar", "red-fox", "domestic-dog"],
+      "prompt": "The muddy path ahead is punched with small slots. You crouch down. What are you looking at?",
+      "why": "These are two-toed hoof marks, not a four-toed paw, so fox and dog are out. Each slot is a small inverted heart with fairly pointed tips, typically about 3–4.5 cm wide. That is the usual size for roe deer, the common deer of Brandenburg woods. A wild boar's hooves are blunter and more splayed, and often show two dewclaws behind the main pair. Some of these walking slots sit almost in a line, which is how a roe often moves on a path. If the deer had bounded, you would see groups of four."
+    },
+    {
+      "id": "q-boar",
+      "animalId": "wild-boar",
+      "image": "trackPhoto",
+      "choices": ["wild-boar", "roe-deer", "european-badger", "domestic-dog"],
+      "prompt": "A print in sand, with a ruler for scale that a hiker has dropped beside it. Count the marks carefully.",
+      "why": "You can see two rounded main hooves and two dewclaws behind them, so you may count four points. That is typical of wild boar on soft ground. A roe deer of this size would have sharper, heart-shaped tips, and its dewclaws usually stay off firm ground. These are hooves, not the five-toed pad of a badger or the four-toed pad of a dog. The outline is trapezoid, widest toward the back, commonly around 5–8 cm in an adult."
+    },
+    {
+      "id": "q-badger",
+      "animalId": "european-badger",
+      "image": "trackPhoto",
+      "choices": ["european-badger", "domestic-dog", "red-fox", "grey-wolf"],
+      "prompt": "Two broad prints in cracked mud, a little off the main path. How many toes do you count?",
+      "why": "Five toes and long claw marks, especially clear on the upper print. That is the giveaway: dogs, foxes and wolves show four toes. The pad is broad and kidney-shaped; a badger walks on its soles, so the print can look like a tiny bear track. The two prints sit as a slightly pigeon-toed pair, not on a tight straight line. Width is typically about 4–6.5 cm."
+    }
+  ]
+}

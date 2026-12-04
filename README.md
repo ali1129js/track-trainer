@@ -1,0 +1,51 @@
+# Track Trainer
+
+A trainer for hikers who want to recognise animal footprints in German and Brandenburg woods, including dogs and house cats. Built with Vite, React 19, strict TypeScript and Zod.
+
+**Live:** https://ali1129js.github.io/track-trainer/
+
+![Contact sheet of the quiz, lookup, animal card, Clay light and a 390 px layout](docs/shots/07-contact-sheet.png)
+
+Field notes are for learning on a hike, not a guarantee. A single print, especially a large dog-like one, is not enough to name a wolf. How the clues work is in [LEARN.md](LEARN.md). Sources are in [SOURCES.md](SOURCES.md).
+
+## What is in it
+
+- Quiz: a real track photo, four names, then an explanation that uses toe count, claw marks, width in centimetres, and gait.
+- Lookup: answer up to four clue questions and watch the list shrink.
+- Animal cards: a licensed photo, an original SVG diagram, field notes and lookalikes.
+- Seven animals: domestic dog, red fox, grey wolf, domestic cat, roe deer, wild boar and European badger.
+- Shared themes: Clay, Nordic, Gloss, and Neon labelled optional. Default is Gloss in dark. Motion is off unless you turn it on; `prefers-reduced-motion` forces static.
+
+Data lives in `public/animals.json` and is validated with Zod before use.
+
+## Run it locally
+
+```bash
+npm install
+npm test
+npm run build
+npm run preview
+```
+
+`npm run preview` serves the production build. Opening `index.html` as a `file://` page will not load the animal JSON.
+
+## Photograph credits and licences
+
+Every track photograph is from Wikimedia Commons. The app shows the author, licence and source under each photo. The same facts, plus the change made for this project (crop and/or conversion to WebP and AVIF), are stored next to the image in `public/animals.json`. No credit was invented. Original SVG diagrams in the app are not tracings of the photographs and are not to scale.
+
+CC BY and CC BY-SA files are used with a link to the licence and the author's name, as required. Adapted CC BY-SA photographs remain under CC BY-SA.
+
+| File in this project | Commons file | Author | Licence |
+| --- | --- | --- | --- |
+| `dog-print` | [Trittsiegel Hund 1.jpg](https://commons.wikimedia.org/wiki/File:Trittsiegel_Hund_1.jpg) | Sciencia58 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `fox-print` | [Trittsiegel Fuchs 1.jpg](https://commons.wikimedia.org/wiki/File:Trittsiegel_Fuchs_1.jpg) | Sciencia58 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `fox-trail` | [Fuchs Schnürfährte.png](https://commons.wikimedia.org/wiki/File:Fuchs_Schn%C3%BCrf%C3%A4hrte.png) | Sciencia58 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wolf-print` | [Fresh Wolf tracks, Białowieża Forest, Poland (4664117735).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Wolf_tracks,_Bia%C5%82owie%C5%BCa_Forest,_Poland_(4664117735).jpg) | Frank Vassen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `cat-print` | [Katzenpfotenabdruck im Schnee 20230122 HOF07937.png](https://commons.wikimedia.org/wiki/File:Katzenpfotenabdruck_im_Schnee_20230122_HOF07937.png) | PantheraLeo1359531 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `roe-print` | [Roe deer tracks on a muddy path in Tuntorp.jpg](https://commons.wikimedia.org/wiki/File:Roe_deer_tracks_on_a_muddy_path_in_Tuntorp.jpg) | W.carter | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `boar-print` | [Wildschwein Trittsiegel.jpg](https://commons.wikimedia.org/wiki/File:Wildschwein_Trittsiegel.jpg) | Kiki63 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `badger-print` | [Carcassonne - Empreintes de blaireau.jpg](https://commons.wikimedia.org/wiki/File:Carcassonne_-_Empreintes_de_blaireau.jpg) | Tylwyth Eldar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+The wolf photograph is from Białowieża Forest in Poland, not Brandenburg. The species is the same European grey wolf (*Canis lupus*).
+
+The app source is under the MIT License. Photographs keep their Commons licences. See [LICENSE](LICENSE) and [SOURCES.md](SOURCES.md).
