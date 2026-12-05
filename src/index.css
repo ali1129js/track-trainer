@@ -459,6 +459,70 @@ a {
   max-width: 70ch;
 }
 
+.level-switch {
+  border-width: 2px;
+  font-weight: 700;
+}
+.level-switch .segment {
+  font-weight: 700;
+  min-width: 6.5rem;
+}
+
+.intro-steps {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.intro-steps li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.intro-steps h3 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-head);
+}
+.intro-steps p {
+  margin: 0;
+}
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: var(--font-head);
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  box-shadow: var(--primary-shadow);
+}
+
+.hint-block {
+  margin: var(--space-4) 0 0;
+}
+.quiz-hint {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  max-width: 65ch;
+}
+.quiz-hint .eyebrow {
+  margin-bottom: var(--space-2);
+}
+.quiz-hint p:last-child {
+  margin-bottom: 0;
+}
+
+.choice-grid.choices-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 @media (max-width: 839px) {
   .action-grid,
   .card-grid {

@@ -1,41 +1,65 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { isCorrectChoice, scoreQuiz, shuffleCopy } from "../lib/quiz";
+import { quizForLevel } from "../lib/levels";
+import { formatResultCopy, isCorrectChoice, resultBand, scoreQuiz, shuffleCopy } from "../lib/quiz";
 import { parseCatalogue } from "../lib/schema";
 
 const catalogue = parseCatalogue(JSON.parse(readFileSync(resolve("public/animals.json"), "utf8")));
+const advanced = quizForLevel(catalogue, "advanced");
+const beginner = quizForLevel(catalogue, "beginner");
 
 describe("quiz scoring", () => {
-  it("scores a perfect round as all correct", () => {
-    const answers = catalogue.quiz.map((item) => ({
+  it("scores a perfect Advanced round as all correct", () => {
+    const answers = advanced.map((item) => ({
       questionId: item.id,
       choiceId: item.animalId,
     }));
-    const result = scoreQuiz(catalogue, answers);
+    const result = scoreQuiz(advanced, answers);
     expect(result.total).toBe(7);
     expect(result.correct).toBe(7);
     expect(result.answers.every((row) => row.correct)).toBe(true);
   });
 
-  it("scores a missed question as incorrect and keeps the rest", () => {
-    const answers = catalogue.quiz.map((item, index) => ({
+  it("scores a missed Advanced question as incorrect and keeps the rest", () => {
+    const answers = advanced.map((item, index) => ({
       questionId: item.id,
       choiceId: index === 0 ? "domestic-dog" : item.animalId,
     }));
-    const result = scoreQuiz(catalogue, answers);
+    const result = scoreQuiz(advanced, answers);
     expect(result.correct).toBe(6);
     expect(result.answers[0]?.correct).toBe(false);
-    expect(isCorrectChoice(catalogue.quiz[0]!, "red-fox")).toBe(true);
+    expect(isCorrectChoice(advanced[0]!, "red-fox")).toBe(true);
+  });
+
+  it("scores a perfect Beginner round as all correct", () => {
+    const answers = beginner.map((item) => ({
+      questionId: item.id,
+      choiceId: item.animalId,
+    }));
+    const result = scoreQuiz(beginner, answers);
+    expect(result.total).toBe(4);
+    expect(result.correct).toBe(4);
+    expect(resultBand(result.correct, result.total)).toBe("allCorrect");
+  });
+
+  it("bands a mixed or low Beginner score honestly", () => {
+    expect(resultBand(3, 4)).toBe("mixed");
+    expect(resultBand(2, 4)).toBe("low");
+    expect(resultBand(1, 4)).toBe("low");
+    expect(resultBand(0, 4)).toBe("low");
+    expect(formatResultCopy("You got {correct} out of {total} right.", 3, 4)).toBe(
+      "You got 3 out of 4 right.",
+    );
   });
 
   it("ignores answers that do not belong to a quiz item", () => {
-    const result = scoreQuiz(catalogue, [{ questionId: "not-a-question", choiceId: "red-fox" }]);
+    const result = scoreQuiz(advanced, [{ questionId: "not-a-question", choiceId: "red-fox" }]);
     expect(result.total).toBe(0);
     expect(result.correct).toBe(0);
   });
 
   it("shuffles without dropping items", () => {
-    const ids = catalogue.quiz.map((item) => item.id);
+    const ids = advanced.map((item) => item.id);
     const rng = (() => {
       let i = 0;
       return () => {

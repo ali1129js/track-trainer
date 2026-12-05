@@ -14,7 +14,8 @@
     "guard": "node scripts/leak-guard.mjs . --exclude package-lock.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "shots:beginner": "node scripts/shots-beginner.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

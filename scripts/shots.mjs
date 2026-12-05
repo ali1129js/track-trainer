@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 const root = dirname(fileURLToPath(new URL(".", import.meta.url)));
 const shots = join(root, "shots");
 const port = 4173;
-const origin = `http://127.0.0.1:${port}`;
+const origin = `http://127.0.0.1:${port}/track-trainer/`;
 
 const chromeCandidates = [
   "/usr/bin/google-chrome",
@@ -30,10 +30,14 @@ async function waitForServer(url, tries = 40) {
 }
 
 function startPreview() {
-  const child = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)], {
-    cwd: root,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  const child = spawn(
+    "npm",
+    ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)],
+    {
+      cwd: root,
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
   child.stdout.on("data", (d) => process.stdout.write(d));
   child.stderr.on("data", (d) => process.stderr.write(d));
   return child;
@@ -44,7 +48,9 @@ async function ready(page) {
   await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'), null, {
     timeout: 15_000,
   });
-  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+  await page.evaluate(
+    () => document.activeElement instanceof HTMLElement && document.activeElement.blur(),
+  );
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
 }
@@ -91,11 +97,23 @@ try {
   });
   const page = await desktop.newPage();
 
-  // Clear any leftover prefs
+  // Clear leftover prefs, then pin Advanced so the original shots still walk the full quiz.
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem(
+      "track-trainer.prefs",
+      JSON.stringify({
+        version: 1,
+        theme: "gloss",
+        scheme: "dark",
+        motion: "static",
+        level: "advanced",
+      }),
+    );
+  });
 
-  await page.goto(`${origin}/#/quiz`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}#/quiz`, { waitUntil: "networkidle" });
   await ready(page);
   await page.waitForSelector("img", { timeout: 15_000 });
   await shot(page, "01-quiz-question");
@@ -104,7 +122,7 @@ try {
   await page.waitForSelector('[data-testid="quiz-explain"]');
   await shot(page, "02-quiz-answer");
 
-  await page.goto(`${origin}/#/lookup`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}#/lookup`, { waitUntil: "networkidle" });
   await ready(page);
   await page.getByRole("button", { name: "4", exact: true }).click();
   await page.getByRole("button", { name: "Yes", exact: true }).click();
@@ -113,7 +131,7 @@ try {
   await page.waitForSelector('[data-testid="lookup-results"]');
   await shot(page, "03-lookup-narrowing");
 
-  await page.goto(`${origin}/#/animals/red-fox`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}#/animals/red-fox`, { waitUntil: "networkidle" });
   await ready(page);
   await page.waitForSelector("img");
   await shot(page, "04-animal-card");
@@ -123,11 +141,13 @@ try {
     localStorage.setItem("track-trainer.scheme", JSON.stringify("light"));
     localStorage.setItem("track-trainer.motion", JSON.stringify("static"));
   });
-  await page.goto(`${origin}/?shot=clay-light#/`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}?shot=clay-light#/`, { waitUntil: "networkidle" });
   await ready(page);
   await page.selectOption('select[aria-label="Theme"]', "clay");
   await page.getByRole("button", { name: "Light", exact: true }).click();
-  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+  await page.evaluate(
+    () => document.activeElement instanceof HTMLElement && document.activeElement.blur(),
+  );
   await page.mouse.move(0, 0);
   await page.waitForTimeout(300);
   await shot(page, "05-clay-light");
@@ -143,10 +163,18 @@ try {
   const mobile = await phone.newPage();
   await mobile.goto(origin, { waitUntil: "networkidle" });
   await mobile.evaluate(() => {
-    localStorage.setItem("track-trainer.theme", JSON.stringify("gloss"));
-    localStorage.setItem("track-trainer.scheme", JSON.stringify("dark"));
+    localStorage.setItem(
+      "track-trainer.prefs",
+      JSON.stringify({
+        version: 1,
+        theme: "gloss",
+        scheme: "dark",
+        motion: "static",
+        level: "advanced",
+      }),
+    );
   });
-  await mobile.goto(`${origin}/#/quiz`, { waitUntil: "networkidle" });
+  await mobile.goto(`${origin}#/quiz`, { waitUntil: "networkidle" });
   await ready(mobile);
   await mobile.waitForSelector("img");
   await shot(mobile, "06-phone-390");
