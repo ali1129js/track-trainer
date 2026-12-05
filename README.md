@@ -30,6 +30,16 @@ npm run preview
 
 `npm run preview` serves the production build. Opening `index.html` as a `file://` page will not load the animal JSON.
 
+## Offline use
+
+Track Trainer is an installable PWA (free, no account, no API key). The first visit downloads the whole app: page, scripts, `animals.json`, icons and every local track photo (about 4 MB). After that the quiz, lookup and animal cards work without a signal for the animals in the set.
+
+- `pwa-plugin.ts` writes `dist/sw.js` at build time from `pwa/sw.template.js`, listing every built file. The cache name carries a hash of the build, so a new deploy replaces the old cache.
+- Pages load network first (so a new deploy shows up) and fall back to the cached copy when offline. Data, images and scripts are served from the cache.
+- Photographs hosted elsewhere are not cached; only the local copies are used, with credits.
+- Tests (`src/test/pwa.test.ts`) run the real worker against a fake cache and a dead network.
+- Check by hand: `npm run build && npm run preview`, open the page once, tick "Offline" in the browser DevTools Network tab, and reload. Use "Install app" in the browser menu to add it to a phone.
+
 ## Photograph credits and licences
 
 Every track photograph is from Wikimedia Commons. The app shows the author, licence and source under each photo. The same facts, plus the change made for this project (crop and/or conversion to WebP and AVIF), are stored next to the image in `public/animals.json`. No credit was invented. Original SVG diagrams in the app are not tracings of the photographs and are not to scale.
