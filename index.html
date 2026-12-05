@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A local trainer for hikers who want to recognise animal footprints in German and Brandenburg woods, including dogs and house cats."
+      content="A trainer for hikers who want to recognise animal footprints in German and Brandenburg woods, including dogs and house cats. Start on Beginner, then try Advanced."
     />
     <meta name="color-scheme" content="light dark" />
     <title>Track Trainer</title>
@@ -21,9 +21,23 @@
             return fallback;
           }
         }
-        var theme = read("track-trainer.theme", ["clay", "nordic", "gloss", "neon"], "gloss");
-        var scheme = read("track-trainer.scheme", ["light", "dark"], "dark");
-        var motion = read("track-trainer.motion", ["static", "animated"], "static");
+        function fromPrefs(list, field, fallback) {
+          try {
+            var raw = localStorage.getItem("track-trainer.prefs");
+            if (raw == null) return fallback;
+            var p = JSON.parse(raw);
+            if (!p || typeof p !== "object") return fallback;
+            return list.indexOf(p[field]) >= 0 ? p[field] : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+        var themes = ["clay", "nordic", "gloss", "neon"];
+        var schemes = ["light", "dark"];
+        var motions = ["static", "animated"];
+        var theme = fromPrefs(themes, "theme", read("track-trainer.theme", themes, "gloss"));
+        var scheme = fromPrefs(schemes, "scheme", read("track-trainer.scheme", schemes, "dark"));
+        var motion = fromPrefs(motions, "motion", read("track-trainer.motion", motions, "static"));
         try {
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) motion = "static";
         } catch (e) {

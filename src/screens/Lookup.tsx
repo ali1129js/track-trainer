@@ -1,41 +1,50 @@
 import { useState } from "react";
-import type { GaitPattern, WidthBucket } from "../lib/schema";
+import type { GaitPattern, LevelId, WidthBucket } from "../lib/schema";
 import type { Catalogue } from "../lib/schema";
 import {
+  BEGINNER_TOE_OPTIONS,
   EMPTY_CLUES,
   TOE_OPTIONS,
   gaitLabel,
   narrowCatalogue,
   widthLabel,
 } from "../lib/lookup";
-import type { ClawAnswer, LookupClues } from "../lib/lookup";
+import type { ClawAnswer, LookupClues, PrintKind } from "../lib/lookup";
+import { scopedCatalogue } from "../lib/levels";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
 
 interface Props {
   catalogue: Catalogue;
+  levelId: LevelId;
   onOpenAnimal: (id: string) => void;
   onHome: () => void;
 }
 
-export function Lookup({ catalogue, onOpenAnimal, onHome }: Props) {
+export function Lookup({ catalogue, levelId, onOpenAnimal, onHome }: Props) {
   const [clues, setClues] = useState<LookupClues>(EMPTY_CLUES);
-  const result = narrowCatalogue(catalogue, clues);
+  const beginner = levelId === "beginner";
+  const scoped = scopedCatalogue(catalogue, levelId);
+  const result = narrowCatalogue(scoped, clues);
+  const toeOptions = beginner ? BEGINNER_TOE_OPTIONS : TOE_OPTIONS;
 
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="lookup-heading">
         <p className="eyebrow">What am I looking at?</p>
-        <h2 id="lookup-heading">Crouch down and take the print apart.</h2>
+        <h2 id="lookup-heading">
+          {beginner ? "Look closely at the print." : "Crouch down and take the print apart."}
+        </h2>
         <p>
-          Answer the questions you can. Skip any you cannot see clearly. The list below shrinks as
-          you go, the way it should when you are actually standing over a print.
+          {beginner
+            ? "Answer the questions you can. Skip any you cannot see clearly. The list below shrinks as you go."
+            : "Answer the questions you can. Skip any you cannot see clearly. The list below shrinks as you go, the way it should when you are actually standing over a print."}
         </p>
         <div className="clue-questions">
           <fieldset>
             <legend>How many toe or hoof marks can you count?</legend>
             <div className="segmented wrap">
-              {TOE_OPTIONS.map((n) => (
+              {toeOptions.map((n) => (
                 <button
                   key={n}
                   type="button"
@@ -72,59 +81,84 @@ export function Lookup({ catalogue, onOpenAnimal, onHome }: Props) {
               ))}
             </div>
           </fieldset>
-          <fieldset>
-            <legend>About how wide is the print?</legend>
-            <div className="segmented wrap">
-              {(["under-4", "4-to-6", "over-6"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  className="segment"
-                  aria-pressed={clues.width === value}
-                  onClick={() => setClues((c) => ({ ...c, width: value satisfies WidthBucket }))}
-                >
-                  {widthLabel(value)}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="segment"
-                aria-pressed={clues.width === "unsure"}
-                onClick={() => setClues((c) => ({ ...c, width: "unsure" }))}
-              >
-                Not sure
-              </button>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>How do the prints run along the path?</legend>
-            <div className="segmented wrap">
-              {(["straight-line", "pairs", "groups-of-4"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  className="segment"
-                  aria-pressed={clues.gait === value}
-                  onClick={() => setClues((c) => ({ ...c, gait: value satisfies GaitPattern }))}
-                >
-                  {gaitLabel(value)}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="segment"
-                aria-pressed={clues.gait === "unsure"}
-                onClick={() => setClues((c) => ({ ...c, gait: "unsure" }))}
-              >
-                Not sure
-              </button>
-            </div>
-            <p className="hint">
-              Straight line: prints fall almost on one string (foxes often do this). Staggered
-              pairs: left and right sit in a wider double row (dogs and badgers often do). Groups
-              of 4: a cluster, then a gap, as when a deer bounds away.
-            </p>
-          </fieldset>
+          {beginner ? (
+            <fieldset>
+              <legend>Is it a hoof or a paw?</legend>
+              <div className="segmented wrap">
+                {(["hoof", "paw", "unsure"] as const).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className="segment"
+                    aria-pressed={clues.kind === value}
+                    onClick={() =>
+                      setClues((c) => ({ ...c, kind: value satisfies PrintKind | "unsure" }))
+                    }
+                  >
+                    {value === "unsure" ? "Not sure" : value === "hoof" ? "Hoof" : "Paw"}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ) : (
+            <>
+              <fieldset>
+                <legend>About how wide is the print?</legend>
+                <div className="segmented wrap">
+                  {(["under-4", "4-to-6", "over-6"] as const).map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className="segment"
+                      aria-pressed={clues.width === value}
+                      onClick={() =>
+                        setClues((c) => ({ ...c, width: value satisfies WidthBucket }))
+                      }
+                    >
+                      {widthLabel(value)}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="segment"
+                    aria-pressed={clues.width === "unsure"}
+                    onClick={() => setClues((c) => ({ ...c, width: "unsure" }))}
+                  >
+                    Not sure
+                  </button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>How do the prints run along the path?</legend>
+                <div className="segmented wrap">
+                  {(["straight-line", "pairs", "groups-of-4"] as const).map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className="segment"
+                      aria-pressed={clues.gait === value}
+                      onClick={() => setClues((c) => ({ ...c, gait: value satisfies GaitPattern }))}
+                    >
+                      {gaitLabel(value)}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="segment"
+                    aria-pressed={clues.gait === "unsure"}
+                    onClick={() => setClues((c) => ({ ...c, gait: "unsure" }))}
+                  >
+                    Not sure
+                  </button>
+                </div>
+                <p className="hint">
+                  Straight line: prints fall almost on one string (foxes often do this). Staggered
+                  pairs: left and right sit in a wider double row (dogs and badgers often do).
+                  Groups of 4: a cluster, then a gap, as when a deer bounds away.
+                </p>
+              </fieldset>
+            </>
+          )}
         </div>
         <div className="row">
           <button type="button" className="btn" onClick={() => setClues(EMPTY_CLUES)}>
@@ -135,7 +169,11 @@ export function Lookup({ catalogue, onOpenAnimal, onHome }: Props) {
           </button>
         </div>
       </section>
-      <section className="panel card-3d" aria-labelledby="lookup-results" data-testid="lookup-results">
+      <section
+        className="panel card-3d"
+        aria-labelledby="lookup-results"
+        data-testid="lookup-results"
+      >
         <h2 id="lookup-results">
           {result.asked === 0
             ? `All ${result.candidates.length} animals`
@@ -147,9 +185,9 @@ export function Lookup({ catalogue, onOpenAnimal, onHome }: Props) {
         </h2>
         {result.candidates.length === 0 ? (
           <p>
-            That combination does not match this short list. Check the toe count and whether you
-            really saw claw marks. A wild boar can look like two marks or four, if the dewclaws
-            printed.
+            {beginner
+              ? "That combination does not match this short list. Check the number of marks, and whether you saw a hoof or a paw."
+              : "That combination does not match this short list. Check the toe count and whether you really saw claw marks. A wild boar can look like two marks or four, if the dewclaws printed."}
           </p>
         ) : (
           <ul className="card-grid">
@@ -162,11 +200,16 @@ export function Lookup({ catalogue, onOpenAnimal, onHome }: Props) {
                 >
                   <TrackDiagram animal={row.animal} className="diagram compact" />
                   <h3>
-                    {row.animal.commonName}{" "}
-                    <span className="de">{row.animal.germanName}</span>
+                    {row.animal.commonName} <span className="de">{row.animal.germanName}</span>
                   </h3>
-                  <CluePills animal={row.animal} />
-                  {row.reasons.length > 0 ? <p className="muted">{row.reasons[0]}</p> : null}
+                  {beginner ? (
+                    <p>{row.animal.beginnerSummary ?? row.reasons[0]}</p>
+                  ) : (
+                    <>
+                      <CluePills animal={row.animal} />
+                      {row.reasons.length > 0 ? <p className="muted">{row.reasons[0]}</p> : null}
+                    </>
+                  )}
                 </button>
               </li>
             ))}

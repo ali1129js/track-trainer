@@ -1,4 +1,4 @@
-import type { Catalogue, QuizItem } from "./schema";
+import type { QuizItem } from "./schema";
 
 export interface QuizAnswer {
   questionId: string;
@@ -22,9 +22,9 @@ export function isCorrectChoice(item: QuizItem, choiceId: string): boolean {
   return choiceId === item.animalId;
 }
 
-/** Score a finished (or in-progress) quiz against the catalogue items. Unknown ids are ignored. */
-export function scoreQuiz(catalogue: Catalogue, answers: readonly QuizAnswer[]): QuizScore {
-  const byId = new Map(catalogue.quiz.map((item) => [item.id, item]));
+/** Score a finished (or in-progress) quiz against the given items. Unknown ids are ignored. */
+export function scoreQuiz(items: readonly QuizItem[], answers: readonly QuizAnswer[]): QuizScore {
+  const byId = new Map(items.map((item) => [item.id, item]));
   const scored: QuestionScore[] = [];
   for (const answer of answers) {
     const item = byId.get(answer.questionId);
@@ -78,3 +78,17 @@ export const CLAW_LABELS: Readonly<Record<string, string>> = {
   rarely: "Claw marks rarely show",
   hooves: "Hooves, not clawed pads",
 };
+
+export type ResultBand = "allCorrect" | "mixed" | "low";
+
+/** All correct; more than half; or half and below. Works for any quiz length. */
+export function resultBand(correct: number, total: number): ResultBand {
+  if (total <= 0) return "low";
+  if (correct === total) return "allCorrect";
+  if (correct / total > 0.5) return "mixed";
+  return "low";
+}
+
+export function formatResultCopy(template: string, correct: number, total: number): string {
+  return template.replaceAll("{correct}", String(correct)).replaceAll("{total}", String(total));
+}

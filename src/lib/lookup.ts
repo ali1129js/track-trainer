@@ -5,12 +5,14 @@ export type ToeCount = (typeof TOE_OPTIONS)[number];
 
 export type ClawAnswer = "yes" | "no" | "unsure";
 export type Unsure = "unsure";
+export type PrintKind = "hoof" | "paw";
 
 export interface LookupClues {
   toes: ToeCount | Unsure | null;
   claws: ClawAnswer | null;
   width: WidthBucket | Unsure | null;
   gait: GaitPattern | Unsure | null;
+  kind: PrintKind | Unsure | null;
 }
 
 export const EMPTY_CLUES: LookupClues = {
@@ -18,7 +20,14 @@ export const EMPTY_CLUES: LookupClues = {
   claws: null,
   width: null,
   gait: null,
+  kind: null,
 };
+
+export const BEGINNER_TOE_OPTIONS = [2, 4] as const;
+
+export function isHoofed(animal: Animal): boolean {
+  return animal.claws.visible === "hooves";
+}
 
 export interface ClueMatch {
   animal: Animal;
@@ -84,7 +93,9 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
     possible += 1;
     if (animal.widthCm.buckets.includes(clues.width)) {
       matched += 1;
-      reasons.push(`A print in the ${widthLabel(clues.width).toLowerCase()} range can be ${animal.commonName.toLowerCase()}.`);
+      reasons.push(
+        `A print in the ${widthLabel(clues.width).toLowerCase()} range can be ${animal.commonName.toLowerCase()}.`,
+      );
     } else {
       mismatches.push(
         `${animal.commonName} is typically ${animal.widthCm.min}–${animal.widthCm.max} cm, which is not ${widthLabel(clues.width).toLowerCase()}.`,
@@ -105,6 +116,25 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
     } else {
       mismatches.push(
         `${animal.commonName} more often leaves a ${gaitLabel(animal.gait.typical).toLowerCase()} trail.`,
+      );
+    }
+  }
+
+  if (clues.kind !== null && clues.kind !== "unsure") {
+    possible += 1;
+    const hoofed = isHoofed(animal);
+    if ((clues.kind === "hoof" && hoofed) || (clues.kind === "paw" && !hoofed)) {
+      matched += 1;
+      reasons.push(
+        clues.kind === "hoof"
+          ? `${animal.commonName} leaves hooves, not a paw.`
+          : `${animal.commonName} leaves a paw, not hooves.`,
+      );
+    } else {
+      mismatches.push(
+        clues.kind === "hoof"
+          ? `${animal.commonName} leaves a paw, not hooves.`
+          : `${animal.commonName} leaves hooves, not a paw.`,
       );
     }
   }
@@ -132,7 +162,11 @@ export interface LookupResult {
 
 function hasAnswer(clues: LookupClues): boolean {
   return (
-    answered(clues.toes) || answered(clues.claws) || answered(clues.width) || answered(clues.gait)
+    answered(clues.toes) ||
+    answered(clues.claws) ||
+    answered(clues.width) ||
+    answered(clues.gait) ||
+    answered(clues.kind)
   );
 }
 
@@ -145,9 +179,13 @@ export function narrowCatalogue(catalogue: Catalogue, clues: LookupClues): Looku
   }
   const candidates = all
     .filter((row) => row.mismatches.length === 0)
-    .sort((a, b) => b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName));
+    .sort(
+      (a, b) => b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName),
+    );
   const excluded = all
     .filter((row) => row.mismatches.length > 0)
-    .sort((a, b) => b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName));
+    .sort(
+      (a, b) => b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName),
+    );
   return { candidates, excluded, asked };
 }

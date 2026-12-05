@@ -35,6 +35,7 @@ describe("lookup narrowing", () => {
 
   it("narrows a large straight-line clawed print toward wolf, not fox", () => {
     const result = narrowCatalogue(catalogue, {
+      ...EMPTY_CLUES,
       toes: 4,
       claws: "yes",
       width: "over-6",

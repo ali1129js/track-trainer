@@ -14,3 +14,9 @@ A small trainer is mostly a data problem. The screens are simple once the animal
 - Add a fifth clue, for example "dewclaws visible: yes / no / not sure." Which animals would need a new field, and what would you do when the ground is hard and the clue is missing?
 - Write a second quiz question for the fox that uses the trail photo (`fox-trail`) instead of the single print. The schema already allows `image: "trailPhoto"`.
 - Compare `tokens.css` here with the portfolio or Council of Eight. If the colour block in `universal.css` matches line for line, the shared theme set is doing its job.
+
+## Data-driven levels, and why migration is careful
+
+The first version of this trainer started at Advanced, whether you were ready or not. Beginner and Advanced are now two records in `animals.json`, not two code paths. Each level names its animals, its quiz, whether a hint is required, how many answer choices are allowed, the intro steps, and the result copy. Adding a third level, or a fifth beginner animal, should be a JSON change that Zod checks at the door.
+
+The chosen level is stored with theme, scheme and motion in one versioned `track-trainer.prefs` blob. Older single keys (`track-trainer.theme` and friends) are still read and copied into that blob, and they are never deleted. If the new key is broken, the raw value is copied to a timestamped backup first; valid fields are kept, missing ones fall back, and nothing already saved is wiped to make room.
