@@ -16,6 +16,7 @@ Field notes are for learning on a hike, not a guarantee. A single print, especia
 - Animal cards: a licensed photo, an original SVG diagram, field notes and lookalikes.
 - Seven animals in Advanced: domestic dog, red fox, grey wolf, domestic cat, roe deer, wild boar and European badger.
 - Shared themes: Clay, Nordic, Gloss, and Neon labelled optional. Default is Gloss in dark. Motion is off unless you turn it on; `prefers-reduced-motion` forces static.
+- Finished quiz scores are saved in the browser (last score, best score, and how many rounds), separately from theme prefs. An older record is migrated, not wiped.
 
 Data lives in `public/animals.json` and is validated with Zod before use.
 
@@ -36,7 +37,7 @@ Track Trainer is an installable PWA (free, no account, no API key). The first vi
 
 - `pwa-plugin.ts` writes `dist/sw.js` at build time from `pwa/sw.template.js`, listing every built file. The cache name carries a hash of the build, so a new deploy replaces the old cache.
 - Pages load network first (so a new deploy shows up) and fall back to the cached copy when offline. Data, images and scripts are served from the cache.
-- After the first visit the header shows "Available offline". When a new deploy takes over an already open page, a small "New version ready, reload" notice appears. Reload to get the new scripts; the quiz you were in the middle of is not saved yet.
+- After the first visit the header shows "Available offline". When a new deploy takes over an already open page, a small "New version ready, reload" notice appears. Reload to get the new scripts. Finished quiz scores stay on the device; a quiz you are still in the middle of does not.
 - Photographs hosted elsewhere are not cached; only the local copies are used, with credits.
 - Tests (`src/test/pwa.test.ts`) run the real worker against a fake cache and a dead network.
 - Check by hand: `npm run build && npm run preview`, open the page once, tick "Offline" in the browser DevTools Network tab, and reload. Use "Install app" in the browser menu to add it to a phone.

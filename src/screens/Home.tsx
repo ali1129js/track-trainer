@@ -1,3 +1,4 @@
+import { formatProgressLine, loadProgress, progressForLevel } from "../lib/progress";
 import type { Catalogue, LevelId } from "../lib/schema";
 
 interface Props {
@@ -38,6 +39,7 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse }: Props) 
             <p className="muted">{catalogue.measurementNote}</p>
           </>
         )}
+        <HomeProgress levelId={levelId} label={beginner ? "Beginner" : "Advanced"} />
       </section>
       <ul className="action-grid">
         <li>
@@ -72,5 +74,15 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse }: Props) 
         </li>
       </ul>
     </div>
+  );
+}
+
+function HomeProgress({ levelId, label }: { levelId: LevelId; label: string }) {
+  const summary = progressForLevel(loadProgress(), levelId);
+  if (!summary) return null;
+  return (
+    <p className="progress-line" data-testid="home-progress">
+      {formatProgressLine(summary, label)}
+    </p>
   );
 }

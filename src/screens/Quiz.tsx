@@ -9,6 +9,7 @@ import {
   scoreQuiz,
   shuffleCopy,
 } from "../lib/quiz";
+import { formatProgressLine, loadProgress, progressForLevel, recordAttempt } from "../lib/progress";
 import type { Catalogue, LevelId, QuizItem } from "../lib/schema";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
@@ -92,6 +93,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           {score.correct} out of {items.length} right.
         </p>
         <p data-testid="quiz-result-copy">{copy}</p>
+        <ProgressNote levelId={levelId} label={level.label} />
         <div className="row">
           <button type="button" className="btn primary" onClick={restart}>
             Try the quiz again
@@ -167,10 +169,19 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
                 type="button"
                 className="btn primary"
                 onClick={() => {
-                  setAnswers((prev) => [...prev, { questionId: item.id, choiceId }]);
+                  const nextAnswers = [...answers, { questionId: item.id, choiceId }];
+                  setAnswers(nextAnswers);
                   setChoiceId(null);
                   setShowHint(false);
                   setIndex((n) => n + 1);
+                  if (index + 1 === items.length) {
+                    const nextScore = scoreQuiz(items, nextAnswers);
+                    recordAttempt({
+                      level: levelId,
+                      correct: nextScore.correct,
+                      total: items.length,
+                    });
+                  }
                 }}
               >
                 {index + 1 === items.length ? "See your score" : "Next print"}
@@ -223,5 +234,15 @@ function ChoiceList({
         );
       })}
     </div>
+  );
+}
+
+function ProgressNote({ levelId, label }: { levelId: LevelId; label: string }) {
+  const summary = progressForLevel(loadProgress(), levelId);
+  if (!summary) return null;
+  return (
+    <p className="progress-line" data-testid="quiz-progress">
+      {formatProgressLine(summary, label)} Saved on this device.
+    </p>
   );
 }

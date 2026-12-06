@@ -538,6 +538,11 @@ a {
 .quiz-hint p:last-child {
   margin-bottom: 0;
 }
+.progress-line {
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
+  max-width: 65ch;
+}
 
 .choice-grid.choices-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
