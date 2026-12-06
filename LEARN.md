@@ -20,3 +20,7 @@ A small trainer is mostly a data problem. The screens are simple once the animal
 The first version of this trainer started at Advanced, whether you were ready or not. Beginner and Advanced are now two records in `animals.json`, not two code paths. Each level names its animals, its quiz, whether a hint is required, how many answer choices are allowed, the intro steps, and the result copy. Adding a third level, or a fifth beginner animal, should be a JSON change that Zod checks at the door.
 
 The chosen level is stored with theme, scheme and motion in one versioned `track-trainer.prefs` blob. Older single keys (`track-trainer.theme` and friends) are still read and copied into that blob, and they are never deleted. If the new key is broken, the raw value is copied to a timestamped backup first; valid fields are kept, missing ones fall back, and nothing already saved is wiped to make room.
+
+## Telling the visitor a new version is ready
+
+`skipWaiting()` lets a new service worker replace the old cache as soon as it installs. That is good for hikers who should not be stuck on a stale animal file, but the page that is already open still has the old JavaScript in memory. The first time a worker takes control, the app only shows "Available offline". A later take-over, when a worker was already in charge, shows a small reload notice instead of refreshing the page for you. A forced reload in the middle of a quiz would be worse than reading yesterday's script for one more minute.

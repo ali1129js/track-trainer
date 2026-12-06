@@ -101,6 +101,26 @@ a {
   color: var(--text-muted);
   font-size: 0.95rem;
 }
+.pwa-offline {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.pwa-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm, 0.6rem);
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+.pwa-banner p {
+  margin: 0;
+}
 .controls {
   display: flex;
   flex-wrap: wrap;

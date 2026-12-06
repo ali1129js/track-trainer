@@ -20,6 +20,8 @@ import { SchemeSwitch } from "./theme/SchemeSwitch";
 import { ThemePicker } from "./theme/ThemePicker";
 import type { View } from "./lib/routes";
 import { hashFor, parseHash } from "./lib/routes";
+import { OfflineReadyNote, UpdateReadyBanner } from "./components/PwaStatus";
+import { usePwaNotice } from "./lib/usePwaNotice";
 import { AnimalCard } from "./screens/AnimalCard";
 import { AnimalList } from "./screens/AnimalList";
 import { Home } from "./screens/Home";
@@ -37,6 +39,7 @@ export function App() {
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   const [error, setError] = useState<string | null>(null);
   const locked = prefersReducedMotion();
+  const pwaNotice = usePwaNotice();
 
   useEffect(() => applyTheme(theme), [theme]);
   useEffect(() => applyScheme(scheme), [scheme]);
@@ -91,6 +94,7 @@ export function App() {
           <div className="brand">
             <p className="wordmark">Track Trainer</p>
             <p className="tagline">Prints on a Brandenburg path</p>
+            {pwaNotice ? <OfflineReadyNote /> : null}
           </div>
           <div className="controls">
             <LevelSwitch value={level} onChange={changeLevel} labels={labels} />
@@ -118,6 +122,7 @@ export function App() {
             />
           </div>
         </header>
+        {pwaNotice === "update-ready" ? <UpdateReadyBanner /> : null}
         <main id="main">
           {error ? (
             <section className="panel card-3d">

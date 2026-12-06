@@ -2,9 +2,14 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { OfflineReadyNote, UpdateReadyBanner } from "../components/PwaStatus";
+import { usePwaNotice } from "../lib/usePwaNotice";
 import { listPrecacheFiles, precacheUrls, renderServiceWorker, versionFor } from "../../pwa-plugin";
-import { registerServiceWorker } from "../lib/pwa";
+import { registerServiceWorker, startPwa } from "../lib/pwa";
+import type { PwaNotice, SwContainer } from "../lib/pwa";
 
 const template = fs.readFileSync(path.resolve("pwa/sw.template.js"), "utf8");
 const BASE = "/track-trainer/";
@@ -163,5 +168,132 @@ describe("registerServiceWorker", () => {
     const register = vi.fn().mockRejectedValue(new Error("nope"));
     await expect(registerServiceWorker({ register }, BASE)).resolves.toBe(false);
     await expect(registerServiceWorker(undefined, BASE)).resolves.toBe(false);
+  });
+});
+
+function fakeSw(options: { controller?: object | null; registerOk?: boolean } = {}) {
+  const listeners = new Set<() => void>();
+  const register = vi
+    .fn()
+    .mockImplementation(() =>
+      options.registerOk === false ? Promise.reject(new Error("nope")) : Promise.resolve({}),
+    );
+  let controller: unknown | null = options.controller ?? null;
+  return {
+    get controller() {
+      return controller;
+    },
+    register,
+    ready: Promise.resolve({}),
+    addEventListener: (_type: "controllerchange", listener: () => void) => {
+      listeners.add(listener);
+    },
+    removeEventListener: (_type: "controllerchange", listener: () => void) => {
+      listeners.delete(listener);
+    },
+    emit: () => {
+      for (const listener of listeners) listener();
+    },
+    setController: (value: object | null) => {
+      controller = value;
+    },
+  };
+}
+
+describe("startPwa", () => {
+  it("does nothing when service workers are missing", () => {
+    const onNotice = vi.fn();
+    const stop = startPwa(undefined, onNotice, BASE);
+    stop();
+    expect(onNotice).not.toHaveBeenCalled();
+  });
+
+  it("signals available offline when a worker is already in charge", async () => {
+    const onNotice = vi.fn();
+    const sw = fakeSw({ controller: {} });
+    const stop = startPwa(sw, onNotice, BASE);
+    expect(onNotice).toHaveBeenCalledWith("offline-ready");
+    await sw.ready;
+    expect(onNotice).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it("treats the first take-over as available offline, not as an update", async () => {
+    const notices: PwaNotice[] = [];
+    const sw = fakeSw();
+    const stop = startPwa(sw, (notice) => notices.push(notice), BASE);
+    expect(notices).toEqual([]);
+    sw.setController({});
+    sw.emit();
+    expect(notices).toEqual(["offline-ready"]);
+    await sw.ready;
+    expect(notices).toEqual(["offline-ready"]);
+    stop();
+  });
+
+  it("signals a new version when a later worker takes over", () => {
+    const notices: PwaNotice[] = [];
+    const sw = fakeSw({ controller: {} });
+    const stop = startPwa(sw, (notice) => notices.push(notice), BASE);
+    sw.emit();
+    expect(notices).toEqual(["offline-ready", "update-ready"]);
+    stop();
+  });
+
+  it("stops listening after stop() and still registers sw.js", async () => {
+    const onNotice = vi.fn();
+    const sw = fakeSw({ controller: {} });
+    const stop = startPwa(sw, onNotice, BASE);
+    stop();
+    onNotice.mockClear();
+    sw.emit();
+    expect(onNotice).not.toHaveBeenCalled();
+    await expect(sw.register.mock.results[0]?.value).resolves.toEqual({});
+    expect(sw.register).toHaveBeenCalledWith(`${BASE}sw.js`, { scope: BASE });
+  });
+});
+
+function NoticeProbe(props: { container: SwContainer; enabled?: boolean }) {
+  const notice = usePwaNotice(props);
+  return <div data-testid="notice">{notice ?? "none"}</div>;
+}
+
+describe("PWA notices in the page", () => {
+  it("shows Available offline after the first worker takes control", async () => {
+    const sw = fakeSw();
+    render(<NoticeProbe container={sw} enabled />);
+    expect(screen.getByTestId("notice")).toHaveTextContent("none");
+    act(() => {
+      sw.setController({});
+      sw.emit();
+    });
+    expect(screen.getByTestId("notice")).toHaveTextContent("offline-ready");
+    render(<OfflineReadyNote />);
+    expect(screen.getByTestId("pwa-offline")).toHaveTextContent("Available offline");
+  });
+
+  it("offers a reload when a new version is ready", async () => {
+    const sw = fakeSw({ controller: {} });
+    const onReload = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <>
+        <NoticeProbe container={sw} enabled />
+        <UpdateReadyBanner onReload={onReload} />
+      </>,
+    );
+    act(() => {
+      sw.emit();
+    });
+    expect(screen.getByTestId("notice")).toHaveTextContent("update-ready");
+    expect(screen.getByTestId("pwa-update")).toHaveTextContent("New version ready, reload");
+    await user.click(screen.getByRole("button", { name: "Reload" }));
+    expect(onReload).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not watch when disabled", () => {
+    const sw = fakeSw({ controller: {} });
+    render(<NoticeProbe container={sw} enabled={false} />);
+    expect(screen.getByTestId("notice")).toHaveTextContent("none");
   });
 });

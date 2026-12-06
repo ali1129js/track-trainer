@@ -36,6 +36,7 @@ Track Trainer is an installable PWA (free, no account, no API key). The first vi
 
 - `pwa-plugin.ts` writes `dist/sw.js` at build time from `pwa/sw.template.js`, listing every built file. The cache name carries a hash of the build, so a new deploy replaces the old cache.
 - Pages load network first (so a new deploy shows up) and fall back to the cached copy when offline. Data, images and scripts are served from the cache.
+- After the first visit the header shows "Available offline". When a new deploy takes over an already open page, a small "New version ready, reload" notice appears. Reload to get the new scripts; the quiz you were in the middle of is not saved yet.
 - Photographs hosted elsewhere are not cached; only the local copies are used, with credits.
 - Tests (`src/test/pwa.test.ts`) run the real worker against a fake cache and a dead network.
 - Check by hand: `npm run build && npm run preview`, open the page once, tick "Offline" in the browser DevTools Network tab, and reload. Use "Install app" in the browser menu to add it to a phone.
