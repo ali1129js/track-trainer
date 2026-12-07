@@ -62,6 +62,14 @@ Facts in `public/animals.json` come from the publications below. Where sources d
 
 Naturpark Nassau (source 5) is also used for: hare (about 5 cm long and 3 cm wide; hind feet set in front of the front feet), squirrel (about 4 cm long and 2 cm wide; front feet side by side), red deer (8–9 cm long and 6–7 cm wide for a stag, hinds a little smaller; hind foot steps into the front slot; step 80–150 cm; dewclaws in a jump or gallop) and birds (four toes, three forward and one back, the middle one longest; mallard print about 5 cm; mute swan middle toe up to 16 cm; songbirds have a long hind toe; small birds leave faint prints). AlwaysTracking (source 6) is also used for hare (front 5.6 × 3.7 cm, hind 6.7 × 4.2 cm) and red squirrel (front 4 × 2.8 cm, hind 3.9 × 3 cm).
 
+## Sizes used by the print-size helper
+
+18. ISO/IEC 7810, ID-1 format: payment and identity cards measure 85.60 × 53.98 mm. Used for the bank-card reference and the on-screen ruler calibration.
+
+19. European Central Bank. "Common sides" (euro coin specifications).  
+    https://www.ecb.europa.eu/euro/coins/common/html/index.en.html (also Council Regulation (EC) No 975/98)  
+    Coin diameters: 5 cent 21.25 mm, 1 euro 23.25 mm, 2 euro 25.75 mm.
+
 ## Presence in Brandenburg
 
 15. Landesamt für Umwelt Brandenburg (LfU). "Wolfsbestand Brandenburg."  

@@ -26,6 +26,7 @@ import { AnimalCard } from "./screens/AnimalCard";
 import { AnimalList } from "./screens/AnimalList";
 import { Home } from "./screens/Home";
 import { Lookup } from "./screens/Lookup";
+import { Measure } from "./screens/Measure";
 import { Quiz } from "./screens/Quiz";
 
 export function App() {
@@ -149,7 +150,10 @@ export function App() {
               levelId={level}
               onHome={() => go({ name: "home" })}
               onOpenAnimal={(id) => go({ name: "card", id })}
+              onMeasure={() => go({ name: "measure" })}
             />
+          ) : view.name === "measure" ? (
+            <Measure onLookup={() => go({ name: "lookup" })} onHome={() => go({ name: "home" })} />
           ) : view.name === "list" ? (
             <AnimalList
               catalogue={catalogue}
@@ -186,6 +190,7 @@ export function App() {
               onQuiz={() => go({ name: "quiz" })}
               onLookup={() => go({ name: "lookup" })}
               onBrowse={() => go({ name: "list" })}
+              onMeasure={() => go({ name: "measure" })}
             />
           )}
         </main>

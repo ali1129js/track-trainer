@@ -15,6 +15,7 @@ Field notes are for learning on a hike, not a guarantee. A single print, especia
 - Lookup: answer clue questions and watch the list shrink.
 - Animal cards: a licensed photo, an original SVG diagram, field notes and lookalikes.
 - Twelve cards in Advanced: domestic dog, red fox, grey wolf, domestic cat, roe deer, wild boar, European badger, European hare, red squirrel, Eurasian otter, red deer, and one clearly labelled group card for birds.
+- **Measure a print** (`#/measure`): put a coin or bank card next to a print, tap both ends of it and both edges of the print in your photo, and get a width range in centimetres. There is also a typed mode for a ruler held against the photo, and an on-screen ruler you calibrate with a bank card. The photo stays on the device; no scale means no number.
 - Shared themes: Clay, Nordic, Gloss, and Neon labelled optional. Default is Gloss in dark. Motion is off unless you turn it on; `prefers-reduced-motion` forces static.
 - Finished quiz scores are saved in the browser (last score, best score, and how many rounds), separately from theme prefs. An older record is migrated, not wiped.
 

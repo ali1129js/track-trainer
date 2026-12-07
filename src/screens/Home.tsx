@@ -7,9 +7,10 @@ interface Props {
   onQuiz: () => void;
   onLookup: () => void;
   onBrowse: () => void;
+  onMeasure?: () => void;
 }
 
-export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse }: Props) {
+export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure }: Props) {
   const beginner = levelId === "beginner";
 
   return (
@@ -32,9 +33,11 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse }: Props) 
               line, in staggered pairs, or in groups of four.
             </p>
             <p>
-              The set is small on purpose: domestic dog, red fox, grey wolf, domestic cat, roe deer,
-              wild boar and European badger. Dogs and house cats are here because you will meet them
-              on real walks, and they are the usual confusion for fox and wolf.
+              The set covers the prints you are most likely to meet: domestic dog, red fox, grey
+              wolf, domestic cat, roe deer, wild boar, European badger, European hare, red squirrel,
+              Eurasian otter, red deer, and a group card for birds. Dogs and house cats are here
+              because you will meet them on real walks, and they are the usual confusion for fox and
+              wolf.
             </p>
             <p className="muted">{catalogue.measurementNote}</p>
           </>
@@ -72,6 +75,14 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse }: Props) 
             </p>
           </button>
         </li>
+        {!beginner && onMeasure ? (
+          <li>
+            <button type="button" className="action-card card-3d" onClick={onMeasure}>
+              <h3>Measure a print</h3>
+              <p>Line up a coin or card in your photo and get a width range in centimetres.</p>
+            </button>
+          </li>
+        ) : null}
       </ul>
     </div>
   );

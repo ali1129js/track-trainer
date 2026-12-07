@@ -19,9 +19,10 @@ interface Props {
   levelId: LevelId;
   onOpenAnimal: (id: string) => void;
   onHome: () => void;
+  onMeasure?: () => void;
 }
 
-export function Lookup({ catalogue, levelId, onOpenAnimal, onHome }: Props) {
+export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: Props) {
   const [clues, setClues] = useState<LookupClues>(EMPTY_CLUES);
   const beginner = levelId === "beginner";
   const scoped = scopedCatalogue(catalogue, levelId);
@@ -127,6 +128,11 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome }: Props) {
                     Not sure
                   </button>
                 </div>
+                {onMeasure ? (
+                  <button type="button" className="link-button" onClick={onMeasure}>
+                    No ruler? Measure it from a photo
+                  </button>
+                ) : null}
               </fieldset>
               <fieldset>
                 <legend>How do the prints run along the path?</legend>

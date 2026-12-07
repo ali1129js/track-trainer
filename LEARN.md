@@ -39,3 +39,18 @@ Hare, red squirrel, otter and red deer were added, plus a "Birds (group)" card. 
 - **Licences per file.** CC BY-SA 2.5 and 4.0, CC BY 4.0 and CC0 all appear. Each photo keeps its author, licence link, source URL and the change made, both in `animals.json` and in `SOURCES.md`, and a test checks that each new photo's author appears in `SOURCES.md`.
 
 Try on paper: the hare and squirrel both make groups of four. Which single clue in the lookup would you add to tell them apart quickly (hint: how the two front prints sit)?
+
+## A measuring tool that admits what it does not know (TT-04)
+
+`src/lib/measure.ts` holds the maths; `src/screens/Measure.tsx` only collects points and shows the answer. That split is what makes the helper testable without a browser.
+
+- **Scale from a known object.** A 2 euro coin is 25.75 mm (ECB) and a bank card is 85.60 mm (ISO/IEC 7810 ID-1). If the coin is 206 px long in the photo and the print is 400 px wide, the print is 400 × 25.75 / 206 ≈ 50 mm. Pixels cancel out, so the same function works for screen millimetres in the typed mode.
+- **Always a range.** Each tap can be off by a few pixels at both ends, so the low end uses the shortest print and longest reference that fit the taps, and the high end the opposite. A further ±10 % covers a camera that is not square to the ground or a coin lying higher than the print. The result reads "about 5 cm, likely 4.4–5.7 cm", and the lookup buckets it overlaps are both offered.
+- **No scale, no number.** The return type is a discriminated union: `no-scale`, `too-small` or `estimate`. The UI cannot show centimetres unless the type says it has them. A reference shorter than 30 px is refused instead of producing a confident-looking number.
+- **An on-screen ruler needs calibration.** CSS centimetres are not real centimetres on most screens. The visitor lays a bank card on the screen and moves a slider until the box matches. That calibration is saved only when they press Save, in its own versioned `track-trainer.ruler` key; an unreadable old value is copied to a backup key before it is replaced.
+- **Privacy by design.** The photo is opened with `URL.createObjectURL`, drawn in an `<img>`, and released when a new photo is picked or the screen closes. Nothing is uploaded or stored.
+- **A real-browser check found two layout bugs jsdom could not.** The ruler stretched the page column at 390 px (fixed with `min-width: 0` on stack children, so the ruler scrolls inside its panel), and the step text changed height between steps, shifting the photo under the visitor's finger (fixed with a reserved height). axe then asked for the scrollable ruler area to be focusable, so keyboard users can scroll it.
+
+Also in this commit: `.prettierignore` now protects `src/theme/universal.css`. A broad `prettier --write src` in TT-03 had reformatted that shared copy; it is restored byte-for-byte to the showcase file, and the home text now lists all twelve cards.
+
+Try on paper: a fox print photographed at a 30 degree tilt looks about 13 % narrower across the tilt direction (cos 30° ≈ 0.87). Does the ±10 % margin cover that? What would you tell the hiker?
