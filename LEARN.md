@@ -54,3 +54,14 @@ Try on paper: the hare and squirrel both make groups of four. Which single clue 
 Also in this commit: `.prettierignore` now protects `src/theme/universal.css`. A broad `prettier --write src` in TT-03 had reformatted that shared copy; it is restored byte-for-byte to the showcase file, and the home text now lists all twelve cards.
 
 Try on paper: a fox print photographed at a 30 degree tilt looks about 13 % narrower across the tilt direction (cos 30° ≈ 0.87). Does the ±10 % margin cover that? What would you tell the hiker?
+
+## Trail patterns as data you can test (TT-05)
+
+A single print photo is a poor way to learn gait. The three patterns the lookup asks about (straight line, staggered pairs, groups of 4) are now original SVG diagrams, on every Advanced animal card (next to the fox trail photo where there is one) and in a "What do the three patterns look like?" help panel under the gait question.
+
+- **Geometry lives in a function.** `trailMarks(pattern)` in `src/lib/trail.ts` returns the mark positions; `TrailDiagram` only draws them. Tests check the shape itself: a straight line has one y value, pairs alternate left and right while moving forward, groups contain exactly four marks with a gap between groups longer than any group, and every mark stays inside the drawing so nothing is cropped at 390 px.
+- **Teaching shapes, not tracings.** The marks are plain ovals, not species prints, and the caption says the direction of travel and that the drawing is not to scale.
+- **Theme-proof by construction.** Every fill and stroke is `currentColor` at different opacities, on the `--surface-2` panel background. A test asserts that no other colour value appears, and a real-browser axe pass in Gloss and Neon, light and dark, at 1280 and 390 px found no serious issues and no overflow.
+- **Beginner stays simple.** Beginner cards do not show the trail diagram; that level teaches print shape first.
+
+Try on paper: draw a trotting fox that "schnürt" next to a trotting dog. What single measurement would show the difference in the diagram (hint: the sideways distance of each print from the dashed line)?

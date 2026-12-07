@@ -1,3 +1,4 @@
+import { TrailDiagram } from "../components/TrailDiagram";
 import { findAnimal, requireAnimal } from "../lib/animals";
 import { isAnimalInLevel } from "../lib/levels";
 import type { Catalogue, LevelId } from "../lib/schema";
@@ -42,9 +43,12 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         )}
         {animal.images.trackPhoto ? <TrackImage image={animal.images.trackPhoto} /> : null}
         <TrackDiagram animal={animal} />
-        {beginner ? null : animal.images.trailPhoto ? (
-          <TrackImage image={animal.images.trailPhoto} />
-        ) : null}
+        {beginner ? null : (
+          <div className="trail-pair">
+            <TrailDiagram pattern={animal.gait.typical} />
+            {animal.images.trailPhoto ? <TrackImage image={animal.images.trailPhoto} /> : null}
+          </div>
+        )}
         {beginner ? (
           <>
             <h3>What to look for</h3>

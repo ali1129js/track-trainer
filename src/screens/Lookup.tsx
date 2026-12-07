@@ -1,3 +1,4 @@
+import { TrailDiagram } from "../components/TrailDiagram";
 import { useState } from "react";
 import type { GaitPattern, LevelId, WidthBucket } from "../lib/schema";
 import type { Catalogue } from "../lib/schema";
@@ -157,6 +158,18 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                     Not sure
                   </button>
                 </div>
+                <details className="trail-help">
+                  <summary>What do the three patterns look like?</summary>
+                  <div className="trail-help-grid">
+                    {(["straight-line", "pairs", "groups-of-4"] as const).map((p) => (
+                      <TrailDiagram key={p} pattern={p} compact />
+                    ))}
+                  </div>
+                  <p className="muted">
+                    Direction of travel is left to right. These are teaching shapes, not to scale.
+                    Follow a trail for several steps before you decide: one stretch can change gait.
+                  </p>
+                </details>
                 <p className="hint">
                   Straight line: prints fall almost on one string (foxes often do this). Staggered
                   pairs: left and right sit in a wider double row (dogs and badgers often do).

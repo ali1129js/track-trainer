@@ -707,3 +707,60 @@ a {
 .stack > * {
   min-width: 0;
 }
+
+/* ---------- Trail-pattern diagrams (TT-05) ---------- */
+.trail {
+  margin: var(--space-4) 0;
+  min-width: 0;
+}
+.trail-svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  aspect-ratio: 300 / 90;
+  margin-inline: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.trail figcaption {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.trail.compact {
+  margin: 0;
+}
+.trail.compact figcaption {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+.trail-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.trail-help {
+  margin-top: var(--space-3);
+}
+.trail-help summary {
+  cursor: pointer;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.trail-help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+@media (max-width: 639px) {
+  .trail-help-grid {
+    grid-template-columns: 1fr;
+  }
+}
