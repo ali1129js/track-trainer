@@ -15,8 +15,8 @@ describe("quiz scoring", () => {
       choiceId: item.animalId,
     }));
     const result = scoreQuiz(advanced, answers);
-    expect(result.total).toBe(7);
-    expect(result.correct).toBe(7);
+    expect(result.total).toBe(12);
+    expect(result.correct).toBe(12);
     expect(result.answers.every((row) => row.correct)).toBe(true);
   });
 
@@ -26,7 +26,7 @@ describe("quiz scoring", () => {
       choiceId: index === 0 ? "domestic-dog" : item.animalId,
     }));
     const result = scoreQuiz(advanced, answers);
-    expect(result.correct).toBe(6);
+    expect(result.correct).toBe(11);
     expect(result.answers[0]?.correct).toBe(false);
     expect(isCorrectChoice(advanced[0]!, "red-fox")).toBe(true);
   });

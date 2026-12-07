@@ -10,11 +10,11 @@ Field notes are for learning on a hike, not a guarantee. A single print, especia
 
 ## What is in it
 
-- Two levels, switched at the top: **Beginner** is the default (dog, cat, roe deer and wild boar; two or three names; a hint; a three-step intro). **Advanced** is the original set of seven animals with four names and the field reasons why.
+- Two levels, switched at the top: **Beginner** is the default (dog, cat, roe deer and wild boar; two or three names; a hint; a three-step intro). **Advanced** has all twelve cards with four names and the field reasons why.
 - Quiz: a real track photo, then an explanation. Beginner uses one plain clue at a time. Advanced uses toe count, claw marks, width in centimetres, and gait.
 - Lookup: answer clue questions and watch the list shrink.
 - Animal cards: a licensed photo, an original SVG diagram, field notes and lookalikes.
-- Seven animals in Advanced: domestic dog, red fox, grey wolf, domestic cat, roe deer, wild boar and European badger.
+- Twelve cards in Advanced: domestic dog, red fox, grey wolf, domestic cat, roe deer, wild boar, European badger, European hare, red squirrel, Eurasian otter, red deer, and one clearly labelled group card for birds.
 - Shared themes: Clay, Nordic, Gloss, and Neon labelled optional. Default is Gloss in dark. Motion is off unless you turn it on; `prefers-reduced-motion` forces static.
 - Finished quiz scores are saved in the browser (last score, best score, and how many rounds), separately from theme prefs. An older record is migrated, not wiped.
 
@@ -33,7 +33,7 @@ npm run preview
 
 ## Offline use
 
-Track Trainer is an installable PWA (free, no account, no API key). The first visit downloads the whole app: page, scripts, `animals.json`, icons and every local track photo (about 4 MB). After that the quiz, lookup and animal cards work without a signal for the animals in the set.
+Track Trainer is an installable PWA (free, no account, no API key). The first visit downloads the whole app: page, scripts, `animals.json`, icons and every local track photo (about 5 MB). After that the quiz, lookup and animal cards work without a signal for the animals in the set.
 
 - `pwa-plugin.ts` writes `dist/sw.js` at build time from `pwa/sw.template.js`, listing every built file. The cache name carries a hash of the build, so a new deploy replaces the old cache.
 - Pages load network first (so a new deploy shows up) and fall back to the cached copy when offline. Data, images and scripts are served from the cache.

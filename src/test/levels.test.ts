@@ -26,9 +26,9 @@ describe("level helpers", () => {
     expect(isAnimalInLevel(catalogue, "advanced", "red-fox")).toBe(true);
   });
 
-  it("keeps Advanced at the full set of seven", () => {
-    expect(animalsForLevel(catalogue, "advanced")).toHaveLength(7);
-    expect(quizForLevel(catalogue, "advanced")).toHaveLength(7);
+  it("keeps Advanced at the full set of twelve", () => {
+    expect(animalsForLevel(catalogue, "advanced")).toHaveLength(12);
+    expect(quizForLevel(catalogue, "advanced")).toHaveLength(12);
     expect(requireLevel(catalogue, "advanced").introSteps).toEqual([]);
   });
 

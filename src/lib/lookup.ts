@@ -25,6 +25,11 @@ export const EMPTY_CLUES: LookupClues = {
 
 export const BEGINNER_TOE_OPTIONS = [2, 4] as const;
 
+/** Words for a non-hoofed foot: birds have feet with toe lines, mammals have paws. */
+export function footWord(animal: Animal): string {
+  return animal.id === "birds" ? "bird feet" : "a paw";
+}
+
 export function isHoofed(animal: Animal): boolean {
   return animal.claws.visible === "hooves";
 }
@@ -128,12 +133,12 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
       reasons.push(
         clues.kind === "hoof"
           ? `${animal.commonName} leaves hooves, not a paw.`
-          : `${animal.commonName} leaves a paw, not hooves.`,
+          : `${animal.commonName} leaves ${footWord(animal)}, not hooves.`,
       );
     } else {
       mismatches.push(
         clues.kind === "hoof"
-          ? `${animal.commonName} leaves a paw, not hooves.`
+          ? `${animal.commonName} leaves ${footWord(animal)}, not hooves.`
           : `${animal.commonName} leaves hooves, not a paw.`,
       );
     }

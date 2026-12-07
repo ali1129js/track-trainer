@@ -8,7 +8,7 @@ const raw = JSON.parse(readFileSync(resolve("public/animals.json"), "utf8")) as 
 describe("animal catalogue schema", () => {
   it("validates the shipped animals.json", () => {
     const data = parseCatalogue(raw);
-    expect(data.animals).toHaveLength(7);
+    expect(data.animals).toHaveLength(12);
     expect(data.defaultLevel).toBe("beginner");
     expect(data.animals.map((a) => a.id)).toEqual([
       "domestic-dog",
@@ -18,13 +18,18 @@ describe("animal catalogue schema", () => {
       "roe-deer",
       "wild-boar",
       "european-badger",
+      "european-hare",
+      "red-squirrel",
+      "eurasian-otter",
+      "red-deer",
+      "birds",
     ]);
   });
 
-  it("keeps the Advanced quiz unchanged", () => {
+  it("keeps the original seven Advanced questions unchanged, first and in order", () => {
     const data = parseCatalogue(raw);
-    const quiz = quizForLevel(data, "advanced");
-    expect(quiz).toHaveLength(7);
+    const quiz = quizForLevel(data, "advanced").slice(0, 7);
+    expect(quizForLevel(data, "advanced")).toHaveLength(12);
     expect(quiz.map((item) => [item.id, item.animalId, item.image, item.choices])).toEqual([
       ["q-fox", "red-fox", "trackPhoto", ["red-fox", "domestic-dog", "domestic-cat", "grey-wolf"]],
       [

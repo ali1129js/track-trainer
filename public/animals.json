@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-05",
+  "version": 3,
+  "updated": "2026-12-07",
   "region": "German and Brandenburg woods",
   "measurementNote": "Print width is a range, not a single number. It changes with age, sex, gait and how soft the ground is. The German official wolf figures from the DBBW are measured without the claws. The AlwaysTracking 2021 sheet measures including claws (and excluding dewclaws on hooved animals). Both are cited in SOURCES.md. Treat centimetres as a guide you check against the trail, not a verdict.",
   "defaultLevel": "beginner",
@@ -375,6 +375,262 @@
         "trailPhoto": null,
         "diagramId": "european-badger"
       }
+    },
+    {
+      "id": "european-hare",
+      "commonName": "European hare",
+      "germanName": "Feldhase",
+      "scientificName": "Lepus europaeus",
+      "presence": "Common on field edges, meadows and open woodland in Brandenburg. The hopping trail is one of the easiest to spot in snow or on a sandy track.",
+      "toes": {
+        "front": 4,
+        "hind": 4,
+        "lookup": [4],
+        "note": "The front foot has five toes, but usually only four register; the long hind foot has four. The soles are covered in fur, so the pads look blurred rather than crisp."
+      },
+      "claws": {
+        "visible": "usually",
+        "note": "All toes carry claws, and they often print clearly in front of the blurred, furry toes."
+      },
+      "widthCm": {
+        "min": 3,
+        "max": 4.5,
+        "typical": "Naturpark Nassau: about 5 cm long and 3 cm wide. AlwaysTracking (claws included): front about 5.6 × 3.7 cm, hind about 6.7 × 4.2 cm. A running hare often prints only the front part of the hind foot, so length varies more than width.",
+        "buckets": ["under-4", "4-to-6"]
+      },
+      "gait": {
+        "typical": "groups-of-4",
+        "also": [],
+        "note": "A hare hops. The two long hind feet land side by side in front of the two front feet, which sit one behind the other. That gives a Y or T shape; the faster the hare, the longer the gap between groups."
+      },
+      "fieldClues": [
+        "Groups of four in a Y or T shape: two large hind prints in front, two small front prints behind and one behind the other.",
+        "Furry soles, so you see blurred toes and claw tips, not a clear pad.",
+        "Hind prints are clearly longer than front prints, especially at a slow hop.",
+        "A young hare and a wild rabbit leave the same pattern, only smaller and with shorter gaps."
+      ],
+      "lookalikeIds": ["red-squirrel"],
+      "caution": "A wild rabbit leaves the same Y-shaped group, only smaller. A squirrel group looks similar, but its front feet sit side by side, not one behind the other.",
+      "images": {
+        "trackPhoto": null,
+        "trailPhoto": {
+          "webp": "images/tracks/hare-trail.webp",
+          "avif": "images/tracks/hare-trail.avif",
+          "commonsTitle": "File:Hasenspuren 1.JPG",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasenspuren_1.JPG",
+          "author": "Böhringer Friedrich",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "alt": "One hop group of a European hare in snow: two small front prints one behind the other, and two larger hind prints side by side in front of them.",
+          "changes": "Cropped, resized and converted to WebP and AVIF."
+        },
+        "diagramId": "european-hare"
+      }
+    },
+    {
+      "id": "red-squirrel",
+      "commonName": "Red squirrel",
+      "germanName": "Eichhörnchen",
+      "scientificName": "Sciurus vulgaris",
+      "presence": "Common in Brandenburg's pine and mixed woods, parks and gardens. On the ground it bounds from tree to tree, so a trail often starts or ends at a trunk.",
+      "toes": {
+        "front": 4,
+        "hind": 5,
+        "lookup": [4, 5],
+        "note": "Four long toes on the front foot and five on the hind foot. On the hind foot the three middle toes are longer than the outer two."
+      },
+      "claws": {
+        "visible": "usually",
+        "note": "Long, sharp claws on every toe. They show in almost every clear print."
+      },
+      "widthCm": {
+        "min": 2,
+        "max": 3.5,
+        "typical": "Naturpark Nassau: about 4 cm long and 2 cm wide. AlwaysTracking (claws included): front about 4 × 2.8 cm, hind about 3.9 × 3 cm. ANL Bayern gives a hind-foot length of 3–5 cm.",
+        "buckets": ["under-4"]
+      },
+      "gait": {
+        "typical": "groups-of-4",
+        "also": [],
+        "note": "A squirrel bounds. The bigger hind feet land in front of the front feet, and the two front feet sit side by side (parallel), unlike a hare. The four prints are often close together, and the trail runs between trees."
+      },
+      "fieldClues": [
+        "Compact groups of four, with both front prints side by side behind the hind prints.",
+        "Long, thin toes with claw marks: four in front, five behind.",
+        "Small: about 2–3.5 cm wide.",
+        "The trail usually starts or ends at the foot of a tree."
+      ],
+      "lookalikeIds": ["european-hare"],
+      "caution": "In soft snow the toes blur and a squirrel group can look like a small hare. Check whether the two front prints sit side by side (squirrel) or one behind the other (hare), and whether the trail leads to a tree.",
+      "images": {
+        "trackPhoto": null,
+        "trailPhoto": {
+          "webp": "images/tracks/squirrel-trail.webp",
+          "avif": "images/tracks/squirrel-trail.avif",
+          "commonsTitle": "File:Red squirrel footprints in snow.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_squirrel_footprints_in_snow.jpg",
+          "author": "Ypsilon from Finland",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "alt": "One bounding group of a red squirrel in snow: four small prints close together, with the front pair side by side.",
+          "changes": "Cropped to the print group and converted to WebP and AVIF."
+        },
+        "diagramId": "red-squirrel"
+      }
+    },
+    {
+      "id": "eurasian-otter",
+      "commonName": "Eurasian otter",
+      "germanName": "Fischotter",
+      "scientificName": "Lutra lutra",
+      "presence": "Brandenburg has one of the largest otter populations in Germany, found along rivers, lakes, fish ponds and ditches almost across the whole Land. You are far more likely to find prints on a muddy bank or under a bridge than to see the animal.",
+      "toes": {
+        "front": 5,
+        "hind": 5,
+        "lookup": [5],
+        "note": "Five rounded toes on each foot. The front print is rounder and shorter; the hind print is longer and often shows part of the sole. Webbing between the toes shows only in soft, fine mud."
+      },
+      "claws": {
+        "visible": "usually",
+        "note": "Sources disagree here. info fauna (the Swiss otter centre) says the short, broad-based claws print clearly; Fischotter Thüringen says claw marks are often very faint, so the toes look drop-shaped. Treat a missing claw mark as weak evidence."
+      },
+      "widthCm": {
+        "min": 5,
+        "max": 8,
+        "typical": "BUND Mecklenburg-Vorpommern: 5–7 cm wide and 6–12 cm long. Fischotter Thüringen: 5–8 cm wide. Deutsche Wildtier Stiftung: about 7 cm long and 5.5 cm wide. info fauna: front 4–7 cm long, hind 7–9 cm long.",
+        "buckets": ["4-to-6", "over-6"]
+      },
+      "gait": {
+        "typical": "groups-of-4",
+        "also": ["pairs"],
+        "note": "Otters bound and lope, so prints often come in groups. The Deutsche Wildtier Stiftung notes that an otter can leave up to 20 different print patterns depending on gait, so the pattern alone is weak evidence. In wet mud or snow, a tail drag between the prints is a strong clue."
+      },
+      "fieldClues": [
+        "Five rounded toes, usually at the water's edge, under bridges or on a sandy bank.",
+        "Broad, almost square print, about 5–8 cm wide.",
+        "Webbing between the toes in fine mud, and sometimes a tail drag.",
+        "Fish-scented droppings or spraint on raised spots nearby support the ID."
+      ],
+      "lookalikeIds": ["european-badger", "domestic-dog"],
+      "caution": "In poor mud a raccoon or a mink print can look like an otter, and on firm ground a toe can fail to print, making a four-toed mark. Put a coin or key next to the print before you photograph it, so the size can be checked later.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/otter-print.webp",
+          "avif": "images/tracks/otter-print.avif",
+          "commonsTitle": "File:Fischotter-trittsiegel-1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fischotter-trittsiegel-1.jpg",
+          "author": "Kiki63",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Two Eurasian otter prints in grey mud next to a yellow ruler, with rounded toes and a broad pad.",
+          "changes": "Converted to WebP and AVIF."
+        },
+        "trailPhoto": null,
+        "diagramId": "eurasian-otter"
+      }
+    },
+    {
+      "id": "red-deer",
+      "commonName": "Red deer",
+      "germanName": "Rothirsch",
+      "scientificName": "Cervus elaphus",
+      "presence": "Red deer live in several large forest areas of Brandenburg and are a regular game species there, though less widespread than roe deer. A big cloven slot on a forest road is often red deer.",
+      "toes": {
+        "front": 2,
+        "hind": 2,
+        "lookup": [2],
+        "note": "Two hoof marks (a cloven hoof), broad and with rounded tips. Dewclaws show when the deer gallops or the ground is soft."
+      },
+      "claws": {
+        "visible": "hooves",
+        "note": "These are hooves, not clawed pads."
+      },
+      "widthCm": {
+        "min": 6,
+        "max": 7,
+        "typical": "Naturpark Nassau: 8–9 cm long and 6–7 cm wide for a stag; hinds a little smaller. The Deutsche Wildtier Stiftung notes that its figures are for average males and that females and young can be slightly smaller, so a hind or young deer can measure a little under 6 cm.",
+        "buckets": ["4-to-6", "over-6"]
+      },
+      "gait": {
+        "typical": "straight-line",
+        "also": ["groups-of-4"],
+        "note": "A walking red deer puts the hind foot into or right next to the front slot, so you often see a fairly straight line of large slots and sometimes four hoof marks in one place. Naturpark Nassau gives a step of 80–150 cm. A gallop leaves groups of four with dewclaws."
+      },
+      "fieldClues": [
+        "Two broad hoof marks with rounded tips, clearly larger than a roe slot.",
+        "About 6–7 cm wide and 8–9 cm long for an adult stag.",
+        "A walking trail is a fairly straight line; the hind foot lands in or next to the front slot.",
+        "Dewclaws mean a fast gait or soft ground, and they sit straight behind the hooves, not off to the side as in wild boar."
+      ],
+      "lookalikeIds": ["roe-deer", "wild-boar"],
+      "caution": "A fallow deer slot is smaller and more pointed, and a young red deer overlaps it. A wild boar's dewclaws sit wider, to the sides of the hooves.",
+      "images": {
+        "trackPhoto": {
+          "webp": "images/tracks/red-deer-print.webp",
+          "avif": "images/tracks/red-deer-print.avif",
+          "commonsTitle": "File:Em - Cervus elaphus elaphus hoofprint - 1.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Em_-_Cervus_elaphus_elaphus_hoofprint_-_1.jpg",
+          "author": "Emőke Dénes",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "A red deer hoofprint pressed into gravelly ground, showing two broad hoof halves.",
+          "changes": "Resized and converted to WebP and AVIF."
+        },
+        "trailPhoto": null,
+        "diagramId": "red-deer"
+      }
+    },
+    {
+      "id": "birds",
+      "commonName": "Birds (group)",
+      "germanName": "Vögel (Gruppe)",
+      "scientificName": "Aves (several species)",
+      "presence": "Birds leave prints everywhere: songbirds and pigeons on paths and in gardens, crows on fields, ducks and herons at the water. This is one group card, not a species ID.",
+      "beginnerSummary": "A bird print is thin lines, not a paw: three toes point forward and one points back.",
+      "toes": {
+        "front": 4,
+        "hind": 4,
+        "lookup": [4],
+        "note": "Birds have two feet, each usually printing four toes: three pointing forward and one pointing back. The middle front toe is the longest. There are no pads like a mammal's. Songbirds have a long hind toe."
+      },
+      "claws": {
+        "visible": "usually",
+        "note": "Songbirds leave long, slim toes with visible claw tips. Small, light birds often leave faint prints."
+      },
+      "widthCm": {
+        "min": 2,
+        "max": 16,
+        "typical": "For birds, sources give length rather than width, and the range is huge. Small songbirds leave prints of only a few centimetres; Naturpark Nassau gives about 5 cm for a mallard and up to 16 cm for the middle toe of a mute swan. Water birds often show webbing between the front toes.",
+        "buckets": ["under-4", "4-to-6", "over-6"]
+      },
+      "gait": {
+        "typical": "straight-line",
+        "also": ["pairs"],
+        "note": "Pigeons, crows and many larger birds walk, leaving alternating prints in a near straight line, often with toe drag in snow. Crows and magpies also hop (Deutsche Wildtier Stiftung), and many small songbirds only hop, so both feet land side by side as a pair. In the lookup, pick a line for a walking bird and pairs for a hopping one."
+      },
+      "fieldClues": [
+        "Thin toe lines meeting at one point: three forward, one back. No pad, no paw.",
+        "Side-by-side pairs mean a hopping bird; alternating prints mean a walking bird.",
+        "Webbing between the front toes points to a water bird such as a duck or swan.",
+        "Size and the length of the back toe help narrow it down, but this card stays at the group level."
+      ],
+      "lookalikeIds": ["red-squirrel"],
+      "caution": "Do not try to name a bird species from one print. In melting snow, small bird prints blur and can look like a tiny mammal; look for the thin, straight toe lines.",
+      "images": {
+        "trackPhoto": null,
+        "trailPhoto": {
+          "webp": "images/tracks/bird-trail.webp",
+          "avif": "images/tracks/bird-trail.avif",
+          "commonsTitle": "File:Bird tracks in the snow.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_tracks_in_the_snow.jpg",
+          "author": "Lusyanya",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "alt": "Several lines of small bird prints in snow, each with three thin toes pointing forward and one back, joined by faint toe-drag marks. The species is not identified.",
+          "changes": "Cropped, resized and converted to WebP and AVIF."
+        },
+        "diagramId": "birds"
+      }
     }
   ],
   "levels": [
@@ -461,7 +717,12 @@
         "domestic-cat",
         "roe-deer",
         "wild-boar",
-        "european-badger"
+        "european-badger",
+        "european-hare",
+        "red-squirrel",
+        "eurasian-otter",
+        "red-deer",
+        "birds"
       ],
       "introSteps": [],
       "hintsRequired": false,
@@ -530,6 +791,46 @@
           "choices": ["european-badger", "domestic-dog", "red-fox", "grey-wolf"],
           "prompt": "Two broad prints in cracked mud, a little off the main path. How many toes do you count?",
           "why": "Five toes and long claw marks, especially clear on the upper print. That is the giveaway: dogs, foxes and wolves show four toes. The pad is broad and kidney-shaped; a badger walks on its soles, so the print can look like a tiny bear track. The two prints sit as a slightly pigeon-toed pair, not on a tight straight line. Width is typically about 4–6.5 cm."
+        },
+        {
+          "id": "q-hare",
+          "animalId": "european-hare",
+          "image": "trailPhoto",
+          "choices": ["european-hare", "red-squirrel", "roe-deer", "red-fox"],
+          "prompt": "Fresh snow on a field edge. You find this group of four prints, then another group a long step further on. What left it?",
+          "why": "Two large prints side by side in front and two smaller ones behind, one behind the other: that Y or T shape is a hopping hare. The hind feet land in front of the front feet. A squirrel also bounds in groups of four, but its front feet sit side by side and the trail runs to a tree. A fox or roe deer would leave single prints in a line, not groups."
+        },
+        {
+          "id": "q-squirrel",
+          "animalId": "red-squirrel",
+          "image": "trailPhoto",
+          "choices": ["red-squirrel", "european-hare", "domestic-cat", "red-fox"],
+          "prompt": "Under the pines, a short trail of small, tight groups runs from one trunk to the next. What left this group?",
+          "why": "Four small prints close together, with the front pair side by side, is the bounding pattern of a squirrel. The prints are only about 2–3.5 cm wide, and a trail from tree to tree fits too. A hare's front feet sit one behind the other, and a cat or fox walks in a line of single prints."
+        },
+        {
+          "id": "q-otter",
+          "animalId": "eurasian-otter",
+          "image": "trackPhoto",
+          "choices": ["eurasian-otter", "european-badger", "domestic-dog", "red-fox"],
+          "prompt": "On a muddy bank under a bridge you find these prints, with a ruler for scale. What left them?",
+          "why": "Five rounded toes and a broad, almost square print about 5–8 cm wide, right at the water, fit an otter. A dog or fox shows four toes. A badger has five toes too, but with long claws well ahead of the toes and a wide kidney-shaped pad, and it is not tied to the water's edge. Webbing or a tail drag would confirm it."
+        },
+        {
+          "id": "q-red-deer",
+          "animalId": "red-deer",
+          "image": "trackPhoto",
+          "choices": ["red-deer", "roe-deer", "wild-boar", "grey-wolf"],
+          "prompt": "A forest road after rain. This big cloven print is pressed into the gravel. What left it?",
+          "why": "Two hoof halves mean a hoofed animal, so not a wolf. The slot is broad with rounded tips and much bigger than a roe deer's 3–4.5 cm. An adult red deer slot is about 6–7 cm wide and 8–9 cm long. A wild boar would usually show dewclaws set wide to the sides."
+        },
+        {
+          "id": "q-birds",
+          "animalId": "birds",
+          "image": "trailPhoto",
+          "choices": ["birds", "domestic-cat", "red-squirrel", "roe-deer"],
+          "prompt": "Thin, branching marks cross the snow by a hedge. What made them?",
+          "why": "Each mark is three thin toes pointing forward and one pointing back, with no pad: that is a bird foot. The alternating prints joined by toe drag show a walking bird. A cat or squirrel would leave rounded toe pads, and a roe deer two hoof marks. The species is not identified, so this card stays at 'bird'."
         }
       ]
     }

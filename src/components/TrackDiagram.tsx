@@ -6,26 +6,31 @@ interface Props {
   className?: string;
 }
 
-/** Simple track diagrams drawn for this preview. They are teaching shapes, not tracings of the photos. */
+/** Simple original track diagrams. They are teaching shapes, not tracings of the photos. */
 export function TrackDiagram({ animal, title, className }: Props) {
   const label = title ?? `${animal.commonName} track diagram`;
   return (
     <figure className={className ?? "diagram"}>
-      <svg
-        viewBox="0 0 120 150"
-        role="img"
-        aria-label={label}
-        className="diagram-svg"
-      >
+      <svg viewBox="0 0 120 150" role="img" aria-label={label} className="diagram-svg">
         <title>{label}</title>
         {shape(animal.id)}
       </svg>
-      <figcaption>
-        Diagram of a typical {animal.commonName.toLowerCase()} print
-        {animal.id === "wild-boar" ? ", including dewclaws" : ""}. Drawn for this preview, not to scale.
-      </figcaption>
+      <figcaption>{caption(animal)} Original drawing, not to scale.</figcaption>
     </figure>
   );
+}
+
+function caption(animal: Animal): string {
+  if (animal.id === "birds")
+    return "Diagram of a typical perching-bird foot: three toes forward, one back.";
+  if (animal.id === "european-hare")
+    return "Diagram of a European hare hind print: long, with blurred furry toes.";
+  if (animal.id === "red-squirrel")
+    return "Diagram of a red squirrel hind print: five long toes with claws.";
+  if (animal.id === "eurasian-otter")
+    return "Diagram of a Eurasian otter print: five rounded toes with webbing.";
+  const extra = animal.id === "wild-boar" ? ", including dewclaws" : "";
+  return `Diagram of a typical ${animal.commonName.toLowerCase()} print${extra}.`;
 }
 
 function shape(id: string) {
@@ -44,6 +49,16 @@ function shape(id: string) {
       return <BoarPrint />;
     case "european-badger":
       return <BadgerPrint />;
+    case "european-hare":
+      return <HarePrint />;
+    case "red-squirrel":
+      return <SquirrelPrint />;
+    case "eurasian-otter":
+      return <OtterPrint />;
+    case "red-deer":
+      return <RedDeerPrint />;
+    case "birds":
+      return <BirdPrint />;
     default:
       return (
         <text x="60" y="80" textAnchor="middle" fill="currentColor">
@@ -55,7 +70,12 @@ function shape(id: string) {
 
 /** Shared pad + toe language: fill currentColour at two opacities so the diagram follows the theme. */
 const pad = { fill: "currentColor", fillOpacity: 0.82 };
-const claw = { stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" as const, fill: "none" };
+const claw = {
+  stroke: "currentColor",
+  strokeWidth: 2.2,
+  strokeLinecap: "round" as const,
+  fill: "none",
+};
 
 function DogPrint() {
   // Four slightly splayed toes, blunt claws, large triangular pad.
@@ -116,7 +136,10 @@ function CatPrint() {
       <ellipse cx="54" cy="34" rx="13" ry="15" {...pad} />
       <ellipse cx="74" cy="30" rx="13" ry="15" {...pad} />
       <ellipse cx="88" cy="48" rx="13" ry="14" {...pad} />
-      <path d="M36 84 Q48 74 60 76 Q72 74 86 84 Q86 96 78 108 Q60 120 44 108 Q36 96 36 84 Z" {...pad} />
+      <path
+        d="M36 84 Q48 74 60 76 Q72 74 86 84 Q86 96 78 108 Q60 120 44 108 Q36 96 36 84 Z"
+        {...pad}
+      />
     </g>
   );
 }
@@ -125,14 +148,8 @@ function RoePrint() {
   // Two pointed, close-set hooves: a small inverted heart.
   return (
     <g>
-      <path
-        d="M58 20 C50 20 36 40 36 62 C36 86 50 108 58 128 C54 96 54 70 58 48 Z"
-        {...pad}
-      />
-      <path
-        d="M62 20 C70 20 84 40 84 62 C84 86 70 108 62 128 C66 96 66 70 62 48 Z"
-        {...pad}
-      />
+      <path d="M58 20 C50 20 36 40 36 62 C36 86 50 108 58 128 C54 96 54 70 58 48 Z" {...pad} />
+      <path d="M62 20 C70 20 84 40 84 62 C84 86 70 108 62 128 C66 96 66 70 62 48 Z" {...pad} />
     </g>
   );
 }
@@ -164,6 +181,99 @@ function BadgerPrint() {
       <path d="M86 26 L94 10" {...claw} />
       <path d="M104 46 L112 30" {...claw} />
       <path d="M24 82 Q60 70 96 82 Q100 104 86 122 Q60 136 34 122 Q20 104 24 82 Z" {...pad} />
+    </g>
+  );
+}
+
+function HarePrint() {
+  // Long hind foot, four toes with claw tips; the furry sole blurs the pads (lighter fill).
+  const fur = { fill: "currentColor", fillOpacity: 0.45 };
+  return (
+    <g>
+      <ellipse cx="44" cy="40" rx="9" ry="14" {...pad} transform="rotate(-10 44 40)" />
+      <ellipse cx="56" cy="30" rx="9" ry="15" {...pad} />
+      <ellipse cx="70" cy="31" rx="9" ry="15" {...pad} />
+      <ellipse cx="81" cy="42" rx="9" ry="14" {...pad} transform="rotate(10 81 42)" />
+      <path d="M41 26 L38 14" {...claw} strokeWidth={1.8} />
+      <path d="M55 15 L54 4" {...claw} strokeWidth={1.8} />
+      <path d="M71 16 L72 4" {...claw} strokeWidth={1.8} />
+      <path d="M85 28 L89 16" {...claw} strokeWidth={1.8} />
+      <path d="M42 58 Q62 50 84 58 Q86 100 74 140 Q62 148 50 140 Q38 100 42 58 Z" {...fur} />
+    </g>
+  );
+}
+
+function SquirrelPrint() {
+  // Hind foot: five long, thin toes (three middle ones longer), sharp claws, small pads.
+  return (
+    <g>
+      <ellipse cx="24" cy="74" rx="6" ry="13" {...pad} transform="rotate(-40 24 74)" />
+      <ellipse cx="40" cy="44" rx="6" ry="17" {...pad} transform="rotate(-14 40 44)" />
+      <ellipse cx="60" cy="36" rx="6" ry="18" {...pad} />
+      <ellipse cx="80" cy="44" rx="6" ry="17" {...pad} transform="rotate(14 80 44)" />
+      <ellipse cx="96" cy="74" rx="6" ry="13" {...pad} transform="rotate(40 96 74)" />
+      <path d="M15 64 L8 56" {...claw} strokeWidth={1.6} />
+      <path d="M35 27 L31 14" {...claw} strokeWidth={1.6} />
+      <path d="M60 18 L60 4" {...claw} strokeWidth={1.6} />
+      <path d="M85 27 L89 14" {...claw} strokeWidth={1.6} />
+      <path d="M105 64 L112 56" {...claw} strokeWidth={1.6} />
+      <ellipse cx="44" cy="92" rx="9" ry="8" {...pad} />
+      <ellipse cx="60" cy="88" rx="9" ry="8" {...pad} />
+      <ellipse cx="76" cy="92" rx="9" ry="8" {...pad} />
+      <ellipse cx="60" cy="124" rx="12" ry="10" {...pad} fillOpacity={0.5} />
+    </g>
+  );
+}
+
+function OtterPrint() {
+  // Five rounded toes, short claws, webbing between the toes, broad pad.
+  const web = { fill: "currentColor", fillOpacity: 0.28 };
+  return (
+    <g>
+      <path d="M22 62 Q30 40 42 36 Q60 26 78 36 Q90 40 98 62 Q60 74 22 62 Z" {...web} />
+      <ellipse cx="22" cy="62" rx="10" ry="12" {...pad} />
+      <ellipse cx="40" cy="38" rx="10" ry="12" {...pad} />
+      <ellipse cx="60" cy="30" rx="10" ry="12" {...pad} />
+      <ellipse cx="80" cy="38" rx="10" ry="12" {...pad} />
+      <ellipse cx="98" cy="62" rx="10" ry="12" {...pad} />
+      <path d="M16 51 L12 45" {...claw} strokeWidth={1.8} />
+      <path d="M37 26 L35 19" {...claw} strokeWidth={1.8} />
+      <path d="M60 18 L60 11" {...claw} strokeWidth={1.8} />
+      <path d="M83 26 L85 19" {...claw} strokeWidth={1.8} />
+      <path d="M104 51 L108 45" {...claw} strokeWidth={1.8} />
+      <path d="M30 84 Q60 72 90 84 Q94 110 78 126 Q60 134 42 126 Q26 110 30 84 Z" {...pad} />
+    </g>
+  );
+}
+
+function RedDeerPrint() {
+  // Two broad hoof halves with rounded tips: larger and blunter than a roe slot.
+  return (
+    <g>
+      <path d="M56 14 C42 14 24 40 24 70 C24 100 40 126 56 136 C52 100 52 60 56 30 Z" {...pad} />
+      <path d="M64 14 C78 14 96 40 96 70 C96 100 80 126 64 136 C68 100 68 60 64 30 Z" {...pad} />
+    </g>
+  );
+}
+
+function BirdPrint() {
+  // Perching-bird foot: three thin toes forward (middle longest), one long toe back, no pads.
+  const toe = {
+    stroke: "currentColor",
+    strokeWidth: 5,
+    strokeLinecap: "round" as const,
+    fill: "none",
+  };
+  return (
+    <g>
+      <path d="M60 88 L60 18" {...toe} />
+      <path d="M60 88 L28 36" {...toe} />
+      <path d="M60 88 L92 36" {...toe} />
+      <path d="M60 88 L60 140" {...toe} />
+      <path d="M60 18 L60 8" {...claw} />
+      <path d="M28 36 L23 28" {...claw} />
+      <path d="M92 36 L97 28" {...claw} />
+      <path d="M60 140 L60 146" {...claw} />
     </g>
   );
 }
