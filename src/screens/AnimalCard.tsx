@@ -1,11 +1,13 @@
 import { TrailDiagram } from "../components/TrailDiagram";
+import { useI18n } from "../i18n/useI18n";
 import { findAnimal, requireAnimal } from "../lib/animals";
 import { isAnimalInLevel } from "../lib/levels";
 import type { Catalogue, LevelId } from "../lib/schema";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
 import { TrackImage } from "../components/TrackImage";
-import { CLAW_LABELS, GAIT_LABELS } from "../lib/quiz";
+import { gaitLabel } from "../lib/lookup";
+import { clawLabel } from "../lib/quiz";
 
 interface Props {
   catalogue: Catalogue;
@@ -15,13 +17,9 @@ interface Props {
   onBack: () => void;
 }
 
-const PLAIN_CLAWS: Readonly<Record<string, string>> = {
-  usually: "Usually yes",
-  rarely: "Usually no",
-  hooves: "These are hooves, not a paw.",
-};
-
 export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack }: Props) {
+  const i18n = useI18n();
+  const { t } = i18n;
   const animal = requireAnimal(catalogue, animalId);
   const beginner = levelId === "beginner";
   const lookalikes = animal.lookalikeIds.filter((id) => isAnimalInLevel(catalogue, levelId, id));
@@ -29,9 +27,18 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
   return (
     <article className="stack" aria-labelledby="card-heading">
       <section className="panel card-3d">
-        <p className="eyebrow">{beginner ? animal.germanName : animal.scientificName}</p>
+        <p className="eyebrow">
+          {beginner
+            ? animal.germanName !== animal.commonName
+              ? animal.germanName
+              : t("card.eyebrowFallback")
+            : animal.scientificName}
+        </p>
         <h2 id="card-heading">
-          {animal.commonName} {beginner ? null : <span className="de">({animal.germanName})</span>}
+          {animal.commonName}{" "}
+          {beginner || animal.germanName === animal.commonName ? null : (
+            <span className="de">({animal.germanName})</span>
+          )}
         </h2>
         {beginner ? (
           <p>{animal.beginnerSummary}</p>
@@ -51,48 +58,56 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         )}
         {beginner ? (
           <>
-            <h3>What to look for</h3>
+            <h3>{t("card.look")}</h3>
             <dl className="facts">
               <div>
-                <dt>Toes or marks</dt>
+                <dt>{t("card.toesOrMarks")}</dt>
                 <dd>
-                  Usually{" "}
-                  {animal.toes.lookup[0] === 2 ? "two hoof marks" : `${animal.toes.lookup[0]} toes`}
-                  .
+                  {t("card.usually", {
+                    what:
+                      animal.toes.lookup[0] === 2
+                        ? t("card.twoHoofMarks")
+                        : t("card.nToes", { n: animal.toes.lookup[0] ?? "" }),
+                  })}
                 </dd>
               </div>
               <div>
-                <dt>Claw marks</dt>
-                <dd>{PLAIN_CLAWS[animal.claws.visible] ?? animal.claws.note}</dd>
+                <dt>{t("card.claws")}</dt>
+                <dd>{t(`card.clawsPlain.${animal.claws.visible}`)}</dd>
               </div>
             </dl>
           </>
         ) : (
           <>
-            <h3>Field clues</h3>
+            <h3>{t("card.clues")}</h3>
             <dl className="facts">
               <div>
-                <dt>Toes</dt>
+                <dt>{t("card.toes")}</dt>
                 <dd>
-                  Front {animal.toes.front}, hind {animal.toes.hind}. {animal.toes.note}
+                  {t("card.toesCount", { front: animal.toes.front, hind: animal.toes.hind })}{" "}
+                  {animal.toes.note}
                 </dd>
               </div>
               <div>
-                <dt>Claw marks</dt>
+                <dt>{t("card.claws")}</dt>
                 <dd>
-                  {CLAW_LABELS[animal.claws.visible]}. {animal.claws.note}
+                  {clawLabel(animal.claws.visible, i18n)}. {animal.claws.note}
                 </dd>
               </div>
               <div>
-                <dt>Width</dt>
+                <dt>{t("card.width")}</dt>
                 <dd>
                   {animal.widthCm.min}–{animal.widthCm.max} cm. {animal.widthCm.typical}
                 </dd>
               </div>
               <div>
-                <dt>Gait</dt>
+                <dt>{t("card.gait")}</dt>
                 <dd>
-                  Typically {GAIT_LABELS[animal.gait.typical]?.toLowerCase()}. {animal.gait.note}
+                  {t("card.gaitTypically", {
+                    gaitInline: t(`gait.${animal.gait.typical}.inline`),
+                    gait: gaitLabel(animal.gait.typical, i18n),
+                  })}{" "}
+                  {animal.gait.note}
                 </dd>
               </div>
             </dl>
@@ -106,7 +121,7 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         )}
         {lookalikes.length > 0 ? (
           <>
-            <h3>{beginner ? "Easy to mix up" : "Lookalikes in this set"}</h3>
+            <h3>{t(beginner ? "card.lookalikes.beginner" : "card.lookalikes.advanced")}</h3>
             <ul className="row wrap">
               {lookalikes.map((id) => {
                 const other = findAnimal(catalogue, id);
@@ -124,7 +139,7 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         ) : null}
         <div className="row">
           <button type="button" className="btn" onClick={onBack}>
-            Back
+            {t("common.back")}
           </button>
         </div>
       </section>

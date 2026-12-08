@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useI18n } from "../i18n/useI18n";
 import { findAnimal, quizImage, requireAnimal } from "../lib/animals";
 import { requireLevel } from "../lib/levels";
 import {
@@ -24,6 +25,8 @@ interface Props {
 }
 
 export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Props) {
+  const i18n = useI18n();
+  const { t } = i18n;
   const level = requireLevel(catalogue, levelId);
   const items = level.quiz;
   const [phase, setPhase] = useState<"intro" | "question">(
@@ -55,8 +58,8 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         data-testid="quiz-intro"
       >
         <p className="eyebrow">{level.label}</p>
-        <h2 id="quiz-intro-heading">Before you start, use these three looks</h2>
-        <p>A short habit for the path: shape, toes, then claws.</p>
+        <h2 id="quiz-intro-heading">{t("quiz.intro.title")}</h2>
+        <p>{t("quiz.intro.lead")}</p>
         <ol className="intro-steps">
           {level.introSteps.map((step, stepIndex) => (
             <li key={step.title}>
@@ -72,10 +75,10 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         </ol>
         <div className="row">
           <button type="button" className="btn primary" onClick={() => setPhase("question")}>
-            Start the quiz
+            {t("quiz.start")}
           </button>
           <button type="button" className="btn" onClick={onHome}>
-            Back to the start
+            {t("common.backToStart")}
           </button>
         </div>
       </section>
@@ -88,18 +91,18 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
     return (
       <section className="panel card-3d" aria-labelledby="quiz-done">
         <p className="eyebrow">{level.label}</p>
-        <h2 id="quiz-done">{beginner ? "How you did" : "End of the path"}</h2>
+        <h2 id="quiz-done">{t(beginner ? "quiz.done.beginner" : "quiz.done.advanced")}</h2>
         <p className="score" data-testid="quiz-score">
-          {score.correct} out of {items.length} right.
+          {t("quiz.score", { correct: score.correct, total: items.length })}
         </p>
         <p data-testid="quiz-result-copy">{copy}</p>
         <ProgressNote levelId={levelId} label={level.label} />
         <div className="row">
           <button type="button" className="btn primary" onClick={restart}>
-            Try the quiz again
+            {t("quiz.again")}
           </button>
           <button type="button" className="btn" onClick={onHome}>
-            Back to the start
+            {t("common.backToStart")}
           </button>
         </div>
       </section>
@@ -110,12 +113,22 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
   const image = quizImage(animal, item.image);
   const revealed = choiceId !== null;
   const correct = choiceId !== null && isCorrectChoice(item, choiceId);
+  // "(Haushund, Canis familiaris)": the other-language name only when it differs, Latin on Advanced.
+  const otherName = animal.germanName !== animal.commonName ? animal.germanName : null;
+  const aside =
+    otherName || !beginner ? (
+      <>
+        {otherName}
+        {otherName && !beginner ? ", " : null}
+        {beginner ? null : <em>{animal.scientificName}</em>}
+      </>
+    ) : null;
 
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="quiz-heading">
         <p className="eyebrow">
-          {level.label} quiz {index + 1} of {items.length}
+          {t("quiz.eyebrow", { level: level.label, n: index + 1, total: items.length })}
         </p>
         <h2 id="quiz-heading">{item.prompt}</h2>
         {image ? <TrackImage image={image} /> : <TrackDiagram animal={animal} />}
@@ -128,7 +141,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
               data-testid="quiz-hint-button"
               onClick={() => setShowHint(true)}
             >
-              Hint
+              {t("quiz.hint")}
             </button>
             {showHint ? (
               <div className="quiz-hint" data-testid="quiz-hint">
@@ -139,7 +152,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           </div>
         ) : null}
         <fieldset className="choices" disabled={revealed}>
-          <legend className="sr-only">Choose the animal</legend>
+          <legend className="sr-only">{t("quiz.choose")}</legend>
           <ChoiceList
             item={item}
             catalogue={catalogue}
@@ -150,17 +163,10 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         </fieldset>
         {revealed && choiceId ? (
           <div className={correct ? "explain ok" : "explain bad"} data-testid="quiz-explain">
-            <p className="verdict">{correct ? "Yes." : "Not that one."}</p>
+            <p className="verdict">{t(correct ? "quiz.verdict.yes" : "quiz.verdict.no")}</p>
             <p>
-              It was the <strong>{animal.commonName}</strong>
-              {beginner ? (
-                <> ({animal.germanName}).</>
-              ) : (
-                <>
-                  {" "}
-                  ({animal.germanName}, <em>{animal.scientificName}</em>).
-                </>
-              )}
+              {t("quiz.itWas")} <strong>{animal.commonName}</strong>
+              {aside ? <> ({aside}).</> : "."}
             </p>
             <p>{item.why}</p>
             {beginner ? null : <CluePills animal={animal} />}
@@ -184,10 +190,10 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
                   }
                 }}
               >
-                {index + 1 === items.length ? "See your score" : "Next print"}
+                {t(index + 1 === items.length ? "quiz.seeScore" : "quiz.next")}
               </button>
               <button type="button" className="btn" onClick={() => onOpenAnimal(animal.id)}>
-                Open the {animal.commonName.toLowerCase()} card
+                {t("quiz.openCard", i18n.animal(animal))}
               </button>
             </div>
           </div>
@@ -229,7 +235,9 @@ function ChoiceList({
             onClick={() => onChoose(id)}
           >
             <span className="choice-name">{option.commonName}</span>
-            <span className="choice-de">{option.germanName}</span>
+            {option.germanName !== option.commonName ? (
+              <span className="choice-de">{option.germanName}</span>
+            ) : null}
           </button>
         );
       })}
@@ -238,11 +246,12 @@ function ChoiceList({
 }
 
 function ProgressNote({ levelId, label }: { levelId: LevelId; label: string }) {
+  const i18n = useI18n();
   const summary = progressForLevel(loadProgress(), levelId);
   if (!summary) return null;
   return (
     <p className="progress-line" data-testid="quiz-progress">
-      {formatProgressLine(summary, label)} Saved on this device.
+      {formatProgressLine(summary, label, i18n)} {i18n.t("common.savedOnDevice")}
     </p>
   );
 }

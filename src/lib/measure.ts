@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ENGLISH } from "../i18n/strings";
 import type { WidthBucket } from "./schema";
 
 /**
@@ -40,9 +41,12 @@ export const DEFAULT_POINT_ERROR = 2;
 /** Below this, the reference is too small in the photo for a useful estimate. */
 export const MIN_REFERENCE_LENGTH = 30;
 
+/** `code` picks the translated sentence (measure.msg.<code>); `message` is the English text. */
+export type EstimateCode = "no-scale" | "no-reference" | "too-small" | "mark-print";
+
 export type Estimate =
-  | { kind: "no-scale"; message: string }
-  | { kind: "too-small"; message: string }
+  | { kind: "no-scale"; code: EstimateCode; message: string }
+  | { kind: "too-small"; code: EstimateCode; message: string }
   | { kind: "estimate"; cm: number; lowCm: number; highCm: number; buckets: WidthBucket[] };
 
 export interface EstimateInput {
@@ -80,26 +84,23 @@ export function estimateWidth(input: EstimateInput): Estimate {
   const { referenceLength, printLength, referenceMm: mm } = input;
   const err = input.pointError ?? DEFAULT_POINT_ERROR;
   if (referenceLength === null || !positive.safeParse(referenceLength).success) {
-    return {
-      kind: "no-scale",
-      message:
-        "There is no scale yet. Without a coin, card or ruler in the photo, the app will not guess a width.",
-    };
+    return { kind: "no-scale", code: "no-scale", message: ENGLISH.t("measure.msg.no-scale") };
   }
   if (!positive.safeParse(mm).success) {
-    return { kind: "no-scale", message: "Pick the object you used for scale." };
+    return {
+      kind: "no-scale",
+      code: "no-reference",
+      message: ENGLISH.t("measure.msg.no-reference"),
+    };
   }
   if (referenceLength < Math.max(MIN_REFERENCE_LENGTH, err * 10)) {
-    return {
-      kind: "too-small",
-      message:
-        "The reference is too small in the photo to measure reliably. Take the photo closer, with the object filling more of the frame.",
-    };
+    return { kind: "too-small", code: "too-small", message: ENGLISH.t("measure.msg.too-small") };
   }
   if (printLength === null || !positive.safeParse(printLength).success) {
     return {
       kind: "no-scale",
-      message: "Now mark the widest part of the print, from one edge to the other.",
+      code: "mark-print",
+      message: ENGLISH.t("measure.msg.mark-print"),
     };
   }
   const mmPerUnit = mm / referenceLength;

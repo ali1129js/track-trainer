@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { ENGLISH } from "../i18n/strings";
+import type { I18n } from "../i18n/strings";
 import { LevelIdSchema } from "./schema";
 import type { LevelId } from "./schema";
 
@@ -193,7 +195,17 @@ export function recordAttempt(attempt: QuizAttempt): SavedProgress {
   return next;
 }
 
-export function formatProgressLine(summary: LevelSummary, levelLabel: string): string {
-  const rounds = summary.rounds === 1 ? "1 round" : `${summary.rounds} rounds`;
-  return `Last ${levelLabel} quiz: ${summary.lastCorrect} out of ${summary.lastTotal}. Best: ${summary.bestCorrect} out of ${summary.bestTotal}, in ${rounds}.`;
+export function formatProgressLine(
+  summary: LevelSummary,
+  levelLabel: string,
+  i18n: I18n = ENGLISH,
+): string {
+  return i18n.t("progress.line", {
+    level: levelLabel,
+    lastCorrect: summary.lastCorrect,
+    lastTotal: summary.lastTotal,
+    bestCorrect: summary.bestCorrect,
+    bestTotal: summary.bestTotal,
+    rounds: i18n.tn("progress.rounds", summary.rounds),
+  });
 }

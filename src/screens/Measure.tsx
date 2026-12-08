@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { useI18n } from "../i18n/useI18n";
 import { widthLabel } from "../lib/lookup";
 import {
   CARD_MM,
@@ -19,35 +20,25 @@ interface Props {
   onHome: () => void;
 }
 
-const STEP_TEXT = [
-  "Tap one end of the coin or card.",
-  "Tap the other end of the coin or card.",
-  "Tap one edge of the print, at its widest part.",
-  "Tap the other edge of the print.",
-] as const;
-
 export function Measure({ onLookup, onHome }: Props) {
+  const { t } = useI18n();
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="measure-heading">
-        <p className="eyebrow">Measure a print</p>
-        <h2 id="measure-heading">How wide is it, really?</h2>
-        <p>
-          Width is one of the four field clues, but a photo has no scale on its own. Put a coin or a
-          bank card next to the print, take the photo from straight above, and line it up here. The
-          app gives a range, not one exact number, and it will not guess without a scale.
-        </p>
-        <p className="muted">Your photo stays on this device. It is not uploaded and not saved.</p>
+        <p className="eyebrow">{t("measure.eyebrow")}</p>
+        <h2 id="measure-heading">{t("measure.heading")}</h2>
+        <p>{t("measure.intro")}</p>
+        <p className="muted">{t("measure.privacy")}</p>
       </section>
       <PhotoMeasure onLookup={onLookup} />
       <ManualMeasure />
       <ScreenRuler />
       <div className="row">
         <button type="button" className="btn" onClick={onLookup}>
-          Use the width in the lookup
+          {t("measure.useInLookup")}
         </button>
         <button type="button" className="btn" onClick={onHome}>
-          Back to start
+          {t("measure.backToStart")}
         </button>
       </div>
     </div>
@@ -63,9 +54,10 @@ function ReferencePicker({
   onChange: (next: ReferenceId) => void;
   id: string;
 }) {
+  const { t } = useI18n();
   return (
     <div className="field">
-      <label htmlFor={id}>Object for scale</label>
+      <label htmlFor={id}>{t("measure.refLabel")}</label>
       <select
         id={id}
         className="theme-select"
@@ -74,7 +66,7 @@ function ReferencePicker({
       >
         {REFERENCES.map((r) => (
           <option key={r.id} value={r.id}>
-            {r.label}
+            {t(`measure.ref.${r.id}`)}
           </option>
         ))}
       </select>
@@ -83,10 +75,12 @@ function ReferencePicker({
 }
 
 export function EstimateText({ estimate }: { estimate: Estimate }) {
+  const i18n = useI18n();
+  const { t } = i18n;
   if (estimate.kind !== "estimate") {
     return (
       <p className="measure-result muted" role="status" data-testid="measure-result">
-        {estimate.message}
+        {t(`measure.msg.${estimate.code}`)}
       </p>
     );
   }
@@ -94,18 +88,24 @@ export function EstimateText({ estimate }: { estimate: Estimate }) {
     <div className="measure-result" role="status" data-testid="measure-result">
       <p>
         <strong>
-          About {estimate.cm} cm wide, likely {estimate.lowCm}–{estimate.highCm} cm.
+          {t("measure.result", {
+            cm: i18n.num(estimate.cm),
+            low: i18n.num(estimate.lowCm),
+            high: i18n.num(estimate.highCm),
+          })}
         </strong>
       </p>
       <p>
-        In the lookup that is: {estimate.buckets.map((b) => widthLabel(b)).join(" or ")}. Treat it
-        as a guide: wet mud spreads a print and claws may or may not be included.
+        {t("measure.resultBuckets", {
+          buckets: estimate.buckets.map((b) => widthLabel(b, i18n)).join(` ${t("common.or")} `),
+        })}
       </p>
     </div>
   );
 }
 
 function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
+  const { t } = useI18n();
   const ids = useId();
   const [url, setUrl] = useState<string | null>(null);
   const [points, setPoints] = useState<Point[]>([]);
@@ -147,10 +147,10 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
 
   return (
     <section className="panel card-3d" aria-labelledby={`${ids}-photo`}>
-      <h3 id={`${ids}-photo`}>From your photo</h3>
+      <h3 id={`${ids}-photo`}>{t("measure.photo.heading")}</h3>
       <div className="measure-controls">
         <div className="field">
-          <label htmlFor={`${ids}-file`}>Photo with a coin or card next to the print</label>
+          <label htmlFor={`${ids}-file`}>{t("measure.photo.fileLabel")}</label>
           <input
             id={`${ids}-file`}
             type="file"
@@ -165,14 +165,17 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
         <>
           <p className="measure-step" aria-live="polite">
             {points.length < 4
-              ? `Step ${points.length + 1} of 4: ${STEP_TEXT[points.length]}`
-              : "Done."}
+              ? t("measure.photo.step", {
+                  n: points.length + 1,
+                  text: t(`measure.photo.step${points.length + 1}`),
+                })
+              : t("measure.photo.done")}
           </p>
           <div className="measure-photo">
             <img
               ref={imgRef}
               src={url}
-              alt="Your photo of the print. Tap points on it to measure."
+              alt={t("measure.photo.alt")}
               onClick={tap}
               onLoad={(e) =>
                 setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })
@@ -202,27 +205,28 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
               onClick={() => setPoints((prev) => prev.slice(0, -1))}
               disabled={points.length === 0}
             >
-              Undo last point
+              {t("measure.photo.undo")}
             </button>
             <button type="button" className="btn" onClick={() => setPoints([])}>
-              Start again
+              {t("measure.photo.again")}
             </button>
           </div>
           <EstimateText estimate={estimate} />
           {estimate.kind === "estimate" ? (
             <button type="button" className="btn primary" onClick={onLookup}>
-              Narrow the list with this width
+              {t("measure.photo.narrow")}
             </button>
           ) : null}
         </>
       ) : (
-        <p className="muted">No photo yet. Without one, there is nothing to measure.</p>
+        <p className="muted">{t("measure.photo.none")}</p>
       )}
     </section>
   );
 }
 
 function ManualMeasure() {
+  const { t } = useI18n();
   const ids = useId();
   const [reference, setReference] = useState<ReferenceId>("coin-2e");
   const [refText, setRefText] = useState("");
@@ -241,15 +245,12 @@ function ManualMeasure() {
 
   return (
     <section className="panel card-3d" aria-labelledby={`${ids}-manual`}>
-      <h3 id={`${ids}-manual`}>With a ruler on the photo</h3>
-      <p>
-        No tapping needed: hold a ruler against the photo on any screen (or a printout) and type the
-        two lengths in the same unit, for example millimetres on the screen.
-      </p>
+      <h3 id={`${ids}-manual`}>{t("measure.manual.heading")}</h3>
+      <p>{t("measure.manual.body")}</p>
       <div className="measure-controls">
         <ReferencePicker id={`${ids}-ref`} value={reference} onChange={setReference} />
         <div className="field">
-          <label htmlFor={`${ids}-reflen`}>Length of the coin or card on the photo</label>
+          <label htmlFor={`${ids}-reflen`}>{t("measure.manual.refLen")}</label>
           <input
             id={`${ids}-reflen`}
             inputMode="decimal"
@@ -258,7 +259,7 @@ function ManualMeasure() {
           />
         </div>
         <div className="field">
-          <label htmlFor={`${ids}-printlen`}>Width of the print on the photo</label>
+          <label htmlFor={`${ids}-printlen`}>{t("measure.manual.printLen")}</label>
           <input
             id={`${ids}-printlen`}
             inputMode="decimal"
@@ -273,26 +274,21 @@ function ManualMeasure() {
 }
 
 function ScreenRuler() {
+  const { t } = useI18n();
   const ids = useId();
   const saved = loadRuler();
   const [cardPx, setCardPx] = useState(() => Math.round((saved?.pxPerMm ?? 3.78) * CARD_MM));
-  const [status, setStatus] = useState<string | null>(
-    saved ? "Using your saved calibration." : null,
-  );
+  const [status, setStatus] = useState<string | null>(saved ? t("measure.ruler.usingSaved") : null);
   const pxPerMm = pxPerMmFromCard(cardPx);
   const cm = Math.max(1, Math.floor(Math.min(cardPx * 1.6, 680) / (pxPerMm * 10)));
   const width = cm * 10 * pxPerMm;
 
   return (
     <section className="panel card-3d" aria-labelledby={`${ids}-ruler`}>
-      <h3 id={`${ids}-ruler`}>On-screen ruler</h3>
-      <p>
-        Screens differ, so a centimetre on screen is not a real centimetre until you calibrate. Lay
-        a bank card flat on the screen and move the slider until the box is exactly as wide as the
-        card. Then hold the screen next to a print on the ground and compare.
-      </p>
+      <h3 id={`${ids}-ruler`}>{t("measure.ruler.heading")}</h3>
+      <p>{t("measure.ruler.body")}</p>
       <div className="field">
-        <label htmlFor={`${ids}-slider`}>Box width (match a bank card)</label>
+        <label htmlFor={`${ids}-slider`}>{t("measure.ruler.slider")}</label>
         <input
           id={`${ids}-slider`}
           type="range"
@@ -306,18 +302,13 @@ function ScreenRuler() {
           }}
         />
       </div>
-      <div
-        className="ruler-wrap"
-        tabIndex={0}
-        role="group"
-        aria-label="Calibration box and ruler. Scroll sideways if it is wider than the screen."
-      >
+      <div className="ruler-wrap" tabIndex={0} role="group" aria-label={t("measure.ruler.group")}>
         <div
           className="card-outline"
           style={{ width: `${cardPx}px`, height: `${(cardPx * 53.98) / CARD_MM}px` }}
           data-testid="card-outline"
         >
-          <span>Bank card</span>
+          <span>{t("measure.ruler.card")}</span>
         </div>
         <svg
           className="ruler"
@@ -325,7 +316,7 @@ function ScreenRuler() {
           height={44}
           viewBox={`0 0 ${width + 2} 44`}
           role="img"
-          aria-label={`Ruler, ${cm} centimetres long`}
+          aria-label={t("measure.ruler.svg", { cm })}
         >
           <line x1={1} y1={1} x2={width + 1} y2={1} />
           {Array.from({ length: cm * 10 + 1 }, (_, mm) => (
@@ -349,14 +340,10 @@ function ScreenRuler() {
           type="button"
           className="btn primary"
           onClick={() =>
-            setStatus(
-              saveRuler(pxPerMm)
-                ? "Saved on this device."
-                : "Could not save. The ruler still works until you leave the page.",
-            )
+            setStatus(saveRuler(pxPerMm) ? t("measure.ruler.saved") : t("measure.ruler.saveFailed"))
           }
         >
-          Save calibration
+          {t("measure.ruler.save")}
         </button>
       </div>
       {status ? (

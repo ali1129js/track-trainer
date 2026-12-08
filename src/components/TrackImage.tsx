@@ -1,4 +1,5 @@
 import type { LicensedImage } from "../lib/schema";
+import { useI18n } from "../i18n/useI18n";
 import { assetUrl } from "../lib/animals";
 
 interface Props {
@@ -22,9 +23,10 @@ export function TrackImage({ image, className }: Props) {
 }
 
 export function PhotoCredit({ image }: { image: LicensedImage }) {
+  const { t } = useI18n();
   return (
     <span className="credit">
-      Photo: {image.author},{" "}
+      {t("photo.credit")}: {image.author},{" "}
       <a href={image.sourceUrl} rel="noopener noreferrer">
         {image.commonsTitle.replace(/^File:/, "")}
       </a>
