@@ -1,3 +1,5 @@
+import { ENGLISH } from "../i18n/strings";
+import type { I18n } from "../i18n/strings";
 import type { QuizItem } from "./schema";
 
 export interface QuizAnswer {
@@ -67,17 +69,22 @@ export function shuffleCopy<T>(items: readonly T[], rng: () => number = Math.ran
   return copy;
 }
 
+/** English label tables, kept for callers that have no language. Screens use gaitLabel / clawLabel. */
 export const GAIT_LABELS: Readonly<Record<string, string>> = {
-  "straight-line": "Straight line",
-  pairs: "Staggered pairs",
-  "groups-of-4": "Groups of 4",
+  "straight-line": ENGLISH.t("gait.straight-line"),
+  pairs: ENGLISH.t("gait.pairs"),
+  "groups-of-4": ENGLISH.t("gait.groups-of-4"),
 };
 
 export const CLAW_LABELS: Readonly<Record<string, string>> = {
-  usually: "Claw marks usually show",
-  rarely: "Claw marks rarely show",
-  hooves: "Hooves, not clawed pads",
+  usually: ENGLISH.t("claws.usually"),
+  rarely: ENGLISH.t("claws.rarely"),
+  hooves: ENGLISH.t("claws.hooves"),
 };
+
+export function clawLabel(visible: string, i18n: I18n = ENGLISH): string {
+  return i18n.t(`claws.${visible}`);
+}
 
 export type ResultBand = "allCorrect" | "mixed" | "low";
 

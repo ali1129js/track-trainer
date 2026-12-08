@@ -1,0 +1,522 @@
+{
+  "lang": "de",
+  "region": "Deutsche und Brandenburger Wälder",
+  "measurementNote": "Die Breite eines Abdrucks ist eine Spanne, keine einzelne Zahl. Sie hängt von Alter, Geschlecht, Gangart und der Weichheit des Bodens ab. Die offiziellen deutschen Wolfsangaben der DBBW werden ohne Krallen gemessen. Das AlwaysTracking-Blatt von 2021 misst mit Krallen (und bei Huftieren ohne Afterklauen). Beide sind in SOURCES.md belegt. Nimm die Zentimeter als Richtwert, den du an der Spur prüfst, nicht als Urteil.",
+  "animals": {
+    "domestic-dog": {
+      "forms": {
+        "nom": "der Haushund",
+        "acc": "den Haushund",
+        "dat": "dem Haushund"
+      },
+      "presence": "Sehr häufig auf und neben Waldwegen in Brandenburg, auch bei Hunden ohne Leine. Ein Hundeabdruck ist das Erste, was du ausschließen oder bestätigen musst, wenn die Spur eines großen Hundeartigen auftaucht.",
+      "beginnerSummary": "Ein Hundeabdruck ist meist eine runde Pfote mit vier Zehen und kleinen Krallenspuren vorn.",
+      "toes": {
+        "note": "Vier Zehen sind zu sehen. Die Afterkralle wird meist über dem Boden gehalten und drückt sich im normalen Abdruck nicht ab."
+      },
+      "claws": {
+        "note": "Krallenspuren sind meist zu sehen. Sie wirken oft stumpfer als beim Fuchs."
+      },
+      "widthCm": {
+        "typical": "Sehr unterschiedlich je nach Rasse. Mittelgroße Hunde, die oft im Wald ausgeführt werden, messen meist etwa 4–9 cm in der Breite. Sehr kleine oder sehr große Rassen liegen außerhalb davon."
+      },
+      "gait": {
+        "note": "Ein gehender oder trabender Hund hinterlässt meist eine versetzte Doppelreihe: Linke und rechte Abdrücke liegen neben der Mittellinie statt auf einer Schnur. Die Spur schlängelt sich oft, und die Gangart wechselt. Ein Galopp ergibt Vierergruppen. Nur wenige Hunde „schnüren“ über längere Strecken in gerader Linie, außer manchmal im tiefen Schnee."
+      },
+      "fieldClues": [
+        "Vier Zehen mit Krallenspuren, oft leicht gespreizt.",
+        "Der Abdruck ist oft breiter und runder als beim Fuchs, mit einem großen dreieckigen oder herzförmigen Ballen.",
+        "Die Größe allein sagt wenig: Sie überschneidet sich sowohl mit dem Fuchs (kleine Rassen) als auch mit dem Wolf (große Rassen).",
+        "Die Spur schlängelt sich meist. Linke und rechte Abdrücke bilden ein versetztes Paar, keine straffe gerade Linie."
+      ],
+      "caution": "Ein einzelner großer, sauberer Hundeabdruck kann wie ein Wolf aussehen. Folge der Spur und achte auf die Gangart, nicht nur auf einen einzelnen Abdruck.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Ein deutlicher Pfotenabdruck eines Haushundes in feuchtem Sand, mit vier Zehen, Krallenspuren und einem großen Ballen.",
+          "changes": "Verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "red-fox": {
+      "forms": {
+        "nom": "der Rotfuchs",
+        "acc": "den Rotfuchs",
+        "dat": "dem Rotfuchs"
+      },
+      "presence": "Häufig in Brandenburger Wäldern, an Feldrändern und sogar am Dorfrand. Einer der Abdrücke, denen du beim Wandern am ehesten begegnest.",
+      "toes": {
+        "note": "Vier Zehen sind zu sehen. Die fünfte Zehe (Afterkralle) drückt sich nicht ab."
+      },
+      "claws": {
+        "note": "Feine, oft ziemlich spitze Krallenspuren sind meist zu sehen."
+      },
+      "widthCm": {
+        "typical": "Meist etwa 4–5 cm breit und etwa 5 cm lang (Naturpark Nassau; Kaczensky et al.). AlwaysTracking, mit Krallen gemessen, nennt für den Vorderfuß etwa 4,7 cm Breite und 6 cm Länge."
+      },
+      "gait": {
+        "note": "Ein Fuchs „schnürt“ oft: Im Trab setzt der Hinterfuß in den Abdruck des Vorderfußes, sodass die Spur wie eine fast gerade Linie einzelner Abdrücke aussieht, wie Perlen auf einer Schnur. Die Schrittlänge in diesem Trab beträgt oft etwa 70–80 cm."
+      },
+      "fieldClues": [
+        "Vier Zehen mit feinen Krallenspuren, in einem schlanken Oval statt in einem runden, hundeähnlichen Abdruck.",
+        "Die beiden mittleren Zehen liegen dicht beieinander und etwas weiter vorn. Zwischen Zehen und Ballen ist oft eine deutlichere Lücke als beim Hund.",
+        "Klein: meist etwa 4–5 cm breit, deutlich kleiner als ein erwachsener Wolf.",
+        "Folge der Spur: Eine gerade Linie fast einzelner Abdrücke ist ein klassisches Fuchszeichen."
+      ],
+      "caution": "Ein kleiner Hund kann sich in der Größe mit einem Fuchs überschneiden. Form, Schärfe der Krallen und vor allem die gerade Spur helfen mehr als die Breite allein.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Ein Pfotenabdruck eines Rotfuchses im Schlamm, oval, mit vier Zehen und feinen Krallenspuren.",
+          "changes": "Verkleinert und in WebP und AVIF umgewandelt."
+        },
+        "trailPhoto": {
+          "alt": "Die Spur eines Rotfuchses auf einem Sandweg, mit Abdrücken, die fast in einer geraden Linie liegen.",
+          "changes": "Auf den Weg zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "grey-wolf": {
+      "forms": {
+        "nom": "der Grauwolf",
+        "acc": "den Grauwolf",
+        "dat": "dem Grauwolf"
+      },
+      "presence": "In Brandenburg vorhanden. Das Landesamt für Umwelt (LfU) meldet bestätigte Territorien im ganzen Land, daher ist die Spur eines großen Hundeartigen im Wald nicht mehr automatisch „nur ein Hund“. Trotzdem stammen die meisten großen Abdrücke auf einem beliebten Weg von Hunden.",
+      "toes": {
+        "note": "Vier Zehen sind zu sehen, wie bei Hund oder Fuchs."
+      },
+      "claws": {
+        "note": "Die Krallen sind groß und drücken sich meist deutlich ab (DBBW)."
+      },
+      "widthCm": {
+        "typical": "Vorderfuß erwachsener Tiere, ohne Krallen gemessen: 8–12 cm lang und 7–11 cm breit (DBBW). Der Hinterfuß ist meist etwa 1 cm kürzer und schmaler. Kaczensky et al. nennen eine etwas engere Spanne von etwa 8–10 cm Länge und 7–9 cm Breite."
+      },
+      "gait": {
+        "note": "Wölfe bewegen sich oft in einem kräfteschonenden Trab und „schnüren“: eine ziemlich gerade, gleichmäßige Linie, bei der der Hinterfuß in den Abdruck des Vorderfußes tritt. Die Schrittlänge in diesem Trab liegt bei etwa einem Meter oder etwas darüber. Auch Galopp (Vierergruppen) kommt vor, aber ein langer, gerader, gleichmäßiger Trab ist das klassische Bild. Hinter einem führenden Wolf treten die anderen oft in dieselben Abdrücke."
+      },
+      "fieldClues": [
+        "Vier Zehen, kräftige Krallenspuren und ein großer, ziemlich symmetrischer ovaler Abdruck.",
+        "Die Breite des Vorderfußes beträgt bei erwachsenen Tieren meist 7–11 cm ohne Krallen, weit über dem Fuchs und nur mit großen Hunden überlappend.",
+        "Hilfreich ist die Spur, nicht der einzelne Abdruck: gerade, gleichmäßig und oft im Schnüren.",
+        "Ein einzelner Abdruck lässt sich nicht verlässlich von einem großen Hund unterscheiden (DBBW, FVA, Kaczensky et al.)."
+      ],
+      "caution": "Nenne einen einzelnen großen Abdruck nicht einen Wolf. Nach offizieller deutscher Empfehlung lassen sich Wolf und Hund an einem einzelnen Trittsiegel nicht trennen. Folge der Spur.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Zwei Abdrücke eines Grauwolfs im nassen Waldschlamm im Białowieża-Wald in Polen, mit vier Zehen und Krallenspuren.",
+          "changes": "Auf die beiden Abdrücke zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "domestic-cat": {
+      "forms": {
+        "nom": "die Hauskatze",
+        "acc": "die Hauskatze",
+        "dat": "der Hauskatze"
+      },
+      "presence": "Häufig in der Nähe von Dörfern, Gärten und Waldrändern in Brandenburg. Hauskatzen benutzen dieselben schlammigen Wege wie Wildtiere, daher ist ein kleiner runder Abdruck in der Nähe eines Parkplatzes oft eine Katze und kein junger Fuchs.",
+      "beginnerSummary": "Ein Katzenabdruck ist klein und rund, mit vier Zehen und fast nie einer Krallenspur.",
+      "toes": {
+        "note": "Vier Zehen sind zu sehen. Die Afterkralle drückt sich nicht ab."
+      },
+      "claws": {
+        "note": "Beim Gehen sind die Krallen meist eingezogen, daher fehlen Krallenspuren normalerweise. Sie können sichtbar werden, wenn die Katze rennt, springt oder im tiefen Schnee läuft."
+      },
+      "widthCm": {
+        "typical": "Der Naturpark Nassau nennt für eine Hauskatze etwa 3 cm Länge und 2,5 cm Breite (die Wildkatze ist etwas größer, etwa 4 × 3,5 cm). AlwaysTracking nennt etwa 3,6 × 3,6 cm."
+      },
+      "gait": {
+        "note": "Katzen setzen oft den Hinterfuß genau in den Abdruck des Vorderfußes, daher kann die Spur wie eine ziemlich gerade, ordentliche Linie einzelner runder Abdrücke aussehen, ein bisschen wie eine sehr kleine Fuchsspur, aber ohne Krallenspuren."
+      },
+      "fieldClues": [
+        "Vier Zehen in einem runden Abdruck, meist ohne Krallenspuren.",
+        "Eine Zehe liegt etwas weiter vorn als die anderen (die führende Zehe). Der Hauptballen hat drei Lappen.",
+        "Klein: meist etwa 2,5–4 cm breit.",
+        "Wenn du an einem Abdruck dieser Größe scharfe Krallenspuren siehst, denk an einen Fuchs, nicht an eine Katze."
+      ],
+      "caution": "Im tiefen Schnee oder nach einem Sprung können feine Krallenpunkte auftauchen. Die runde Form und die führende Zehe helfen trotzdem.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Ein Pfotenabdruck einer Hauskatze im Schnee, rund, mit vier Zehen und ohne Krallenspuren.",
+          "changes": "Zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "roe-deer": {
+      "forms": {
+        "nom": "das Reh",
+        "acc": "das Reh",
+        "dat": "dem Reh"
+      },
+      "presence": "Sehr häufig in Brandenburger Wäldern und an Feldrändern. Wenn du hier wanderst, begegnest du früher oder später Rehabdrücken, oft auf demselben schlammigen Weg, auf dem du gerade gehst.",
+      "beginnerSummary": "Ein Rehabdruck besteht aus zwei spitzen Eindrücken, ähnlich einem kleinen Herz. Das sind Hufe, keine Pfote.",
+      "toes": {
+        "note": "Zwei Hufabdrücke (ein gespaltener Huf). Die Afterklauen bleiben auf hartem Boden meist oben und zeigen sich vor allem in weichem Schlamm, im Schnee oder wenn das Tier in Sprüngen flüchtet."
+      },
+      "claws": {
+        "note": "Das sind Hufe, keine Pfoten mit Krallen. Das Vier-Zehen-Muster mit Krallen von Fuchs oder Hund solltest du nicht sehen."
+      },
+      "widthCm": {
+        "typical": "Naturpark Nassau: etwa 4,5 cm lang und 3 cm breit. AlwaysTracking (ohne Afterklauen): vorn etwa 4,8 × 4,2 cm, hinten etwa 4,5 × 3,9 cm. Als praktischer Richtwert im Gelände gelten etwa 3–4,5 cm Breite."
+      },
+      "gait": {
+        "note": "Ein gehendes Reh hinterlässt oft eine ziemlich gerade Linie kleiner Abdrücke; der Hinterfuß kann in oder neben den Abdruck des Vorderfußes treten. Wenn das Reh in Sprüngen flüchtet, entstehen Vierergruppen, und die Afterklauen zeigen sich eher."
+      },
+      "fieldClues": [
+        "Zwei spitze Hufabdrücke, wie ein kleines umgekehrtes Herz oder ein schlankes V.",
+        "Meist etwa 3–4,5 cm breit, deutlich kleiner als ein ausgewachsener Rothirsch.",
+        "Die Spitzen sind schmaler und spitzer als beim Wildschwein. Afterklauen fehlen auf festem Weg meist.",
+        "Eine Linie aus Abdrücken bedeutet Gehen. Eine Vierergruppe bedeutet: Das Tier ist in Sprüngen geflüchtet."
+      ],
+      "caution": "Ein junges Wildschwein kann in der Größe nahekommen. Achte auf die stumpfen, gespreizten Spitzen und auf Afterklauen hinter den Haupthufen.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Mehrere Hufabdrücke eines Rehs auf einem schlammigen Waldweg, jeweils mit zwei spitzen Eindrücken.",
+          "changes": "Auf die deutlichsten Abdrücke zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "wild-boar": {
+      "forms": {
+        "nom": "das Wildschwein",
+        "acc": "das Wildschwein",
+        "dat": "dem Wildschwein"
+      },
+      "presence": "Häufig in Brandenburger Wäldern. Oft siehst du in der Nähe der Abdrücke auch Wühlspuren (aufgewühlte Erde), die ein Reh nicht hinterlässt.",
+      "beginnerSummary": "Ein Wildschweinabdruck besteht aus zwei runden Hufen. Dahinter siehst du vielleicht noch zwei kleinere Eindrücke.",
+      "toes": {
+        "note": "Zwei Haupthufe, dazu Afterklauen, die sich oft abdrücken, besonders an den Vorderfüßen und in weichem Boden. Du kannst deshalb zwei oder vier Eindrücke zählen."
+      },
+      "claws": {
+        "note": "Hufe, keine Pfoten mit Krallen. Die „zusätzlichen“ Eindrücke hinter den Haupthufen sind Afterklauen, keine Krallen wie bei Katze oder Hund."
+      },
+      "widthCm": {
+        "typical": "Die Größe hängt vom Alter ab. Naturpark Nassau nennt bis zu 8 cm Länge, mit gut sichtbaren Afterklauen, die stärker quer zu den Haupthufen stehen als bei Hirschen. AlwaysTracking (Afterklauen nicht mitgemessen) nennt für den Vorderfuß etwa 6,6 × 5,9 cm."
+      },
+      "gait": {
+        "note": "Ein gehendes Wildschwein hinterlässt oft eine leicht versetzte Spur und kann beim Wühlen hin und her laufen. Der Naturpark Nassau nennt eine Schrittlänge von etwa 40 cm beim Gehen. Bei schnellerer Gangart liegen die Abdrücke in Vierergruppen."
+      },
+      "fieldClues": [
+        "Zwei runde, gespreizte Hufe, stumpfer und oft breiter als beim Reh.",
+        "Hinter den Haupthufen zeigen sich oft Afterklauen, daher kannst du vier Punkte zählen.",
+        "Der Umriss ist eher trapezförmig als herzförmig, oft hinten am breitesten.",
+        "Erwachsene Abdrücke sind meist etwa 5–8 cm breit; Frischlinge sind kleiner und lassen sich leichter mit dem Reh verwechseln."
+      ],
+      "caution": "Auf hartem Boden zeigen sich die Afterklauen vielleicht nicht, und dann kann ein kleineres Wildschwein einem Reh ähnlicher sehen. Prüfe die runden Spitzen und ob in der Nähe Wühlspuren sind.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Ein Wildschweinabdruck im Sand neben einem Lineal, mit zwei Haupthufen und zwei Afterklauen dahinter.",
+          "changes": "Verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "european-badger": {
+      "forms": {
+        "nom": "der Dachs",
+        "acc": "den Dachs",
+        "dat": "dem Dachs"
+      },
+      "presence": "Häufig in Brandenburg. Abdrücke zeigen sich oft auf schlammigen Wegen in der Nähe von Dachsbauen, an Waldrändern und Feldecken, meist nachts entstanden, sodass du sie erst morgens findest.",
+      "toes": {
+        "note": "Fünf Zehen an Vorder- und Hinterfuß. Die innere Zehe drückt sich manchmal nur schwach ab und wird leicht übersehen, dann sieht es nach vier Zehen aus."
+      },
+      "claws": {
+        "note": "Lange Krallen, besonders an den Vorderfüßen, drücken sich meist deutlich ab."
+      },
+      "widthCm": {
+        "typical": "Die Quellen weichen bei der Form etwas voneinander ab. Naturpark Nassau: etwa 4 cm breit und 5 cm lang, manchmal bis zu 7 cm lang. Kaczensky et al.: vorn etwa 5 cm breit und 4–5 cm lang (oft breiter als lang). AlwaysTracking: vorn etwa 7,1 × 5,4 cm, hinten etwa 6,2 × 4,8 cm. Als praktischer Richtwert gelten etwa 4–6,5 cm Breite."
+      },
+      "gait": {
+        "note": "Der Dachs ist ein Sohlengänger (er läuft auf den ganzen Sohlen). Sein Gang ist oft leicht einwärts gedreht und hinterlässt ein breiteres, versetztes Paar aus linken und rechten Abdrücken, keine straffe Fuchs-Linie. Der Naturpark Nassau nennt eine Schrittlänge von etwa 50 cm beim Gehen oder etwa 80 cm im Trab."
+      },
+      "fieldClues": [
+        "Fünf Zehen in einer Reihe, mit langen Krallenspuren, besonders vorn.",
+        "Ein breiter, nierenförmiger Ballen. Der ganze Abdruck kann ein bisschen wie ein winziger Bärenabdruck aussehen.",
+        "Meist etwa 4–6,5 cm breit.",
+        "Die Spur ist ein breiteres Paar aus links und rechts, oft leicht einwärts gedreht, keine gerade Perlenschnur."
+      ],
+      "caution": "Wenn sich die innere Zehe nicht abdrückt, kann ein Dachs mit einem breiten Hund verwechselt werden. Achte auf fünf Zehen und die langen Vorderkrallen.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Zwei Abdrücke eines Dachses in rissigem Schlamm, mit fünf Zehen und Krallenspuren.",
+          "changes": "Auf die beiden Abdrücke zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "european-hare": {
+      "forms": {
+        "nom": "der Feldhase",
+        "acc": "den Feldhasen",
+        "dat": "dem Feldhasen"
+      },
+      "presence": "Häufig an Feldrändern, auf Wiesen und in offenem Wald in Brandenburg. Die hoppelnde Spur gehört zu den am leichtesten zu entdeckenden, im Schnee oder auf einem Sandweg.",
+      "toes": {
+        "note": "Der Vorderfuß hat fünf Zehen, aber meist drücken sich nur vier ab; der lange Hinterfuß hat vier. Die Sohlen sind behaart, daher wirken die Ballen verwischt statt scharf."
+      },
+      "claws": {
+        "note": "Alle Zehen tragen Krallen, die sich oft deutlich vor den verwischten, behaarten Zehen abzeichnen."
+      },
+      "widthCm": {
+        "typical": "Naturpark Nassau: etwa 5 cm lang und 3 cm breit. AlwaysTracking (mit Krallen): vorn etwa 5,6 × 3,7 cm, hinten etwa 6,7 × 4,2 cm. Ein rennender Hase drückt oft nur den vorderen Teil des Hinterfußes ab, deshalb schwankt die Länge stärker als die Breite."
+      },
+      "gait": {
+        "note": "Ein Hase hoppelt. Die beiden langen Hinterfüße landen nebeneinander vor den beiden Vorderfüßen, die hintereinander liegen. So entsteht ein Y oder T; je schneller der Hase, desto größer die Lücke zwischen den Gruppen."
+      },
+      "fieldClues": [
+        "Vierergruppen in Y- oder T-Form: zwei große Hinterabdrücke vorn, zwei kleine Vorderabdrücke dahinter, einer hinter dem anderen.",
+        "Behaarte Sohlen, daher siehst du verwischte Zehen und Krallenspitzen, keinen klaren Ballen.",
+        "Die Hinterabdrücke sind deutlich länger als die Vorderabdrücke, besonders bei langsamem Hoppeln.",
+        "Ein junger Hase und ein Wildkaninchen hinterlassen dasselbe Muster, nur kleiner und mit kürzeren Lücken."
+      ],
+      "caution": "Ein Wildkaninchen hinterlässt dieselbe Y-förmige Gruppe, nur kleiner. Eine Eichhörnchen-Gruppe sieht ähnlich aus, aber dessen Vorderfüße liegen nebeneinander, nicht hintereinander.",
+      "images": {
+        "trailPhoto": {
+          "alt": "Eine Sprunggruppe eines Feldhasen im Schnee: zwei kleine Vorderabdrücke hintereinander und davor zwei größere Hinterabdrücke nebeneinander.",
+          "changes": "Zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "red-squirrel": {
+      "forms": {
+        "nom": "das Eichhörnchen",
+        "acc": "das Eichhörnchen",
+        "dat": "dem Eichhörnchen"
+      },
+      "presence": "Häufig in den Kiefern- und Mischwäldern Brandenburgs, in Parks und Gärten. Am Boden springt es von Baum zu Baum, daher beginnt oder endet eine Spur oft an einem Stamm.",
+      "toes": {
+        "note": "Vier lange Zehen am Vorderfuß und fünf am Hinterfuß. Am Hinterfuß sind die drei mittleren Zehen länger als die äußeren zwei."
+      },
+      "claws": {
+        "note": "Lange, scharfe Krallen an jeder Zehe. Sie zeigen sich in fast jedem klaren Abdruck."
+      },
+      "widthCm": {
+        "typical": "Naturpark Nassau: etwa 4 cm lang und 2 cm breit. AlwaysTracking (mit Krallen): vorn etwa 4 × 2,8 cm, hinten etwa 3,9 × 3 cm. Die ANL Bayern nennt für den Hinterfuß eine Länge von 3–5 cm."
+      },
+      "gait": {
+        "note": "Ein Eichhörnchen springt. Die größeren Hinterfüße landen vor den Vorderfüßen, und die beiden Vorderfüße liegen nebeneinander (parallel), anders als beim Hasen. Die vier Abdrücke liegen oft dicht beieinander, und die Spur verläuft zwischen Bäumen."
+      },
+      "fieldClues": [
+        "Kompakte Vierergruppen, bei denen beide Vorderabdrücke nebeneinander hinter den Hinterabdrücken liegen.",
+        "Lange, dünne Zehen mit Krallenspuren: vier vorn, fünf hinten.",
+        "Klein: etwa 2–3,5 cm breit.",
+        "Die Spur beginnt oder endet meist am Fuß eines Baums."
+      ],
+      "caution": "In weichem Schnee verwischen die Zehen, und eine Eichhörnchen-Gruppe kann wie ein kleiner Hase aussehen. Prüfe, ob die beiden Vorderabdrücke nebeneinander (Eichhörnchen) oder hintereinander (Hase) liegen und ob die Spur zu einem Baum führt.",
+      "images": {
+        "trailPhoto": {
+          "alt": "Eine Sprunggruppe eines Eichhörnchens im Schnee: vier kleine Abdrücke dicht beieinander, die Vorderfüße nebeneinander.",
+          "changes": "Auf die Abdruckgruppe zugeschnitten und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "eurasian-otter": {
+      "forms": {
+        "nom": "der Fischotter",
+        "acc": "den Fischotter",
+        "dat": "dem Fischotter"
+      },
+      "presence": "Brandenburg hat eine der größten Fischotterpopulationen Deutschlands, zu finden an Flüssen, Seen, Fischteichen und Gräben fast im ganzen Land. Abdrücke findest du viel eher an einer schlammigen Uferböschung oder unter einer Brücke, als dass du das Tier selbst siehst.",
+      "toes": {
+        "note": "Fünf runde Zehen an jedem Fuß. Der Vorderabdruck ist runder und kürzer; der Hinterabdruck ist länger und zeigt oft einen Teil der Sohle. Schwimmhäute zwischen den Zehen zeigen sich nur in weichem, feinem Schlamm."
+      },
+      "claws": {
+        "note": "Hier widersprechen sich die Quellen. info fauna (das Schweizer Fischotterzentrum) sagt, dass sich die kurzen, breit ansetzenden Krallen deutlich abdrücken; Fischotter Thüringen sagt, dass Krallenspuren oft sehr schwach sind, sodass die Zehen tropfenförmig aussehen. Eine fehlende Krallenspur ist nur ein schwacher Hinweis."
+      },
+      "widthCm": {
+        "typical": "BUND Mecklenburg-Vorpommern: 5–7 cm breit und 6–12 cm lang. Fischotter Thüringen: 5–8 cm breit. Deutsche Wildtier Stiftung: etwa 7 cm lang und 5,5 cm breit. info fauna: vorn 4–7 cm lang, hinten 7–9 cm lang."
+      },
+      "gait": {
+        "note": "Otter springen und galoppieren in Sprüngen, deshalb kommen Abdrücke oft in Gruppen. Die Deutsche Wildtier Stiftung weist darauf hin, dass ein Otter je nach Gangart bis zu 20 verschiedene Spurbilder hinterlassen kann, das Muster allein ist also ein schwacher Hinweis. In nassem Schlamm oder Schnee ist eine Schleifspur des Schwanzes zwischen den Abdrücken ein starker Hinweis."
+      },
+      "fieldClues": [
+        "Fünf runde Zehen, meist am Wasser, unter Brücken oder auf einer sandigen Uferbank.",
+        "Breiter, fast quadratischer Abdruck, etwa 5–8 cm breit.",
+        "Schwimmhäute zwischen den Zehen in feinem Schlamm und manchmal eine Schwanzschleifspur.",
+        "Fischig riechende Losung auf erhöhten Stellen in der Nähe stützt die Bestimmung."
+      ],
+      "caution": "In schlechtem Schlamm kann der Abdruck eines Waschbären oder Minks wie ein Otterabdruck aussehen, und auf festem Boden kann eine Zehe fehlen, sodass ein vierzehiger Abdruck entsteht. Lege eine Münze oder einen Schlüssel neben den Abdruck, bevor du ihn fotografierst, damit sich die Größe später prüfen lässt.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Zwei Abdrücke eines Fischotters in grauem Schlamm neben einem gelben Lineal, mit runden Zehen und einem breiten Ballen.",
+          "changes": "In WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "red-deer": {
+      "forms": {
+        "nom": "der Rothirsch",
+        "acc": "den Rothirsch",
+        "dat": "dem Rothirsch"
+      },
+      "presence": "Rothirsche leben in mehreren großen Waldgebieten Brandenburgs und sind dort eine reguläre Jagdart, wenn auch weniger verbreitet als das Reh. Ein großer, gespaltener Abdruck auf einem Waldweg stammt oft vom Rothirsch.",
+      "toes": {
+        "note": "Zwei Hufabdrücke (ein gespaltener Huf), breit und mit runden Spitzen. Die Afterklauen zeigen sich, wenn der Hirsch galoppiert oder der Boden weich ist."
+      },
+      "claws": {
+        "note": "Das sind Hufe, keine Pfoten mit Krallen."
+      },
+      "widthCm": {
+        "typical": "Naturpark Nassau: 8–9 cm lang und 6–7 cm breit bei einem Hirsch; Alttiere sind etwas kleiner. Die Deutsche Wildtier Stiftung weist darauf hin, dass ihre Angaben für durchschnittliche Männchen gelten und Weibchen und Jungtiere etwas kleiner sein können, sodass ein Alttier oder ein junger Hirsch knapp unter 6 cm messen kann."
+      },
+      "gait": {
+        "note": "Ein gehender Rothirsch setzt den Hinterfuß in oder direkt neben den vorderen Abdruck, daher siehst du oft eine ziemlich gerade Linie großer Abdrücke und manchmal vier Hufabdrücke an einer Stelle. Der Naturpark Nassau nennt eine Schrittlänge von 80–150 cm. Ein Galopp hinterlässt Vierergruppen mit Afterklauen."
+      },
+      "fieldClues": [
+        "Zwei breite Hufabdrücke mit runden Spitzen, deutlich größer als beim Reh.",
+        "Etwa 6–7 cm breit und 8–9 cm lang bei einem ausgewachsenen Hirsch.",
+        "Eine gehende Spur ist eine ziemlich gerade Linie; der Hinterfuß tritt in oder neben den vorderen Abdruck.",
+        "Afterklauen weisen auf eine schnelle Gangart oder weichen Boden hin und sitzen gerade hinter den Hufen, nicht seitlich wie beim Wildschwein."
+      ],
+      "caution": "Ein Damhirsch-Abdruck ist kleiner und spitzer, und ein junger Rothirsch überschneidet sich damit. Die Afterklauen eines Wildschweins sitzen weiter außen, seitlich der Hufe.",
+      "images": {
+        "trackPhoto": {
+          "alt": "Ein Rothirsch-Hufabdruck in kiesigem Boden, mit zwei breiten Hufhälften.",
+          "changes": "Verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    },
+    "birds": {
+      "forms": {
+        "nom": "die Vögel",
+        "acc": "die Vögel",
+        "dat": "den Vögeln"
+      },
+      "presence": "Vögel hinterlassen überall Abdrücke: Singvögel und Tauben auf Wegen und in Gärten, Krähen auf Feldern, Enten und Reiher am Wasser. Das ist eine Gruppenkarte, keine Artbestimmung.",
+      "beginnerSummary": "Ein Vogelabdruck besteht aus dünnen Linien, nicht aus einer Pfote: Drei Zehen zeigen nach vorn und eine nach hinten.",
+      "toes": {
+        "note": "Vögel haben zwei Füße, die meist je vier Zehen abdrücken: drei zeigen nach vorn, eine nach hinten. Die mittlere Vorderzehe ist die längste. Es gibt keine Ballen wie bei Säugetieren. Singvögel haben eine lange Hinterzehe."
+      },
+      "claws": {
+        "note": "Singvögel hinterlassen lange, schlanke Zehen mit sichtbaren Krallenspitzen. Kleine, leichte Vögel hinterlassen oft nur schwache Abdrücke."
+      },
+      "widthCm": {
+        "typical": "Bei Vögeln nennen die Quellen eher die Länge als die Breite, und die Spanne ist riesig. Kleine Singvögel hinterlassen Abdrücke von nur wenigen Zentimetern; der Naturpark Nassau nennt etwa 5 cm für eine Stockente und bis zu 16 cm für die Mittelzehe eines Höckerschwans. Wasservögel zeigen oft Schwimmhäute zwischen den Vorderzehen."
+      },
+      "gait": {
+        "note": "Tauben, Krähen und viele größere Vögel gehen und hinterlassen abwechselnde Abdrücke in einer fast geraden Linie, im Schnee oft mit Schleifspuren der Zehen. Krähen und Elstern hüpfen auch (Deutsche Wildtier Stiftung), und viele kleine Singvögel hüpfen nur, sodass beide Füße nebeneinander als Paar landen. Wähle bei der Bestimmung eine Linie für einen gehenden Vogel und Paare für einen hüpfenden."
+      },
+      "fieldClues": [
+        "Dünne Zehenlinien, die sich in einem Punkt treffen: drei nach vorn, eine nach hinten. Kein Ballen, keine Pfote.",
+        "Paare nebeneinander bedeuten einen hüpfenden Vogel; abwechselnde Abdrücke einen gehenden.",
+        "Schwimmhäute zwischen den Vorderzehen weisen auf einen Wasservogel wie Ente oder Schwan hin.",
+        "Größe und Länge der Hinterzehe helfen beim Eingrenzen, aber diese Karte bleibt auf Gruppenebene."
+      ],
+      "caution": "Versuche nicht, eine Vogelart an einem einzelnen Abdruck zu bestimmen. In tauendem Schnee verwischen kleine Vogelabdrücke und können wie ein winziges Säugetier aussehen; achte auf die dünnen, geraden Zehenlinien.",
+      "images": {
+        "trailPhoto": {
+          "alt": "Mehrere Reihen kleiner Vogelabdrücke im Schnee, jeweils mit drei dünnen Zehen nach vorn und einer nach hinten, verbunden durch schwache Schleifspuren der Zehen. Die Art ist nicht bestimmt.",
+          "changes": "Zugeschnitten, verkleinert und in WebP und AVIF umgewandelt."
+        }
+      }
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Anfänger",
+      "tagline": "Hier geht's los. Vier häufige Abdrücke, kurze Fragen, ein Hinweis nach dem anderen.",
+      "introSteps": [
+        {
+          "title": "Sieh dir die Form an",
+          "body": "Ist der Abdruck rund, wie eine Pfote, oder lang mit zwei Eindrücken, wie ein Huf?"
+        },
+        {
+          "title": "Zähle die Zehen",
+          "body": "Eine Pfote zeigt oft vier Zehenabdrücke. Ein Huf zeigt meist zwei."
+        },
+        {
+          "title": "Achte auf Krallen",
+          "body": "Siehst du kleine Spitzen vor den Zehen? Ein Hund hinterlässt meist Krallenspuren. Eine Katze meist nicht."
+        }
+      ],
+      "result": {
+        "allCorrect": "Gut gemacht. Du hast alle {total} richtig und die Hinweise gut genutzt. Wenn du dich bereit fühlst, probiere Fortgeschritten. Dort begegnen dir Fuchs, Wolf und Dachs, und die Fragen gehen tiefer.",
+        "mixed": "Ein guter Anfang. Du hast {correct} von {total} richtig. Sieh dir die verpassten noch einmal an: Der Tipp und das Foto helfen dir. Probiere dieses Set noch einmal oder öffne eine Tierkarte.",
+        "low": "Das braucht Übung, und genau darum geht es. Du hast {correct} von {total} richtig. Versuch es noch einmal und nutze den Tipp-Button, bevor du antwortest. Du lernst zu schauen, nicht zu raten."
+      },
+      "quiz": {
+        "qb-dog-claws": {
+          "prompt": "Du bleibst auf dem Weg stehen. Dieser Abdruck liegt im Schlamm neben deinem Stiefel. Wer hat ihn hinterlassen?",
+          "why": "Du siehst Krallenspuren vor den Zehen. Ein Hund hinterlässt solche Spuren. Eine Katze zieht ihre Krallen beim Gehen meist ein.",
+          "clue": "Krallenspuren: ja oder nein",
+          "hint": "Sieh vor die Zehen. Erkennst du kleine, scharfe Spitzen? Das sind Krallenspuren. Ein Hund hinterlässt sie meist. Eine Katze versteckt ihre Krallen meist, deshalb wirkt ihr Abdruck weicher."
+        },
+        "qb-cat-shape": {
+          "prompt": "Ein kleiner Abdruck im Schnee, nahe einem Dorfweg. Wer hat ihn hinterlassen?",
+          "why": "Der Abdruck ist klein und sehr rund, und du siehst keine Krallenspuren. Das ist typisch für eine Katze. Ein Hundeabdruck ist meist etwas länger und zeigt Krallenspuren.",
+          "clue": "Runde oder lange Form",
+          "hint": "Sieh dir die Gesamtform an. Ein Katzenabdruck ist sehr rund, fast wie ein Kreis, und zeigt meist keine Krallenspuren. Ein Hundeabdruck ist etwas länger und zeigt meist Krallen."
+        },
+        "qb-roe-toes": {
+          "prompt": "Auf dem schlammigen Weg sind diese spitzen Eindrücke. Wer hat sie hinterlassen?",
+          "why": "Es sind zwei spitze Eindrücke, wie ein kleines Herz. Das ist ein Reh. Ein Hund oder eine Katze hinterlässt eine Pfote mit vier Zehen.",
+          "clue": "Zahl der Zehen",
+          "hint": "Zähle die Eindrücke. Zwei spitze Eindrücke nebeneinander sind Hufe. Eine Pfote zeigt meist vier Zehenabdrücke."
+        },
+        "qb-boar-hooves": {
+          "prompt": "Dieser Abdruck liegt im Sand. Sieh dir die Form an. Wer hat ihn hinterlassen?",
+          "why": "Das sind zwei harte Hufeindrücke, keine weiche Pfote, also ist es weder Hund noch Katze. Sie sind rund, und dahinter siehst du vielleicht zwei weitere Eindrücke. Das ist ein Wildschwein. Auch ein Reh hat Hufe, aber seine Eindrücke sind schlanker und spitzer.",
+          "clue": "Hufe oder Pfoten",
+          "hint": "Eine Pfote hat mehrere weiche Zehenballen. Ein Huf sieht aus wie zwei harte Eindrücke. Wenn es ein Huf ist, ist es weder Hund noch Katze."
+        }
+      }
+    },
+    "advanced": {
+      "label": "Fortgeschritten",
+      "tagline": "Alle {animalCount} Tiere, vier Namen und die Begründung aus dem Gelände.",
+      "result": {
+        "allCorrect": "Du hast alle {total} richtig. Geh dieselben Abdrücke noch einmal durch oder öffne eine Karte und lass die Merkmale auf dich wirken, bis sie selbstverständlich sind.",
+        "mixed": "Du hast {correct} von {total} richtig. Geh dieselben Abdrücke noch einmal durch oder öffne eine Karte und lass die Merkmale auf dich wirken, bis sie selbstverständlich sind.",
+        "low": "Du hast {correct} von {total} richtig. Dieses Set soll fordern. Öffne eine Karte, lass die Merkmale auf dich wirken und geh dieselben Abdrücke dann noch einmal durch."
+      },
+      "quiz": {
+        "q-fox": {
+          "prompt": "Du bleibst auf einem Sandweg stehen. Ein kleiner Abdruck liegt im Schlamm neben deinem Stiefel. Wer hat ihn hinterlassen?",
+          "why": "Vier Zehen und feine Krallenspuren sind zu sehen, also ist es ein Hundeartiger, keine Katze. Der Abdruck ist ein schlankes Oval, etwa 4–5 cm breit, weit unter einem erwachsenen Wolf (7–11 cm breit). Die beiden mittleren Zehen liegen dicht beieinander und etwas weiter vorn, mit einer deutlichen Lücke zum Ballen. Ein kleiner Hund kann sich in dieser Größe überschneiden, aber ein Fuchsabdruck ist meist schlanker und ovaler, und wenn du der Spur folgst, „schnürt“ ein Fuchs oft in einer fast geraden Linie."
+        },
+        "q-dog": {
+          "prompt": "Ein Abdruck im feuchten Sand auf dem Waldweg, genau dort, wo Leute ihre Hunde ausführen. Wer war es?",
+          "why": "Vier Zehen und deutliche Krallenspuren, mit einem großen dreieckigen Ballen und leicht gespreizten Zehen. Das schließt schon einen Dachs (fünf Zehen, lange Vorderkrallen) und eine Katze (keine Krallen, runder) aus. Er ist breiter und weniger oval als ein typischer Fuchs. Die Größe allein schließt einen Wolf nicht aus, wenn der Hund groß ist, aber dieser Abdruck hat den leicht unordentlichen, gespreizten Look eines Hundes. Bestätige es unterwegs an der Spur: Hunde schlängeln sich meist, und ihre linken und rechten Abdrücke liegen als versetztes Paar statt auf einer geraden Linie."
+        },
+        "q-wolf": {
+          "prompt": "Zwei große Abdrücke liegen im nassen Waldschlamm. Du bist in einer Gegend, in der Wölfe leben. Was ist die ehrliche Antwort?",
+          "why": "Vier Zehen und kräftige Krallenspuren in einem großen ovalen Abdruck. Ein Fuchs ist viel kleiner. Ein Dachs hat fünf Zehen. Die offizielle deutsche Angabe für den Vorderfuß eines erwachsenen Wolfs ist 8–12 cm Länge und 7–11 cm Breite, ohne Krallen gemessen (DBBW). Das überschneidet sich mit einem großen Hund, und die offizielle Empfehlung ist eindeutig: Ein einzelner Abdruck unterscheidet Wolf und Hund nicht. Diese Fotos zeigen Wölfe im Białowieża-Wald. In Brandenburg bräuchtest du trotzdem die Spur: einen langen, ziemlich geraden, gleichmäßigen Trab (Schnüren) mit einer Schrittlänge von etwa einem Meter, bevor du überhaupt an „Wolf“ denkst."
+        },
+        "q-cat": {
+          "prompt": "Ein sauberer runder Abdruck im Neuschnee, nahe einem Weg am Dorfrand. Wer hat ihn hinterlassen?",
+          "why": "Vier Zehen in einem runden Abdruck und keine Krallenspuren. Katzen ziehen beim Gehen meist die Krallen ein, anders als Fuchs oder Hund. Eine Zehe liegt etwas weiter vorn (die führende Zehe), und der Hauptballen hat drei Lappen. Der Abdruck ist klein, meist 2,5–4 cm. Ein Fuchs ähnlicher Größe würde meist feine Krallenpunkte und einen ovaleren Umriss zeigen."
+        },
+        "q-roe": {
+          "prompt": "Der schlammige Weg vor dir ist mit kleinen Eindrücken übersät. Du gehst in die Hocke. Was siehst du da?",
+          "why": "Das sind zweizehige Hufabdrücke, keine vierzehige Pfote, also sind Fuchs und Hund ausgeschlossen. Jeder Eindruck ist ein kleines umgekehrtes Herz mit ziemlich spitzen Enden, meist etwa 3–4,5 cm breit. Das ist die übliche Größe für ein Reh, das häufige Wild in Brandenburger Wäldern. Die Hufe eines Wildschweins sind stumpfer und stärker gespreizt und zeigen oft zwei Afterklauen hinter dem Hauptpaar. Einige dieser Gehabdrücke liegen fast in einer Linie, so bewegt sich ein Reh oft auf einem Weg. Wäre das Reh in Sprüngen geflüchtet, würdest du Vierergruppen sehen."
+        },
+        "q-boar": {
+          "prompt": "Ein Abdruck im Sand, mit einem Lineal als Maßstab, das ein Wanderer daneben gelegt hat. Zähle die Eindrücke genau.",
+          "why": "Du siehst zwei runde Haupthufe und dahinter zwei Afterklauen, also zählst du vielleicht vier Punkte. Das ist typisch für ein Wildschwein auf weichem Boden. Ein Reh dieser Größe hätte schärfere, herzförmige Spitzen, und seine Afterklauen bleiben auf festem Boden meist oben. Das sind Hufe, nicht der fünfzehige Ballen eines Dachses oder der vierzehige Ballen eines Hundes. Der Umriss ist trapezförmig, hinten am breitesten, bei erwachsenen Tieren meist um 5–8 cm."
+        },
+        "q-badger": {
+          "prompt": "Zwei breite Abdrücke in rissigem Schlamm, etwas abseits des Hauptwegs. Wie viele Zehen zählst du?",
+          "why": "Fünf Zehen und lange Krallenspuren, besonders deutlich am oberen Abdruck. Das ist der Beweis: Hunde, Füchse und Wölfe zeigen vier Zehen. Der Ballen ist breit und nierenförmig; ein Dachs läuft auf den Sohlen, deshalb kann der Abdruck wie eine winzige Bärenspur aussehen. Die beiden Abdrücke liegen als leicht einwärts gedrehtes Paar, nicht auf einer straffen geraden Linie. Die Breite beträgt meist etwa 4–6,5 cm."
+        },
+        "q-hare": {
+          "prompt": "Neuschnee an einem Feldrand. Du findest diese Gruppe aus vier Abdrücken, und einen langen Schritt weiter noch eine. Wer hat sie hinterlassen?",
+          "why": "Zwei große Abdrücke nebeneinander vorn und zwei kleinere dahinter, einer hinter dem anderen: Diese Y- oder T-Form ist ein hoppelnder Hase. Die Hinterfüße landen vor den Vorderfüßen. Auch ein Eichhörnchen springt in Vierergruppen, aber seine Vorderfüße liegen nebeneinander, und die Spur führt zu einem Baum. Ein Fuchs oder Reh würde einzelne Abdrücke in einer Linie hinterlassen, keine Gruppen."
+        },
+        "q-squirrel": {
+          "prompt": "Unter den Kiefern führt eine kurze Spur kleiner, enger Gruppen von einem Stamm zum nächsten. Wer hat diese Gruppe hinterlassen?",
+          "why": "Vier kleine Abdrücke dicht beieinander, mit dem Vorderpaar nebeneinander, sind das Sprungmuster eines Eichhörnchens. Die Abdrücke sind nur etwa 2–3,5 cm breit, und eine Spur von Baum zu Baum passt ebenfalls. Beim Hasen liegen die Vorderfüße hintereinander, und eine Katze oder ein Fuchs geht in einer Linie einzelner Abdrücke."
+        },
+        "q-otter": {
+          "prompt": "Auf einer schlammigen Uferböschung unter einer Brücke findest du diese Abdrücke, mit einem Lineal als Maßstab. Wer hat sie hinterlassen?",
+          "why": "Fünf runde Zehen und ein breiter, fast quadratischer Abdruck von etwa 5–8 cm Breite, direkt am Wasser, passen zu einem Otter. Ein Hund oder Fuchs zeigt vier Zehen. Ein Dachs hat ebenfalls fünf Zehen, aber mit langen Krallen weit vor den Zehen und einem breiten nierenförmigen Ballen, und er ist nicht an den Wasserrand gebunden. Schwimmhäute oder eine Schwanzschleifspur würden es bestätigen."
+        },
+        "q-red-deer": {
+          "prompt": "Ein Waldweg nach dem Regen. Dieser große gespaltene Abdruck ist in den Kies gedrückt. Wer hat ihn hinterlassen?",
+          "why": "Zwei Hufhälften bedeuten ein Huftier, also keinen Wolf. Der Eindruck ist breit mit runden Spitzen und viel größer als die 3–4,5 cm eines Rehs. Ein Rothirsch-Abdruck ist bei einem ausgewachsenen Tier etwa 6–7 cm breit und 8–9 cm lang. Ein Wildschwein würde meist Afterklauen zeigen, die weit seitlich stehen."
+        },
+        "q-birds": {
+          "prompt": "Dünne, verzweigte Spuren queren den Schnee an einer Hecke. Wer hat sie gemacht?",
+          "why": "Jede Spur besteht aus drei dünnen Zehen nach vorn und einer nach hinten, ohne Ballen: Das ist ein Vogelfuß. Die abwechselnden Abdrücke, verbunden durch Schleifspuren der Zehen, zeigen einen gehenden Vogel. Eine Katze oder ein Eichhörnchen würde runde Zehenballen hinterlassen, ein Reh zwei Hufeindrücke. Die Art ist nicht bestimmt, daher bleibt diese Karte bei „Vogel“."
+        }
+      }
+    }
+  }
+}

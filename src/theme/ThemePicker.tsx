@@ -1,4 +1,5 @@
-import { THEME_LABELS, THEMES } from "../lib/prefs";
+import { useI18n } from "../i18n/useI18n";
+import { THEMES } from "../lib/prefs";
 import type { Theme } from "../lib/prefs";
 
 interface Props {
@@ -8,10 +9,11 @@ interface Props {
 
 /** Sits next to the scheme switch and the motion toggle. Neon is labelled optional. */
 export function ThemePicker({ value, onChange }: Props) {
+  const { t } = useI18n();
   return (
     <select
       className="theme-select"
-      aria-label="Theme"
+      aria-label={t("theme.label")}
       value={value}
       onChange={(event) => {
         const next = event.target.value;
@@ -20,7 +22,7 @@ export function ThemePicker({ value, onChange }: Props) {
     >
       {THEMES.map((id) => (
         <option key={id} value={id}>
-          {THEME_LABELS[id]}
+          {t(`theme.${id}`)}
         </option>
       ))}
     </select>

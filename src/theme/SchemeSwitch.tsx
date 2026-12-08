@@ -1,7 +1,6 @@
+import { useI18n } from "../i18n/useI18n";
 import { SCHEMES } from "../lib/prefs";
 import type { Scheme } from "../lib/prefs";
-
-const LABELS: Readonly<Record<Scheme, string>> = { light: "Light", dark: "Dark" };
 
 interface Props {
   value: Scheme;
@@ -9,8 +8,9 @@ interface Props {
 }
 
 export function SchemeSwitch({ value, onChange }: Props) {
+  const { t } = useI18n();
   return (
-    <div role="group" aria-label="Colour scheme" className="segmented">
+    <div role="group" aria-label={t("scheme.label")} className="segmented">
       {SCHEMES.map((name) => (
         <button
           key={name}
@@ -19,7 +19,7 @@ export function SchemeSwitch({ value, onChange }: Props) {
           aria-pressed={value === name}
           onClick={() => onChange(name)}
         >
-          {LABELS[name]}
+          {t(`scheme.${name}`)}
         </button>
       ))}
     </div>

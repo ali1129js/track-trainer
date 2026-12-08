@@ -1,6 +1,7 @@
+import { useI18n } from "../i18n/useI18n";
 import { animalsForLevel, requireLevel } from "../lib/levels";
 import type { Catalogue, LevelId } from "../lib/schema";
-import { capitalize, countWord, fillAnimalCount } from "../lib/countWords";
+import { capitalize, fillAnimalCount } from "../lib/countWords";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
 
@@ -12,6 +13,8 @@ interface Props {
 }
 
 export function AnimalList({ catalogue, levelId, onOpenAnimal, onHome }: Props) {
+  const i18n = useI18n();
+  const { t } = i18n;
   const level = requireLevel(catalogue, levelId);
   const animals = animalsForLevel(catalogue, levelId);
   const beginner = levelId === "beginner";
@@ -19,18 +22,16 @@ export function AnimalList({ catalogue, levelId, onOpenAnimal, onHome }: Props) 
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="list-heading">
-        <p className="eyebrow">{beginner ? "The beginner set" : "The set"}</p>
+        <p className="eyebrow">{t(beginner ? "list.eyebrow.beginner" : "list.eyebrow.advanced")}</p>
         <h2 id="list-heading">
-          {capitalize(countWord(animals.length))} animals you may meet on a Brandenburg path
+          {i18n.tn("list.heading", animals.length, {
+            count: capitalize(i18n.countWord(animals.length), i18n.lang),
+          })}
         </h2>
-        <p>
-          {beginner
-            ? "Open a card to see a photo, a simple diagram, and a short note in plain words. Dogs and house cats are included on purpose: they share the woods with the wild species."
-            : "Open a card to see a licensed photo, a simple diagram, and the field clues. Dogs and house cats are included on purpose: they share the woods with the wild species."}
-        </p>
-        <p className="muted">{fillAnimalCount(level.tagline, animals.length)}</p>
+        <p>{t(beginner ? "list.intro.beginner" : "list.intro.advanced")}</p>
+        <p className="muted">{fillAnimalCount(level.tagline, animals.length, i18n.lang)}</p>
         <button type="button" className="btn" onClick={onHome}>
-          Back to the start
+          {t("common.backToStart")}
         </button>
       </section>
       <ul className="card-grid">
@@ -43,7 +44,10 @@ export function AnimalList({ catalogue, levelId, onOpenAnimal, onHome }: Props) 
             >
               <TrackDiagram animal={animal} className="diagram compact" />
               <h3>
-                {animal.commonName} <span className="de">{animal.germanName}</span>
+                {animal.commonName}{" "}
+                {animal.germanName !== animal.commonName ? (
+                  <span className="de">{animal.germanName}</span>
+                ) : null}
               </h3>
               {beginner ? (
                 <p>{animal.beginnerSummary ?? animal.fieldClues[0]}</p>

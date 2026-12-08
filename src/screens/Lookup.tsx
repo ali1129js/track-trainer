@@ -1,5 +1,6 @@
 import { TrailDiagram } from "../components/TrailDiagram";
 import { useState } from "react";
+import { useI18n } from "../i18n/useI18n";
 import type { GaitPattern, LevelId, WidthBucket } from "../lib/schema";
 import type { Catalogue } from "../lib/schema";
 import {
@@ -24,27 +25,24 @@ interface Props {
 }
 
 export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: Props) {
+  const i18n = useI18n();
+  const { t } = i18n;
   const [clues, setClues] = useState<LookupClues>(EMPTY_CLUES);
   const beginner = levelId === "beginner";
   const scoped = scopedCatalogue(catalogue, levelId);
-  const result = narrowCatalogue(scoped, clues);
+  const result = narrowCatalogue(scoped, clues, i18n);
+  const mode = beginner ? "beginner" : "advanced";
   const toeOptions = beginner ? BEGINNER_TOE_OPTIONS : TOE_OPTIONS;
 
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="lookup-heading">
-        <p className="eyebrow">What am I looking at?</p>
-        <h2 id="lookup-heading">
-          {beginner ? "Look closely at the print." : "Crouch down and take the print apart."}
-        </h2>
-        <p>
-          {beginner
-            ? "Answer the questions you can. Skip any you cannot see clearly. The list below shrinks as you go."
-            : "Answer the questions you can. Skip any you cannot see clearly. The list below shrinks as you go, the way it should when you are actually standing over a print."}
-        </p>
+        <p className="eyebrow">{t("lookup.eyebrow")}</p>
+        <h2 id="lookup-heading">{t(`lookup.heading.${mode}`)}</h2>
+        <p>{t(`lookup.intro.${mode}`)}</p>
         <div className="clue-questions">
           <fieldset>
-            <legend>How many toe or hoof marks can you count?</legend>
+            <legend>{t("lookup.q.toes")}</legend>
             <div className="segmented wrap">
               {toeOptions.map((n) => (
                 <button
@@ -63,12 +61,12 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                 aria-pressed={clues.toes === "unsure"}
                 onClick={() => setClues((c) => ({ ...c, toes: "unsure" }))}
               >
-                Not sure
+                {t("common.notSure")}
               </button>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Are claw marks visible?</legend>
+            <legend>{t("lookup.q.claws")}</legend>
             <div className="segmented wrap">
               {(["yes", "no", "unsure"] as const).map((value) => (
                 <button
@@ -78,14 +76,20 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                   aria-pressed={clues.claws === value}
                   onClick={() => setClues((c) => ({ ...c, claws: value satisfies ClawAnswer }))}
                 >
-                  {value === "unsure" ? "Not sure" : value === "yes" ? "Yes" : "No"}
+                  {t(
+                    value === "unsure"
+                      ? "common.notSure"
+                      : value === "yes"
+                        ? "common.yes"
+                        : "common.no",
+                  )}
                 </button>
               ))}
             </div>
           </fieldset>
           {beginner ? (
             <fieldset>
-              <legend>Is it a hoof or a paw?</legend>
+              <legend>{t("lookup.q.kind")}</legend>
               <div className="segmented wrap">
                 {(["hoof", "paw", "unsure"] as const).map((value) => (
                   <button
@@ -97,7 +101,13 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                       setClues((c) => ({ ...c, kind: value satisfies PrintKind | "unsure" }))
                     }
                   >
-                    {value === "unsure" ? "Not sure" : value === "hoof" ? "Hoof" : "Paw"}
+                    {t(
+                      value === "unsure"
+                        ? "common.notSure"
+                        : value === "hoof"
+                          ? "lookup.kind.hoof"
+                          : "lookup.kind.paw",
+                    )}
                   </button>
                 ))}
               </div>
@@ -105,7 +115,7 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
           ) : (
             <>
               <fieldset>
-                <legend>About how wide is the print?</legend>
+                <legend>{t("lookup.q.width")}</legend>
                 <div className="segmented wrap">
                   {(["under-4", "4-to-6", "over-6"] as const).map((value) => (
                     <button
@@ -117,7 +127,7 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                         setClues((c) => ({ ...c, width: value satisfies WidthBucket }))
                       }
                     >
-                      {widthLabel(value)}
+                      {widthLabel(value, i18n)}
                     </button>
                   ))}
                   <button
@@ -126,17 +136,17 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                     aria-pressed={clues.width === "unsure"}
                     onClick={() => setClues((c) => ({ ...c, width: "unsure" }))}
                   >
-                    Not sure
+                    {t("common.notSure")}
                   </button>
                 </div>
                 {onMeasure ? (
                   <button type="button" className="link-button" onClick={onMeasure}>
-                    No ruler? Measure it from a photo
+                    {t("lookup.measureLink")}
                   </button>
                 ) : null}
               </fieldset>
               <fieldset>
-                <legend>How do the prints run along the path?</legend>
+                <legend>{t("lookup.q.gait")}</legend>
                 <div className="segmented wrap">
                   {(["straight-line", "pairs", "groups-of-4"] as const).map((value) => (
                     <button
@@ -146,7 +156,7 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                       aria-pressed={clues.gait === value}
                       onClick={() => setClues((c) => ({ ...c, gait: value satisfies GaitPattern }))}
                     >
-                      {gaitLabel(value)}
+                      {gaitLabel(value, i18n)}
                     </button>
                   ))}
                   <button
@@ -155,36 +165,29 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                     aria-pressed={clues.gait === "unsure"}
                     onClick={() => setClues((c) => ({ ...c, gait: "unsure" }))}
                   >
-                    Not sure
+                    {t("common.notSure")}
                   </button>
                 </div>
                 <details className="trail-help">
-                  <summary>What do the three patterns look like?</summary>
+                  <summary>{t("trail.helpSummary")}</summary>
                   <div className="trail-help-grid">
                     {(["straight-line", "pairs", "groups-of-4"] as const).map((p) => (
                       <TrailDiagram key={p} pattern={p} compact />
                     ))}
                   </div>
-                  <p className="muted">
-                    Direction of travel is left to right. These are teaching shapes, not to scale.
-                    Follow a trail for several steps before you decide: one stretch can change gait.
-                  </p>
+                  <p className="muted">{t("trail.helpNote")}</p>
                 </details>
-                <p className="hint">
-                  Straight line: prints fall almost on one string (foxes often do this). Staggered
-                  pairs: left and right sit in a wider double row (dogs and badgers often do).
-                  Groups of 4: a cluster, then a gap, as when a deer bounds away.
-                </p>
+                <p className="hint">{t("trail.helpHint")}</p>
               </fieldset>
             </>
           )}
         </div>
         <div className="row">
           <button type="button" className="btn" onClick={() => setClues(EMPTY_CLUES)}>
-            Clear clues
+            {t("lookup.clear")}
           </button>
           <button type="button" className="btn" onClick={onHome}>
-            Back to the start
+            {t("common.backToStart")}
           </button>
         </div>
       </section>
@@ -195,19 +198,13 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
       >
         <h2 id="lookup-results">
           {result.asked === 0
-            ? `All ${result.candidates.length} animals`
+            ? i18n.tn("lookup.all", result.candidates.length)
             : result.candidates.length === 0
-              ? "Nothing in this set fits all of those clues"
-              : result.candidates.length === 1
-                ? "1 animal still fits"
-                : `${result.candidates.length} animals still fit`}
+              ? t("lookup.none")
+              : i18n.tn("lookup.fit", result.candidates.length)}
         </h2>
         {result.candidates.length === 0 ? (
-          <p>
-            {beginner
-              ? "That combination does not match this short list. Check the number of marks, and whether you saw a hoof or a paw."
-              : "That combination does not match this short list. Check the toe count and whether you really saw claw marks. A wild boar can look like two marks or four, if the dewclaws printed."}
-          </p>
+          <p>{t(`lookup.noMatch.${mode}`)}</p>
         ) : (
           <ul className="card-grid">
             {result.candidates.map((row) => (
@@ -219,7 +216,10 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
                 >
                   <TrackDiagram animal={row.animal} className="diagram compact" />
                   <h3>
-                    {row.animal.commonName} <span className="de">{row.animal.germanName}</span>
+                    {row.animal.commonName}{" "}
+                    {row.animal.germanName !== row.animal.commonName ? (
+                      <span className="de">{row.animal.germanName}</span>
+                    ) : null}
                   </h3>
                   {beginner ? (
                     <p>{row.animal.beginnerSummary ?? row.reasons[0]}</p>
@@ -236,7 +236,7 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
         )}
         {result.excluded.length > 0 ? (
           <details className="excluded">
-            <summary>Ruled out ({result.excluded.length})</summary>
+            <summary>{t("lookup.ruledOut", { n: result.excluded.length })}</summary>
             <ul>
               {result.excluded.map((row) => (
                 <li key={row.animal.id}>

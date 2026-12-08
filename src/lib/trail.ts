@@ -1,3 +1,5 @@
+import { ENGLISH } from "../i18n/strings";
+import type { I18n } from "../i18n/strings";
 import type { GaitPattern } from "./schema";
 
 /** One footprint mark in a teaching trail, in diagram units. */
@@ -53,9 +55,13 @@ export function trailMarks(pattern: GaitPattern): TrailMark[] {
   return marks;
 }
 
+/** English captions, kept for callers with no language. The diagram uses trailText(pattern, i18n). */
 export const TRAIL_TEXT: Record<GaitPattern, string> = {
-  "straight-line": "Straight line: each print lands on one line of travel, like beads on a string.",
-  pairs:
-    "Staggered pairs: left and right prints sit either side of the line, offset from each other.",
-  "groups-of-4": "Groups of 4: four prints close together, then a long gap to the next group.",
+  "straight-line": ENGLISH.t("trail.text.straight-line"),
+  pairs: ENGLISH.t("trail.text.pairs"),
+  "groups-of-4": ENGLISH.t("trail.text.groups-of-4"),
 };
+
+export function trailText(pattern: GaitPattern, i18n: I18n = ENGLISH): string {
+  return i18n.t(`trail.text.${pattern}`);
+}

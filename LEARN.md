@@ -74,3 +74,16 @@ The Advanced animal list still said "Seven animals you may meet on a Brandenburg
 - **Test the link, not the number alone.** `src/test/animal-count.test.tsx` renders the list for each level and checks that the heading matches the number of cards on the page. It also checks that no level tagline hard-codes a count of animals. Add a thirteenth card and the text follows; forget the placeholder and the test fails.
 
 Try on paper: which other texts in an app quietly repeat a fact stored elsewhere (a version number, a price, a date range)? Pick one and say where its single source should live.
+
+## i18n: keep the words as data, and always have a fallback
+
+Track Trainer now speaks German (the default) and English. The rule behind it: text is data, not code.
+
+- **Strings live in one flat file per language.** `src/i18n/en.json` and `src/i18n/de.json` hold every UI sentence as `"dotted.key": "text with {placeholders}"`. A screen calls `t("quiz.next")`. To change a German word you edit one JSON line; no component changes. Sentences with a number use plural keys (`.one`, `.other`), so "1 Tier passt noch" and "5 Tiere passen noch" both come out right.
+- **Content is an overlay.** `public/animals.json` stays the English source of truth (ids, numbers, photos, licences). `public/animals.de.json` only carries the translated text, keyed by animal id and quiz id, and is laid over the English data at run time. Both are validated with Zod. The overlay schema is strict, so a mistyped field name is an error instead of a silently ignored line.
+- **Fallback, always.** A missing German string shows the English one, and a missing English key shows the key itself, so nothing ever renders blank. If `animals.de.json` cannot load, the page shows German UI with English content rather than failing.
+- **Tests keep the fallback honest.** One test checks that both string files have exactly the same keys and no mistyped placeholders. Another lists every English content field that the German overlay does not translate yet, and expects an empty list. The fallback is for the user's safety, not an excuse to ship half a translation.
+- **Grammar needs data too.** German names take an article and a case ("dem Reh", "den Vögeln"), so each animal in the overlay has `forms` (nominative, accusative, dative). Sentences are written with those forms instead of gluing a name onto a template. Number words need a locale as well: `countWord(12, "de")` is "zwölf", and "ein" before a noun but "eins" on its own.
+- **Saved data is never wiped.** The language choice has its own key, `track-trainer.lang`, so the prefs, progress and ruler data are never rewritten. Reading the key writes nothing; an unreadable value is backed up before it is replaced.
+
+Try on paper: pick one sentence in the app that joins a name to a template ("Open the fox card"). Write it in German with three different animals (der Fuchs, die Katze, das Reh). Which part of the sentence has to change with the animal, and where would that data live?

@@ -23,11 +23,19 @@ export const LicensedImageSchema = z.object({
   changes: z.string().min(1),
 });
 
+export const AnimalFormsSchema = z.object({
+  nom: z.string().min(1),
+  acc: z.string().min(1),
+  dat: z.string().min(1),
+});
+
 export const AnimalSchema = z.object({
   id: z.string().regex(/^[a-z]+(?:-[a-z]+)*$/, "id must be kebab-case letters"),
   commonName: z.string().min(1),
   germanName: z.string().min(1),
   scientificName: z.string().min(1),
+  /** Optional article + case forms of the display name, for languages that need them (German). */
+  forms: AnimalFormsSchema.optional(),
   presence: z.string().min(1),
   beginnerSummary: z.string().min(1).optional(),
   toes: z.object({

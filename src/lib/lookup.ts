@@ -1,3 +1,5 @@
+import { ENGLISH } from "../i18n/strings";
+import type { I18n } from "../i18n/strings";
 import type { Animal, Catalogue, GaitPattern, WidthBucket } from "./schema";
 
 export const TOE_OPTIONS = [2, 4, 5] as const;
@@ -26,8 +28,8 @@ export const EMPTY_CLUES: LookupClues = {
 export const BEGINNER_TOE_OPTIONS = [2, 4] as const;
 
 /** Words for a non-hoofed foot: birds have feet with toe lines, mammals have paws. */
-export function footWord(animal: Animal): string {
-  return animal.id === "birds" ? "bird feet" : "a paw";
+export function footWord(animal: Animal, i18n: I18n = ENGLISH): string {
+  return i18n.t(animal.id === "birds" ? "match.foot.bird" : "match.foot.paw");
 }
 
 export function isHoofed(animal: Animal): boolean {
@@ -54,10 +56,15 @@ function answered(value: LookupClues[keyof LookupClues]): boolean {
   return value !== null && value !== "unsure";
 }
 
-/** Score one animal against the hiker's field notes. Unsure and blank clues are skipped. */
-export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
+/**
+ * Score one animal against the hiker's field notes. Unsure and blank clues are skipped.
+ * The reasons are sentences from the language files, so they read well in each language.
+ */
+export function matchAnimal(animal: Animal, clues: LookupClues, i18n: I18n = ENGLISH): ClueMatch {
   const reasons: string[] = [];
   const mismatches: string[] = [];
+  const { t } = i18n;
+  const words = i18n.animal(animal);
   let matched = 0;
   let possible = 0;
 
@@ -67,12 +74,16 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
       matched += 1;
       reasons.push(
         clues.toes === 4 && animal.toes.lookup.includes(2)
-          ? `You counted ${clues.toes} marks, which can happen when a ${animal.commonName.toLowerCase()} shows dewclaws as well as the two main hooves.`
-          : `You counted ${clues.toes} toe or hoof marks, which fits ${animal.commonName.toLowerCase()}.`,
+          ? t("match.toes.fitDewclaws", { ...words, n: clues.toes })
+          : t("match.toes.fit", { ...words, n: clues.toes }),
       );
     } else {
       mismatches.push(
-        `${animal.commonName} typically shows ${animal.toes.lookup.join(" or ")} marks, not ${clues.toes}.`,
+        t("match.toes.miss", {
+          ...words,
+          n: clues.toes,
+          list: animal.toes.lookup.join(` ${t("common.or")} `),
+        }),
       );
     }
   }
@@ -84,10 +95,10 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
       matched += 1;
       reasons.push(
         clues.claws === "yes"
-          ? `Claw marks fit ${animal.commonName.toLowerCase()}.`
+          ? t("match.claws.fitYes", words)
           : animal.claws.visible === "hooves"
-            ? `${animal.commonName} leaves hooves, not clawed pads.`
-            : `Missing claw marks fit ${animal.commonName.toLowerCase()}, which usually retracts its claws.`,
+            ? t("match.claws.fitHooves", words)
+            : t("match.claws.fitNo", words),
       );
     } else {
       mismatches.push(animal.claws.note);
@@ -96,14 +107,19 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
 
   if (clues.width !== null && clues.width !== "unsure") {
     possible += 1;
+    const label = widthLabel(clues.width, i18n);
+    const range = { range: label, rangeInline: label.toLocaleLowerCase(i18n.lang) };
     if (animal.widthCm.buckets.includes(clues.width)) {
       matched += 1;
-      reasons.push(
-        `A print in the ${widthLabel(clues.width).toLowerCase()} range can be ${animal.commonName.toLowerCase()}.`,
-      );
+      reasons.push(t("match.width.fit", { ...words, ...range }));
     } else {
       mismatches.push(
-        `${animal.commonName} is typically ${animal.widthCm.min}–${animal.widthCm.max} cm, which is not ${widthLabel(clues.width).toLowerCase()}.`,
+        t("match.width.miss", {
+          ...words,
+          ...range,
+          min: animal.widthCm.min,
+          max: animal.widthCm.max,
+        }),
       );
     }
   }
@@ -111,35 +127,34 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
   if (clues.gait !== null && clues.gait !== "unsure") {
     possible += 1;
     const gaits = new Set([animal.gait.typical, ...animal.gait.also]);
+    const gaitVars = (g: GaitPattern) => ({
+      gait: gaitLabel(g, i18n),
+      gaitInline: t(`gait.${g}.inline`),
+    });
     if (gaits.has(clues.gait)) {
       matched += 1;
       reasons.push(
         clues.gait === animal.gait.typical
-          ? `A ${gaitLabel(clues.gait).toLowerCase()} trail is typical for ${animal.commonName.toLowerCase()}.`
-          : `${animal.commonName} can also leave a ${gaitLabel(clues.gait).toLowerCase()} trail.`,
+          ? t("match.gait.typical", { ...words, ...gaitVars(clues.gait) })
+          : t("match.gait.also", { ...words, ...gaitVars(clues.gait) }),
       );
     } else {
-      mismatches.push(
-        `${animal.commonName} more often leaves a ${gaitLabel(animal.gait.typical).toLowerCase()} trail.`,
-      );
+      mismatches.push(t("match.gait.miss", { ...words, ...gaitVars(animal.gait.typical) }));
     }
   }
 
   if (clues.kind !== null && clues.kind !== "unsure") {
     possible += 1;
     const hoofed = isHoofed(animal);
+    const vars = { ...words, foot: footWord(animal, i18n) };
     if ((clues.kind === "hoof" && hoofed) || (clues.kind === "paw" && !hoofed)) {
       matched += 1;
       reasons.push(
-        clues.kind === "hoof"
-          ? `${animal.commonName} leaves hooves, not a paw.`
-          : `${animal.commonName} leaves ${footWord(animal)}, not hooves.`,
+        clues.kind === "hoof" ? t("match.kind.hoofFit", vars) : t("match.kind.pawFit", vars),
       );
     } else {
       mismatches.push(
-        clues.kind === "hoof"
-          ? `${animal.commonName} leaves ${footWord(animal)}, not hooves.`
-          : `${animal.commonName} leaves hooves, not a paw.`,
+        clues.kind === "hoof" ? t("match.kind.hoofMiss", vars) : t("match.kind.pawMiss", vars),
       );
     }
   }
@@ -147,16 +162,12 @@ export function matchAnimal(animal: Animal, clues: LookupClues): ClueMatch {
   return { animal, matched, possible, reasons, mismatches };
 }
 
-export function widthLabel(bucket: WidthBucket): string {
-  if (bucket === "under-4") return "Under 4 cm";
-  if (bucket === "4-to-6") return "4 to 6 cm";
-  return "Over 6 cm";
+export function widthLabel(bucket: WidthBucket, i18n: I18n = ENGLISH): string {
+  return i18n.t(`width.${bucket}`);
 }
 
-export function gaitLabel(gait: GaitPattern): string {
-  if (gait === "straight-line") return "Straight line";
-  if (gait === "pairs") return "Staggered pairs";
-  return "Groups of 4";
+export function gaitLabel(gait: GaitPattern, i18n: I18n = ENGLISH): string {
+  return i18n.t(`gait.${gait}`);
 }
 
 export interface LookupResult {
@@ -176,8 +187,12 @@ function hasAnswer(clues: LookupClues): boolean {
 }
 
 /** Animals with no mismatch stay in; others drop out. Order: more matching clues first. */
-export function narrowCatalogue(catalogue: Catalogue, clues: LookupClues): LookupResult {
-  const all = catalogue.animals.map((animal) => matchAnimal(animal, clues));
+export function narrowCatalogue(
+  catalogue: Catalogue,
+  clues: LookupClues,
+  i18n: I18n = ENGLISH,
+): LookupResult {
+  const all = catalogue.animals.map((animal) => matchAnimal(animal, clues, i18n));
   const asked = all[0]?.possible ?? 0;
   if (!hasAnswer(clues)) {
     return { candidates: all, excluded: [], asked: 0 };
@@ -185,12 +200,14 @@ export function narrowCatalogue(catalogue: Catalogue, clues: LookupClues): Looku
   const candidates = all
     .filter((row) => row.mismatches.length === 0)
     .sort(
-      (a, b) => b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName),
+      (a, b) =>
+        b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName, i18n.lang),
     );
   const excluded = all
     .filter((row) => row.mismatches.length > 0)
     .sort(
-      (a, b) => b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName),
+      (a, b) =>
+        b.matched - a.matched || a.animal.commonName.localeCompare(b.animal.commonName, i18n.lang),
     );
   return { candidates, excluded, asked };
 }

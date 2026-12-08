@@ -1,3 +1,5 @@
+import { useI18n } from "../i18n/useI18n";
+import type { I18n } from "../i18n/strings";
 import type { Animal } from "../lib/schema";
 
 interface Props {
@@ -8,29 +10,29 @@ interface Props {
 
 /** Simple original track diagrams. They are teaching shapes, not tracings of the photos. */
 export function TrackDiagram({ animal, title, className }: Props) {
-  const label = title ?? `${animal.commonName} track diagram`;
+  const i18n = useI18n();
+  const label = title ?? i18n.t("diagram.title", { name: animal.commonName });
   return (
     <figure className={className ?? "diagram"}>
       <svg viewBox="0 0 120 150" role="img" aria-label={label} className="diagram-svg">
         <title>{label}</title>
         {shape(animal.id)}
       </svg>
-      <figcaption>{caption(animal)} Original drawing, not to scale.</figcaption>
+      <figcaption>
+        {caption(animal, i18n)} {i18n.t("diagram.suffix")}
+      </figcaption>
     </figure>
   );
 }
 
-function caption(animal: Animal): string {
-  if (animal.id === "birds")
-    return "Diagram of a typical perching-bird foot: three toes forward, one back.";
-  if (animal.id === "european-hare")
-    return "Diagram of a European hare hind print: long, with blurred furry toes.";
-  if (animal.id === "red-squirrel")
-    return "Diagram of a red squirrel hind print: five long toes with claws.";
-  if (animal.id === "eurasian-otter")
-    return "Diagram of a Eurasian otter print: five rounded toes with webbing.";
-  const extra = animal.id === "wild-boar" ? ", including dewclaws" : "";
-  return `Diagram of a typical ${animal.commonName.toLowerCase()} print${extra}.`;
+const CAPTION_KEYS = ["birds", "european-hare", "red-squirrel", "eurasian-otter", "wild-boar"];
+
+function caption(animal: Animal, i18n: I18n): string {
+  const words = i18n.animal(animal);
+  return i18n.t(
+    CAPTION_KEYS.includes(animal.id) ? `diagram.${animal.id}` : "diagram.generic",
+    words,
+  );
 }
 
 function shape(id: string) {
