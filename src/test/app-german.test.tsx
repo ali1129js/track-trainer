@@ -68,8 +68,8 @@ describe("the app in German", () => {
     mockFetch();
     render(<App />);
     const group = await screen.findByRole("group", { name: "Sprache" });
-    const de = within(group).getByRole("button", { name: "Deutsch" });
-    const en = within(group).getByRole("button", { name: "English" });
+    const de = within(group).getByRole("button", { name: "DE Deutsch" });
+    const en = within(group).getByRole("button", { name: "EN English" });
     expect(de).toHaveAttribute("aria-pressed", "true");
     expect(en).toHaveAttribute("aria-pressed", "false");
     expect(de).toHaveAttribute("lang", "de");
@@ -84,7 +84,7 @@ describe("the app in German", () => {
     const user = userEvent.setup();
     const first = render(<App />);
     await screen.findByText(/^Zwölf Tiere/);
-    await user.click(screen.getByRole("button", { name: "English" }));
+    await user.click(screen.getByRole("button", { name: "EN English" }));
     expect(
       await screen.findByRole("heading", {
         level: 2,
@@ -92,7 +92,10 @@ describe("the app in German", () => {
       }),
     ).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
-    expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "EN English" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByText("Red fox")).toBeInTheDocument();
     expect(localStorage.getItem(LANG_KEY)).toBe('"en"');
 
@@ -101,7 +104,7 @@ describe("the app in German", () => {
     expect(await screen.findByText(/^Twelve animals/)).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
 
-    await user.click(screen.getByRole("button", { name: "Deutsch" }));
+    await user.click(screen.getByRole("button", { name: "DE Deutsch" }));
     expect(await screen.findByText(/^Zwölf Tiere/)).toBeInTheDocument();
     expect(localStorage.getItem(LANG_KEY)).toBe('"de"');
     expect(JSON.parse(localStorage.getItem("track-trainer.prefs") ?? "{}").level).toBe("advanced");

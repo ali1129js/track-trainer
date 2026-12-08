@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n/useI18n";
 import { findAnimal, quizImage, requireAnimal } from "../lib/animals";
 import { requireLevel } from "../lib/levels";
@@ -42,6 +42,39 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
   const score = scoreQuiz(items, answers);
   const beginner = levelId === "beginner";
 
+  // Keyboard focus follows the quiz. Answering disables the choice buttons, and "Next print"
+  // replaces the question, so without this the focus falls back to <body> and the next Tab
+  // starts again at the skip link. After an answer, focus moves to the explanation; after
+  // "Next print", to the new question heading, and on the result screen to its heading. Starting
+  // the quiz from the beginner intro moves focus to the first question heading too, and "Try the
+  // quiz again" on Beginner moves it to the intro heading. Not on the
+  // first render, so opening the quiz from a link does not jump the focus. (TT-07)
+  const explainRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const introRef = useRef<HTMLHeadingElement>(null);
+  const lastFocusKey = useRef<string | null>(null);
+  const focusKey = `${phase}:${index}:${choiceId !== null ? "answered" : "open"}`;
+  useEffect(() => {
+    if (lastFocusKey.current === null) {
+      lastFocusKey.current = focusKey;
+      return;
+    }
+    if (lastFocusKey.current === focusKey) return;
+    lastFocusKey.current = focusKey;
+    if (phase === "intro") {
+      // "Try the quiz again" on Beginner goes back to the intro.
+      introRef.current?.focus();
+      return;
+    }
+    if (finished) {
+      doneRef.current?.focus();
+      return;
+    }
+    if (choiceId !== null) explainRef.current?.focus();
+    else headingRef.current?.focus();
+  }, [phase, focusKey, finished, choiceId]);
+
   function restart(): void {
     setPhase(level.introSteps.length > 0 ? "intro" : "question");
     setIndex(0);
@@ -58,7 +91,9 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         data-testid="quiz-intro"
       >
         <p className="eyebrow">{level.label}</p>
-        <h2 id="quiz-intro-heading">{t("quiz.intro.title")}</h2>
+        <h2 id="quiz-intro-heading" ref={introRef} tabIndex={-1}>
+          {t("quiz.intro.title")}
+        </h2>
         <p>{t("quiz.intro.lead")}</p>
         <ol className="intro-steps">
           {level.introSteps.map((step, stepIndex) => (
@@ -91,7 +126,9 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
     return (
       <section className="panel card-3d" aria-labelledby="quiz-done">
         <p className="eyebrow">{level.label}</p>
-        <h2 id="quiz-done">{t(beginner ? "quiz.done.beginner" : "quiz.done.advanced")}</h2>
+        <h2 id="quiz-done" ref={doneRef} tabIndex={-1}>
+          {t(beginner ? "quiz.done.beginner" : "quiz.done.advanced")}
+        </h2>
         <p className="score" data-testid="quiz-score">
           {t("quiz.score", { correct: score.correct, total: items.length })}
         </p>
@@ -130,7 +167,9 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         <p className="eyebrow">
           {t("quiz.eyebrow", { level: level.label, n: index + 1, total: items.length })}
         </p>
-        <h2 id="quiz-heading">{item.prompt}</h2>
+        <h2 id="quiz-heading" ref={headingRef} tabIndex={-1}>
+          {item.prompt}
+        </h2>
         {image ? <TrackImage image={image} /> : <TrackDiagram animal={animal} />}
         {!revealed && item.hint ? (
           <div className="hint-block">
@@ -162,7 +201,12 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           />
         </fieldset>
         {revealed && choiceId ? (
-          <div className={correct ? "explain ok" : "explain bad"} data-testid="quiz-explain">
+          <div
+            className={correct ? "explain ok" : "explain bad"}
+            data-testid="quiz-explain"
+            ref={explainRef}
+            tabIndex={-1}
+          >
             <p className="verdict">{t(correct ? "quiz.verdict.yes" : "quiz.verdict.no")}</p>
             <p>
               {t("quiz.itWas")} <strong>{animal.commonName}</strong>

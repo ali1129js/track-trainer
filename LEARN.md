@@ -87,3 +87,18 @@ Track Trainer now speaks German (the default) and English. The rule behind it: t
 - **Saved data is never wiped.** The language choice has its own key, `track-trainer.lang`, so the prefs, progress and ruler data are never rewritten. Reading the key writes nothing; an unreadable value is backed up before it is replaced.
 
 Try on paper: pick one sentence in the app that joins a name to a template ("Open the fox card"). Write it in German with three different animals (der Fuchs, die Katze, das Reh). Which part of the sentence has to change with the animal, and where would that data live?
+
+## Accessibility checks with axe, and what they cannot see (TT-07)
+
+axe is a rule engine that reads the rendered page and reports problems it can prove from the code: a button whose accessible name leaves out its visible text, a missing `lang`, an image without alt text, text whose colour contrast is too low. Each finding has an impact (minor, moderate, serious, critical). `npm run e2e` runs axe in a real browser on every screen and state, in German and English, Gloss light and Gloss dark, at 1280 and 390 px.
+
+What this pass found, and the fixes:
+
+- **Label in name (serious).** The language buttons show "EN" and "DE", but their `aria-label` was "English" and "Deutsch". Axe splits text into words, so "EN" is not found inside "English". A voice-control user who says "EN" would not hit the button. The `aria-label` is now "EN English" and "DE Deutsch", so the visible text is part of the accessible name.
+- **No `h1` (moderate).** The wordmark was a `<p>`. It is now the page's single `<h1>`.
+- **Contrast axe could not judge.** The Gloss cards and buttons use gradients, so axe reports those text nodes as "incomplete" instead of pass or fail. The colour tokens were checked by hand against both ends of each gradient. One real problem turned up: the other-language name on a quiz choice (`.choice-de`) kept its muted colour after the choice turned green or red, which gave about 1.1:1 to 3.4:1. It now inherits the choice's own text colour, which is 5:1 or better.
+- **Lost keyboard focus.** Answering a quiz question disables the choice buttons, and "Next print" replaces the question. In both cases focus fell back to `<body>`, so the next Tab started again at the skip link. Focus now moves to the explanation after an answer, to the new question heading after "Next print", and to the result heading at the end.
+
+The limits: axe finds only part of the accessibility problems on a page. It cannot tell whether the Tab order makes sense, whether focus is visible, whether a screen reader announces a change such as the quiz explanation, or whether the text is understandable. So the e2e script also tabs through every screen and checks the focus outline, and the keyboard-only flow through the quiz is checked by hand. Passing axe is a floor, not a certificate.
+
+Try on paper: take the language button `<button lang="en" aria-label="English">EN</button>`. Write down what a screen reader reads and what a voice-control user would say. Then change the `aria-label` so both work, and explain why removing the `aria-label` would also fix the axe rule but lose the full language name.

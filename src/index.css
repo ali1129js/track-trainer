@@ -389,6 +389,13 @@ a {
   background: var(--vote-against-bg);
   color: var(--vote-against-fg);
 }
+/* The other-language name is muted on the card gradient, but a revealed choice has a green or
+   red gradient behind it, where the muted colour drops to about 1.1:1 to 3.4:1. Inherit the
+   choice's own foreground instead (5:1 or better on both gradients). TT-07. */
+.choice.is-right .choice-de,
+.choice.is-wrong .choice-de {
+  color: inherit;
+}
 .explain {
   margin-top: var(--space-4);
   padding: var(--space-4);

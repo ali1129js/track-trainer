@@ -132,7 +132,7 @@ export function App() {
         <div className="app">
           <header className="app-header">
             <div className="brand">
-              <p className="wordmark">Track Trainer</p>
+              <h1 className="wordmark">Track Trainer</h1>
               <p className="tagline">{i18n.t("app.tagline")}</p>
               {pwaNotice ? <OfflineReadyNote /> : null}
             </div>

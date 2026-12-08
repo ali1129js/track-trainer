@@ -10,6 +10,8 @@ interface Props {
 /**
  * EN / DE switch next to the theme and motion controls. Each button names its language in that
  * language (aria-label and lang attribute), so a screen reader pronounces it correctly.
+ * The aria-label starts with the visible short code ("EN English"), so the accessible name contains
+ * the visible text (WCAG 2.5.3 Label in Name; axe label-content-name-mismatch, TT-07).
  */
 export function LangSwitch({ value, onChange }: Props) {
   const { t } = useI18n();
@@ -21,7 +23,7 @@ export function LangSwitch({ value, onChange }: Props) {
           type="button"
           className="segment"
           lang={code}
-          aria-label={t(`lang.name.${code}`)}
+          aria-label={`${t(`lang.short.${code}`)} ${t(`lang.name.${code}`)}`}
           aria-pressed={value === code}
           onClick={() => onChange(code)}
         >
