@@ -32,10 +32,14 @@ async function waitForServer(url, tries = 40) {
 }
 
 function startPreview() {
-  const child = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)], {
-    cwd: root,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  const child = spawn(
+    "npm",
+    ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)],
+    {
+      cwd: root,
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
   child.stdout.on("data", (d) => process.stdout.write(d));
   child.stderr.on("data", (d) => process.stderr.write(d));
   return child;
@@ -46,7 +50,9 @@ async function ready(page) {
   await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'), null, {
     timeout: 15_000,
   });
-  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+  await page.evaluate(
+    () => document.activeElement instanceof HTMLElement && document.activeElement.blur(),
+  );
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
 }
@@ -129,7 +135,8 @@ try {
     const hint = document.querySelector('[data-testid="quiz-hint-button"]');
     return !intro && choices.length === 4 && !hint;
   });
-  if (!advancedReady) throw new Error("Advanced quiz did not look unchanged (4 choices, no intro, no hint)");
+  if (!advancedReady)
+    throw new Error("Advanced quiz did not look unchanged (4 choices, no intro, no hint)");
   await shot(page, "13-advanced-quiz-gloss-dark");
 
   await desktop.close();

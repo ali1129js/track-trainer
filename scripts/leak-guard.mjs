@@ -14,14 +14,7 @@ for (let i = 0; i < args.length; i += 1) {
   else dir = args[i];
 }
 
-const SKIP_DIRS = new Set([
-  "node_modules",
-  "dist",
-  "preview-build",
-  "coverage",
-  ".git",
-  "shots",
-]);
+const SKIP_DIRS = new Set(["node_modules", "dist", "preview-build", "coverage", ".git", "shots"]);
 const SKIP_FILES = new Set(["deny-public.txt", "deny-secrets.txt"]);
 const BINARY = /\.(zip|heic|jpe?g|png|webp|avif|gif|tiff?|raw|pdf|ico|woff2?|ttf|otf)$/i;
 
