@@ -22,6 +22,8 @@ Field notes are for learning on a hike, not a guarantee. A single print, especia
 
 Data lives in `public/animals.json` and is validated with Zod before use.
 
+**Languages:** the app is German by default, with an EN/DE switch in the header. UI text is in `src/i18n/en.json` and `src/i18n/de.json`; translated content is in `public/animals.de.json`, laid over the English data. A missing German text falls back to English, and tests keep both files in step. The choice is saved under `track-trainer.lang`.
+
 ## Run it locally
 
 ```bash
