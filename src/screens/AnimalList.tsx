@@ -1,5 +1,6 @@
 import { animalsForLevel, requireLevel } from "../lib/levels";
 import type { Catalogue, LevelId } from "../lib/schema";
+import { capitalize, countWord, fillAnimalCount } from "../lib/countWords";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
 
@@ -20,16 +21,14 @@ export function AnimalList({ catalogue, levelId, onOpenAnimal, onHome }: Props) 
       <section className="panel card-3d" aria-labelledby="list-heading">
         <p className="eyebrow">{beginner ? "The beginner set" : "The set"}</p>
         <h2 id="list-heading">
-          {beginner
-            ? "Four animals you may meet on a Brandenburg path"
-            : "Seven animals you may meet on a Brandenburg path"}
+          {capitalize(countWord(animals.length))} animals you may meet on a Brandenburg path
         </h2>
         <p>
           {beginner
             ? "Open a card to see a photo, a simple diagram, and a short note in plain words. Dogs and house cats are included on purpose: they share the woods with the wild species."
             : "Open a card to see a licensed photo, a simple diagram, and the field clues. Dogs and house cats are included on purpose: they share the woods with the wild species."}
         </p>
-        <p className="muted">{level.tagline}</p>
+        <p className="muted">{fillAnimalCount(level.tagline, animals.length)}</p>
         <button type="button" className="btn" onClick={onHome}>
           Back to the start
         </button>

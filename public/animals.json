@@ -709,7 +709,7 @@
     {
       "id": "advanced",
       "label": "Advanced",
-      "tagline": "All seven animals, four names, and the field reasons why.",
+      "tagline": "All {animalCount} animals, four names, and the field reasons why.",
       "animalIds": [
         "domestic-dog",
         "red-fox",

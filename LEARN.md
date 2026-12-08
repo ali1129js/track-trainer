@@ -65,3 +65,12 @@ A single print photo is a poor way to learn gait. The three patterns the lookup 
 - **Beginner stays simple.** Beginner cards do not show the trail diagram; that level teaches print shape first.
 
 Try on paper: draw a trotting fox that "schnürt" next to a trotting dog. What single measurement would show the difference in the diagram (hint: the sideways distance of each print from the dashed line)?
+
+## Derived counts beat hard-coded ones
+
+The Advanced animal list still said "Seven animals you may meet on a Brandenburg path" after TT-03 added five cards, and the Advanced tagline under it still said "All seven animals". Nothing broke, so no test failed. The number was typed into the text, not read from the data.
+
+- **One source of truth.** The heading now spells out `animals.length` from the cards actually listed for the level (`countWord` in `src/lib/countWords.ts` turns 4 into "four" and 12 into "twelve", and falls back to digits above 20). The tagline in `animals.json` uses a `{animalCount}` placeholder that the screen fills with the same count.
+- **Test the link, not the number alone.** `src/test/animal-count.test.tsx` renders the list for each level and checks that the heading matches the number of cards on the page. It also checks that no level tagline hard-codes a count of animals. Add a thirteenth card and the text follows; forget the placeholder and the test fails.
+
+Try on paper: which other texts in an app quietly repeat a fact stored elsewhere (a version number, a price, a date range)? Pick one and say where its single source should live.
