@@ -1,7 +1,7 @@
 // TT-07 browser e2e: axe, horizontal overflow, keyboard reach, visible focus and reduced motion.
-// Not part of CI (CI has no browser). Run locally with:  npm run e2e
+// Runs in CI as the `e2e` job in .github/workflows/ci.yml (the runner's Google Chrome), and locally with:  npm run e2e
 // `npm run e2e` builds first and serves dist/ with `vite preview` (or set APP_URL to a running copy).
-// Chrome: CHROME (default /usr/bin/google-chrome). Fails on any serious or critical axe violation,
+// Chrome: CHROME (default /usr/bin/google-chrome). Screenshots: OUT. Fails on any serious or critical axe violation,
 // any horizontal overflow, a control the keyboard cannot reach or operate, a focus stop without a
 // visible outline, or motion that is on by default or not forced off by prefers-reduced-motion.
 // Covers DE and EN, Gloss light and Gloss dark, 1280 and 390 px, Beginner and Advanced.
