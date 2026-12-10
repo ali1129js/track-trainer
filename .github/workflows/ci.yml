@@ -32,7 +32,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      OUT: ${{ runner.temp }}/e2e-shots
       CHROME: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v5
@@ -44,3 +43,6 @@ jobs:
       - name: Check that Chrome is installed
         run: google-chrome --version
       - run: npm run e2e
+        env:
+          # The runner context is only available at step level, not in the job-level env.
+          OUT: ${{ runner.temp }}/e2e-shots
