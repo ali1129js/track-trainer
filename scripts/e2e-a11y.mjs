@@ -4,7 +4,7 @@
 // Chrome: CHROME (default /usr/bin/google-chrome). Screenshots: OUT. Fails on any serious or critical axe violation,
 // any horizontal overflow, a control the keyboard cannot reach or operate, a focus stop without a
 // visible outline, or motion that is on by default or not forced off by prefers-reduced-motion.
-// Covers DE and EN, Gloss light and Gloss dark, 1280 and 390 px, Beginner and Advanced.
+// Covers DE and EN, Gloss light and Gloss dark, 1280, 390 and 360 px, Beginner and Advanced.
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -17,7 +17,7 @@ const BASE = process.env.APP_URL ?? `http://127.0.0.1:${PORT}/track-trainer/`;
 const OUT = process.env.OUT ?? "/workspace/projects/tt07-shots";
 const LANGS = ["de", "en"];
 const SCHEMES = ["light", "dark"];
-const WIDTHS = [1280, 390];
+const WIDTHS = [1280, 390, 360];
 mkdirSync(OUT, { recursive: true });
 
 const T = {
