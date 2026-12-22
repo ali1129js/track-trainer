@@ -235,5 +235,8 @@
   "shortcuts.next": "Next question after answering",
   "shortcuts.help": "Open or close this help",
   "shortcuts.close": "Close this help",
-  "shortcuts.closeButton": "Close"
+  "shortcuts.closeButton": "Close",
+  "home.backup.copyMarkdown": "Copy as Markdown",
+  "home.backup.mdCopied": "Progress copied as Markdown.",
+  "home.backup.mdCopyFailed": "Could not copy progress."
 }

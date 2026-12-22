@@ -10,6 +10,7 @@ import {
   progressForLevel,
 } from "../lib/progress";
 import { progressToCsv } from "../lib/progressCsv";
+import { copyProgressMarkdown, progressToMarkdown } from "../lib/progressMarkdown";
 import type { Catalogue, LevelId } from "../lib/schema";
 
 interface Props {
@@ -22,7 +23,7 @@ interface Props {
 }
 
 export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure }: Props) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const beginner = levelId === "beginner";
   const mode = beginner ? "beginner" : "advanced";
   const level = findLevel(catalogue, levelId);
@@ -56,6 +57,12 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
     link.remove();
     URL.revokeObjectURL(url);
     setBackupStatus(t("home.backup.csvExported"));
+  }
+
+  async function handleCopyMarkdown() {
+    const md = progressToMarkdown(loadProgress(), lang);
+    const ok = await copyProgressMarkdown(md);
+    setBackupStatus(t(ok ? "home.backup.mdCopied" : "home.backup.mdCopyFailed"));
   }
 
   async function handleImportChange(event: ChangeEvent<HTMLInputElement>) {
@@ -97,6 +104,9 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
           </button>
           <button type="button" className="btn" onClick={handleExportCsv}>
             {t("home.backup.exportCsv")}
+          </button>
+          <button type="button" className="btn" onClick={() => void handleCopyMarkdown()}>
+            {t("home.backup.copyMarkdown")}
           </button>
           <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
             {t("home.backup.import")}

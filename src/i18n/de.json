@@ -235,5 +235,8 @@
   "shortcuts.next": "Nach der Antwort zur nächsten Frage",
   "shortcuts.help": "Diese Hilfe öffnen oder schließen",
   "shortcuts.close": "Diese Hilfe schließen",
-  "shortcuts.closeButton": "Schließen"
+  "shortcuts.closeButton": "Schließen",
+  "home.backup.copyMarkdown": "Als Markdown kopieren",
+  "home.backup.mdCopied": "Fortschritt als Markdown kopiert.",
+  "home.backup.mdCopyFailed": "Fortschritt konnte nicht kopiert werden."
 }
