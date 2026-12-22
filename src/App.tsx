@@ -26,7 +26,7 @@ import { MotionToggle } from "./theme/MotionToggle";
 import { SchemeSwitch } from "./theme/SchemeSwitch";
 import { ThemePicker } from "./theme/ThemePicker";
 import type { View } from "./lib/routes";
-import { hashFor, parseHash } from "./lib/routes";
+import { buildViewUrl, parseHash, resolveInitialView } from "./lib/routes";
 import { OfflineReadyNote, UpdateReadyBanner } from "./components/PwaStatus";
 import { usePwaNotice } from "./lib/usePwaNotice";
 import { AnimalCard } from "./screens/AnimalCard";
@@ -42,7 +42,9 @@ export function App() {
   const [motion, setMotion] = useState<Motion>(() => loadMotion());
   const [level, setLevel] = useState<LevelId>(() => loadLevel());
   const [view, setView] = useState<View>(() =>
-    typeof window === "undefined" ? { name: "home" } : parseHash(window.location.hash),
+    typeof window === "undefined"
+      ? { name: "home" }
+      : resolveInitialView(window.location.search, window.location.hash),
   );
   const [lang, setLang] = useState<Lang>(() => loadLang());
   const [baseCatalogue, setBaseCatalogue] = useState<Catalogue | null>(null);
@@ -83,9 +85,24 @@ export function App() {
   const i18n = useMemo(() => createI18n(lang), [lang]);
 
   useEffect(() => {
-    const onHash = () => setView(parseHash(window.location.hash));
+    const onHash = () => {
+      const next = parseHash(window.location.hash);
+      setView(next);
+      window.history.replaceState(
+        null,
+        "",
+        buildViewUrl(window.location.pathname, window.location.search, next),
+      );
+    };
+    const onPopState = () => {
+      setView(resolveInitialView(window.location.search, window.location.hash));
+    };
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, []);
 
   useEffect(() => {
@@ -106,8 +123,11 @@ export function App() {
   }, []);
 
   function go(next: View): void {
-    const nextHash = hashFor(next);
-    if (window.location.hash !== nextHash) window.location.hash = nextHash;
+    window.history.replaceState(
+      null,
+      "",
+      buildViewUrl(window.location.pathname, window.location.search, next),
+    );
     setView(next);
   }
 
