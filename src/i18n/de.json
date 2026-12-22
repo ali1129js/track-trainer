@@ -11,7 +11,6 @@
   "app.notInSetAdvanced": "Diese Karte gehört zum Set „Fortgeschritten“. Wechsle oben die Stufe oder geh zurück zu den Anfänger-Tieren.",
   "app.notInSetUnknown": "Diesen Namen gibt es in der Tierdatei nicht.",
   "app.seeAnimals": "Tiere ansehen",
-
   "common.or": "oder",
   "common.notSure": "Nicht sicher",
   "common.yes": "Ja",
@@ -19,58 +18,46 @@
   "common.backToStart": "Zurück zum Start",
   "common.back": "Zurück",
   "common.savedOnDevice": "Auf diesem Gerät gespeichert.",
-
   "lang.label": "Sprache",
   "lang.name.en": "English",
   "lang.name.de": "Deutsch",
   "lang.short.en": "EN",
   "lang.short.de": "DE",
-
   "level.label": "Stufe",
   "level.beginner": "Anfänger",
   "level.advanced": "Fortgeschritten",
-
   "scheme.label": "Farbschema",
   "scheme.light": "Hell",
   "scheme.dark": "Dunkel",
-
   "theme.label": "Design",
   "theme.clay": "Clay",
   "theme.nordic": "Nordic",
   "theme.gloss": "Gloss",
   "theme.neon": "Neon (optional)",
-
   "motion.label": "Bewegung: {state}",
   "motion.on": "an",
   "motion.off": "aus",
   "motion.systemSuffix": " (Systemeinstellung)",
   "motion.lockedTitle": "Bewegung ist aus, weil dein System reduzierte Bewegung wünscht",
-
   "pwa.offline": "Offline verfügbar",
   "pwa.update": "Neue Version bereit, bitte neu laden",
   "pwa.reload": "Neu laden",
-
   "gait.straight-line": "Gerade Linie",
   "gait.pairs": "Versetzte Paare",
   "gait.groups-of-4": "Vierergruppen",
   "gait.straight-line.inline": "gerade Linie",
   "gait.pairs.inline": "versetzte Paare",
   "gait.groups-of-4.inline": "Vierergruppen",
-
   "claws.usually": "Krallenspuren meist sichtbar",
   "claws.rarely": "Krallenspuren selten sichtbar",
   "claws.hooves": "Hufe, keine Krallen",
-
   "width.under-4": "Unter 4 cm",
   "width.4-to-6": "4 bis 6 cm",
   "width.over-6": "Über 6 cm",
-
   "pills.label": "Die wichtigsten Merkmale auf einen Blick",
   "pills.toes": "{n} Zehen",
   "pills.marks": "{list} Abdrücke",
-
   "photo.credit": "Foto",
-
   "trail.label": "Spurbild: {pattern}",
   "trail.text.straight-line": "Gerade Linie: Jeder Abdruck liegt auf einer Linie in Laufrichtung, wie Perlen auf einer Schnur.",
   "trail.text.pairs": "Versetzte Paare: Linke und rechte Abdrücke liegen zu beiden Seiten der Linie, versetzt zueinander.",
@@ -79,7 +66,6 @@
   "trail.helpSummary": "Wie sehen die drei Spurbilder aus?",
   "trail.helpNote": "Die Laufrichtung ist von links nach rechts. Das sind Lehrskizzen, nicht maßstabsgetreu. Folge einer Spur über mehrere Schritte, bevor du dich entscheidest: Auf einem Abschnitt kann sich die Gangart ändern.",
   "trail.helpHint": "Gerade Linie: Die Abdrücke liegen fast auf einer Schnur (Füchse machen das oft). Versetzte Paare: Links und rechts bilden eine breitere Doppelreihe (Hunde und Dachse tun das oft). Vierergruppen: ein Häufchen, dann eine Lücke, wie bei einem Reh, das in Sprüngen flüchtet.",
-
   "diagram.title": "Skizze des Abdrucks: {name}",
   "diagram.suffix": "Eigene Zeichnung, nicht maßstabsgetreu.",
   "diagram.birds": "Skizze eines typischen Singvogelfußes: drei Zehen nach vorn, eine nach hinten.",
@@ -88,7 +74,6 @@
   "diagram.eurasian-otter": "Skizze eines Abdrucks vom Fischotter: fünf runde Zehen mit Schwimmhäuten.",
   "diagram.generic": "Skizze eines typischen Abdrucks: {name}.",
   "diagram.wild-boar": "Skizze eines typischen Abdrucks: {name}, mit Afterklauen.",
-
   "home.beginner.eyebrow": "Hier geht's los",
   "home.advanced.eyebrow": "Ein Spaziergang im Wald",
   "home.heading": "Du bleibst stehen. Neben deinem Stiefel liegt ein Abdruck im Schlamm.",
@@ -106,11 +91,9 @@
   "home.cards.advanced": "Öffne eine Art und sieh dir Abdruck, Spur und ähnliche Tiere an.",
   "home.measure.title": "Abdruck messen",
   "home.measure.body": "Lege in deinem Foto eine Münze oder Karte als Maßstab an und erhalte eine Breitenspanne in Zentimetern.",
-
   "progress.line": "Letztes Quiz ({level}): {lastCorrect} von {lastTotal} richtig. Bestwert: {bestCorrect} von {bestTotal}, in {rounds}.",
   "progress.rounds.one": "1 Runde",
   "progress.rounds.other": "{n} Runden",
-
   "quiz.intro.title": "Bevor du loslegst: drei Blicke",
   "quiz.intro.lead": "Eine kurze Gewohnheit für unterwegs: erst die Form, dann die Zehen, dann die Krallen.",
   "quiz.start": "Quiz starten",
@@ -127,7 +110,6 @@
   "quiz.next": "Nächster Abdruck",
   "quiz.seeScore": "Ergebnis ansehen",
   "quiz.openCard": "Karte öffnen: {name}",
-
   "lookup.eyebrow": "Was sehe ich da?",
   "lookup.heading.beginner": "Sieh dir den Abdruck genau an.",
   "lookup.heading.advanced": "Geh in die Hocke und nimm den Abdruck auseinander.",
@@ -150,7 +132,6 @@
   "lookup.noMatch.beginner": "Diese Kombination passt zu keinem Tier in dieser kurzen Liste. Prüfe die Zahl der Abdrücke und ob du einen Huf oder eine Pfote gesehen hast.",
   "lookup.noMatch.advanced": "Diese Kombination passt zu keinem Tier in dieser kurzen Liste. Prüfe die Zehenzahl und ob du wirklich Krallenspuren gesehen hast. Ein Wildschwein kann zwei oder vier Abdrücke hinterlassen, wenn die Afterklauen mit abdrücken.",
   "lookup.ruledOut": "Ausgeschlossen ({n})",
-
   "match.toes.fit": "Du hast {n} Zehen- oder Hufabdrücke gezählt. Das passt zu {dat}.",
   "match.toes.fitDewclaws": "Du hast {n} Abdrücke gezählt. Das passt zu {dat}, wenn neben den zwei Haupthufen auch die Afterklauen abdrücken.",
   "match.toes.miss": "Bei {dat} sieht man typischerweise {list} Abdrücke, nicht {n}.",
@@ -168,14 +149,12 @@
   "match.kind.pawMiss": "Bei {dat} sieht man Hufe, keine Pfote.",
   "match.foot.paw": "Pfotenabdrücke",
   "match.foot.bird": "Vogelspuren",
-
   "list.eyebrow.beginner": "Das Anfänger-Set",
   "list.eyebrow.advanced": "Das Set",
   "list.heading.one": "{count} Tier, dem du auf einem Brandenburger Weg begegnen kannst",
   "list.heading.other": "{count} Tiere, denen du auf einem Brandenburger Weg begegnen kannst",
   "list.intro.beginner": "Öffne eine Karte, um ein Foto, eine einfache Skizze und eine kurze Notiz in einfachen Worten zu sehen. Hunde und Hauskatzen sind mit Absicht dabei: Sie teilen sich den Wald mit den Wildtieren.",
   "list.intro.advanced": "Öffne eine Karte, um ein lizenziertes Foto, eine einfache Skizze und die Merkmale fürs Gelände zu sehen. Hunde und Hauskatzen sind mit Absicht dabei: Sie teilen sich den Wald mit den Wildtieren.",
-
   "card.eyebrowFallback": "Tierkarte",
   "card.look": "Worauf du achten solltest",
   "card.toesOrMarks": "Zehen oder Abdrücke",
@@ -194,7 +173,6 @@
   "card.gaitTypically": "Typisch: {gaitInline}.",
   "card.lookalikes.beginner": "Leicht zu verwechseln",
   "card.lookalikes.advanced": "Ähnliche Tiere in diesem Set",
-
   "measure.eyebrow": "Abdruck messen",
   "measure.heading": "Wie breit ist er wirklich?",
   "measure.intro": "Die Breite ist einer der vier Hinweise im Gelände, aber ein Foto hat von sich aus keinen Maßstab. Lege eine Münze oder eine Bankkarte neben den Abdruck, fotografiere von direkt oben und markiere die Maße hier im Foto. Die App gibt eine Spanne an, keine genaue Zahl, und sie rät nicht ohne Maßstab.",
@@ -239,5 +217,6 @@
   "measure.ruler.save": "Kalibrierung speichern",
   "measure.ruler.saved": "Auf diesem Gerät gespeichert.",
   "measure.ruler.saveFailed": "Speichern nicht möglich. Das Lineal funktioniert weiter, bis du die Seite verlässt.",
-  "measure.ruler.usingSaved": "Deine gespeicherte Kalibrierung wird verwendet."
+  "measure.ruler.usingSaved": "Deine gespeicherte Kalibrierung wird verwendet.",
+  "quiz.shortcuts": "Tastatur: 1–{max} zum Antworten, Enter für weiter."
 }

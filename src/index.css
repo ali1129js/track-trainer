@@ -771,3 +771,9 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+.shortcut-hint {
+  margin: var(--space-3) 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}

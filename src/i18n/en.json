@@ -11,7 +11,6 @@
   "app.notInSetAdvanced": "This card is in the Advanced set. Switch the level at the top, or go back to the beginner animals.",
   "app.notInSetUnknown": "That name is not in the animal file.",
   "app.seeAnimals": "See the animals",
-
   "common.or": "or",
   "common.notSure": "Not sure",
   "common.yes": "Yes",
@@ -19,58 +18,46 @@
   "common.backToStart": "Back to the start",
   "common.back": "Back",
   "common.savedOnDevice": "Saved on this device.",
-
   "lang.label": "Language",
   "lang.name.en": "English",
   "lang.name.de": "Deutsch",
   "lang.short.en": "EN",
   "lang.short.de": "DE",
-
   "level.label": "Level",
   "level.beginner": "Beginner",
   "level.advanced": "Advanced",
-
   "scheme.label": "Colour scheme",
   "scheme.light": "Light",
   "scheme.dark": "Dark",
-
   "theme.label": "Theme",
   "theme.clay": "Clay",
   "theme.nordic": "Nordic",
   "theme.gloss": "Gloss",
   "theme.neon": "Neon (optional)",
-
   "motion.label": "Motion: {state}",
   "motion.on": "on",
   "motion.off": "off",
   "motion.systemSuffix": " (system setting)",
   "motion.lockedTitle": "Motion is off because your system asks for reduced motion",
-
   "pwa.offline": "Available offline",
   "pwa.update": "New version ready, reload",
   "pwa.reload": "Reload",
-
   "gait.straight-line": "Straight line",
   "gait.pairs": "Staggered pairs",
   "gait.groups-of-4": "Groups of 4",
   "gait.straight-line.inline": "straight line",
   "gait.pairs.inline": "staggered pairs",
   "gait.groups-of-4.inline": "groups of 4",
-
   "claws.usually": "Claw marks usually show",
   "claws.rarely": "Claw marks rarely show",
   "claws.hooves": "Hooves, not clawed pads",
-
   "width.under-4": "Under 4 cm",
   "width.4-to-6": "4 to 6 cm",
   "width.over-6": "Over 6 cm",
-
   "pills.label": "Field clues at a glance",
   "pills.toes": "{n} toes",
   "pills.marks": "{list} marks",
-
   "photo.credit": "Photo",
-
   "trail.label": "Trail pattern: {pattern}",
   "trail.text.straight-line": "Straight line: each print lands on one line of travel, like beads on a string.",
   "trail.text.pairs": "Staggered pairs: left and right prints sit either side of the line, offset from each other.",
@@ -79,7 +66,6 @@
   "trail.helpSummary": "What do the three patterns look like?",
   "trail.helpNote": "Direction of travel is left to right. These are teaching shapes, not to scale. Follow a trail for several steps before you decide: one stretch can change gait.",
   "trail.helpHint": "Straight line: prints fall almost on one string (foxes often do this). Staggered pairs: left and right sit in a wider double row (dogs and badgers often do). Groups of 4: a cluster, then a gap, as when a deer bounds away.",
-
   "diagram.title": "{name} track diagram",
   "diagram.suffix": "Original drawing, not to scale.",
   "diagram.birds": "Diagram of a typical perching-bird foot: three toes forward, one back.",
@@ -88,7 +74,6 @@
   "diagram.eurasian-otter": "Diagram of a Eurasian otter print: five rounded toes with webbing.",
   "diagram.generic": "Diagram of a typical {nom} print.",
   "diagram.wild-boar": "Diagram of a typical {nom} print, including dewclaws.",
-
   "home.beginner.eyebrow": "Start here",
   "home.advanced.eyebrow": "A walk in the woods",
   "home.heading": "You stop. There is a print in the mud by your boot.",
@@ -106,11 +91,9 @@
   "home.cards.advanced": "Open a species and study the print, the trail and the lookalikes.",
   "home.measure.title": "Measure a print",
   "home.measure.body": "Line up a coin or card in your photo and get a width range in centimetres.",
-
   "progress.line": "Last {level} quiz: {lastCorrect} out of {lastTotal}. Best: {bestCorrect} out of {bestTotal}, in {rounds}.",
   "progress.rounds.one": "1 round",
   "progress.rounds.other": "{n} rounds",
-
   "quiz.intro.title": "Before you start, use these three looks",
   "quiz.intro.lead": "A short habit for the path: shape, toes, then claws.",
   "quiz.start": "Start the quiz",
@@ -127,7 +110,6 @@
   "quiz.next": "Next print",
   "quiz.seeScore": "See your score",
   "quiz.openCard": "Open the {lower} card",
-
   "lookup.eyebrow": "What am I looking at?",
   "lookup.heading.beginner": "Look closely at the print.",
   "lookup.heading.advanced": "Crouch down and take the print apart.",
@@ -150,7 +132,6 @@
   "lookup.noMatch.beginner": "That combination does not match this short list. Check the number of marks, and whether you saw a hoof or a paw.",
   "lookup.noMatch.advanced": "That combination does not match this short list. Check the toe count and whether you really saw claw marks. A wild boar can look like two marks or four, if the dewclaws printed.",
   "lookup.ruledOut": "Ruled out ({n})",
-
   "match.toes.fit": "You counted {n} toe or hoof marks, which fits {lower}.",
   "match.toes.fitDewclaws": "You counted {n} marks, which can happen when a {lower} shows dewclaws as well as the two main hooves.",
   "match.toes.miss": "{name} typically shows {list} marks, not {n}.",
@@ -168,14 +149,12 @@
   "match.kind.pawMiss": "{name} leaves hooves, not a paw.",
   "match.foot.paw": "a paw",
   "match.foot.bird": "bird feet",
-
   "list.eyebrow.beginner": "The beginner set",
   "list.eyebrow.advanced": "The set",
   "list.heading.one": "{count} animal you may meet on a Brandenburg path",
   "list.heading.other": "{count} animals you may meet on a Brandenburg path",
   "list.intro.beginner": "Open a card to see a photo, a simple diagram, and a short note in plain words. Dogs and house cats are included on purpose: they share the woods with the wild species.",
   "list.intro.advanced": "Open a card to see a licensed photo, a simple diagram, and the field clues. Dogs and house cats are included on purpose: they share the woods with the wild species.",
-
   "card.eyebrowFallback": "Animal card",
   "card.look": "What to look for",
   "card.toesOrMarks": "Toes or marks",
@@ -194,7 +173,6 @@
   "card.gaitTypically": "Typically {gaitInline}.",
   "card.lookalikes.beginner": "Easy to mix up",
   "card.lookalikes.advanced": "Lookalikes in this set",
-
   "measure.eyebrow": "Measure a print",
   "measure.heading": "How wide is it, really?",
   "measure.intro": "Width is one of the four field clues, but a photo has no scale on its own. Put a coin or a bank card next to the print, take the photo from straight above, and line it up here. The app gives a range, not one exact number, and it will not guess without a scale.",
@@ -239,5 +217,6 @@
   "measure.ruler.save": "Save calibration",
   "measure.ruler.saved": "Saved on this device.",
   "measure.ruler.saveFailed": "Could not save. The ruler still works until you leave the page.",
-  "measure.ruler.usingSaved": "Using your saved calibration."
+  "measure.ruler.usingSaved": "Using your saved calibration.",
+  "quiz.shortcuts": "Keyboard: 1–{max} to answer, Enter for next."
 }

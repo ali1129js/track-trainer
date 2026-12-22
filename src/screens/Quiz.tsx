@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/useI18n";
 import { findAnimal, quizImage, requireAnimal } from "../lib/animals";
 import { requireLevel } from "../lib/levels";
@@ -24,6 +24,13 @@ interface Props {
   onHome: () => void;
 }
 
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  return target.isContentEditable;
+}
+
 export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Props) {
   const i18n = useI18n();
   const { t } = i18n;
@@ -42,6 +49,12 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
   const score = scoreQuiz(items, answers);
   const beginner = levelId === "beginner";
 
+  const orderedChoices = item
+    ? shuffleCopy(item.choices, mulberry32(seed + index)).filter((id) =>
+        Boolean(findAnimal(catalogue, id)),
+      )
+    : [];
+
   // Keyboard focus follows the quiz. Answering disables the choice buttons, and "Next print"
   // replaces the question, so without this the focus falls back to <body> and the next Tab
   // starts again at the skip link. After an answer, focus moves to the explanation; after
@@ -50,6 +63,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
   // quiz again" on Beginner moves it to the intro heading. Not on the
   // first render, so opening the quiz from a link does not jump the focus. (TT-07)
   const explainRef = useRef<HTMLDivElement>(null);
+  const nextBtnRef = useRef<HTMLButtonElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLHeadingElement>(null);
@@ -74,6 +88,73 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
     if (choiceId !== null) explainRef.current?.focus();
     else headingRef.current?.focus();
   }, [phase, focusKey, finished, choiceId]);
+
+  function advance(): void {
+    if (!item || !choiceId) return;
+    const nextAnswers = [...answers, { questionId: item.id, choiceId }];
+    setAnswers(nextAnswers);
+    setChoiceId(null);
+    setShowHint(false);
+    setIndex((n) => n + 1);
+    if (index + 1 === items.length) {
+      const nextScore = scoreQuiz(items, nextAnswers);
+      recordAttempt({
+        level: levelId,
+        correct: nextScore.correct,
+        total: items.length,
+      });
+    }
+  }
+
+  useEffect(() => {
+    if (phase !== "question" || finished || !item) return;
+
+    const currentChoices = shuffleCopy(item.choices, mulberry32(seed + index)).filter((id) =>
+      Boolean(findAnimal(catalogue, id)),
+    );
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isEditableTarget(event.target)) return;
+
+      if (choiceId === null && event.key >= "1" && event.key <= "9") {
+        const optionIndex = Number(event.key) - 1;
+        const picked = currentChoices[optionIndex];
+        if (picked) {
+          event.preventDefault();
+          setChoiceId(picked);
+        }
+        return;
+      }
+
+      if (choiceId !== null && event.key === "Enter") {
+        const target = event.target;
+        if (
+          target instanceof HTMLElement &&
+          (target.tagName === "A" || (target.tagName === "BUTTON" && target !== nextBtnRef.current))
+        ) {
+          return;
+        }
+        event.preventDefault();
+        const nextAnswers = [...answers, { questionId: item.id, choiceId }];
+        setAnswers(nextAnswers);
+        setChoiceId(null);
+        setShowHint(false);
+        setIndex((n) => n + 1);
+        if (index + 1 === items.length) {
+          const nextScore = scoreQuiz(items, nextAnswers);
+          recordAttempt({
+            level: levelId,
+            correct: nextScore.correct,
+            total: items.length,
+          });
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [answers, catalogue, choiceId, finished, index, item, items, levelId, phase, seed]);
 
   function restart(): void {
     setPhase(level.introSteps.length > 0 ? "intro" : "question");
@@ -195,11 +276,14 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           <ChoiceList
             item={item}
             catalogue={catalogue}
-            seed={seed + index}
+            order={orderedChoices}
             choiceId={choiceId}
             onChoose={setChoiceId}
           />
         </fieldset>
+        {orderedChoices.length > 0 ? (
+          <p className="shortcut-hint">{t("quiz.shortcuts", { max: orderedChoices.length })}</p>
+        ) : null}
         {revealed && choiceId ? (
           <div
             className={correct ? "explain ok" : "explain bad"}
@@ -215,25 +299,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
             <p>{item.why}</p>
             {beginner ? null : <CluePills animal={animal} />}
             <div className="row">
-              <button
-                type="button"
-                className="btn primary"
-                onClick={() => {
-                  const nextAnswers = [...answers, { questionId: item.id, choiceId }];
-                  setAnswers(nextAnswers);
-                  setChoiceId(null);
-                  setShowHint(false);
-                  setIndex((n) => n + 1);
-                  if (index + 1 === items.length) {
-                    const nextScore = scoreQuiz(items, nextAnswers);
-                    recordAttempt({
-                      level: levelId,
-                      correct: nextScore.correct,
-                      total: items.length,
-                    });
-                  }
-                }}
-              >
+              <button type="button" className="btn primary" ref={nextBtnRef} onClick={advance}>
                 {t(index + 1 === items.length ? "quiz.seeScore" : "quiz.next")}
               </button>
               <button type="button" className="btn" onClick={() => onOpenAnimal(animal.id)}>
@@ -250,18 +316,16 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
 function ChoiceList({
   item,
   catalogue,
-  seed,
+  order,
   choiceId,
   onChoose,
 }: {
   item: QuizItem;
   catalogue: Catalogue;
-  seed: number;
+  order: readonly string[];
   choiceId: string | null;
   onChoose: (id: string) => void;
 }) {
-  const order = useMemo(() => shuffleCopy(item.choices, mulberry32(seed)), [item, seed]);
-
   return (
     <div className={`choice-grid choices-${item.choices.length}`}>
       {order.map((id) => {
