@@ -1,6 +1,14 @@
+import { useRef, useState } from "react";
+import type { ChangeEvent } from "react";
 import { useI18n } from "../i18n/useI18n";
 import { findLevel } from "../lib/levels";
-import { formatProgressLine, loadProgress, progressForLevel } from "../lib/progress";
+import {
+  exportProgressBackup,
+  formatProgressLine,
+  importProgressBackup,
+  loadProgress,
+  progressForLevel,
+} from "../lib/progress";
 import type { Catalogue, LevelId } from "../lib/schema";
 
 interface Props {
@@ -17,6 +25,42 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
   const beginner = levelId === "beginner";
   const mode = beginner ? "beginner" : "advanced";
   const level = findLevel(catalogue, levelId);
+  const [revision, setRevision] = useState(0);
+  const [backupStatus, setBackupStatus] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  function handleExport() {
+    const json = exportProgressBackup();
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "track-trainer-progress.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setBackupStatus(t("home.backup.exported"));
+  }
+
+  async function handleImportChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = importProgressBackup(text);
+      if (!result.ok) {
+        setBackupStatus(t("home.backup.invalid"));
+        return;
+      }
+      setRevision((r) => r + 1);
+      setBackupStatus(t("home.backup.imported"));
+    } catch {
+      setBackupStatus(t("home.backup.invalid"));
+    }
+  }
+
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="home-heading">
@@ -31,7 +75,30 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
             <p className="muted">{catalogue.measurementNote}</p>
           </>
         )}
-        <HomeProgress levelId={levelId} label={level?.label ?? t(`level.${mode}`)} />
+        <HomeProgress key={revision} levelId={levelId} label={level?.label ?? t(`level.${mode}`)} />
+        <div className="row" style={{ gap: "0.5rem", marginTop: "0.75rem", flexWrap: "wrap" }}>
+          <button type="button" className="btn" onClick={handleExport}>
+            {t("home.backup.export")}
+          </button>
+          <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
+            {t("home.backup.import")}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            aria-label={t("home.backup.import")}
+            style={{ display: "none" }}
+            onChange={(event) => {
+              void handleImportChange(event);
+            }}
+          />
+        </div>
+        {backupStatus ? (
+          <p className="muted" role="status" style={{ marginTop: "0.5rem" }}>
+            {backupStatus}
+          </p>
+        ) : null}
       </section>
       <ul className="action-grid">
         <li>

@@ -218,5 +218,10 @@
   "measure.ruler.saved": "Saved on this device.",
   "measure.ruler.saveFailed": "Could not save. The ruler still works until you leave the page.",
   "measure.ruler.usingSaved": "Using your saved calibration.",
-  "quiz.shortcuts": "Keyboard: 1–{max} to answer, Enter for next."
+  "quiz.shortcuts": "Keyboard: 1–{max} to answer, Enter for next.",
+  "home.backup.export": "Export progress",
+  "home.backup.import": "Import progress",
+  "home.backup.exported": "Progress backup downloaded.",
+  "home.backup.imported": "Progress backup restored.",
+  "home.backup.invalid": "Could not import backup. Your saved progress was not changed."
 }

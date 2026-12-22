@@ -209,3 +209,57 @@ export function formatProgressLine(
     rounds: i18n.tn("progress.rounds", summary.rounds),
   });
 }
+
+export type ProgressBackupResult =
+  | { ok: true; progress: SavedProgress; migrated: boolean }
+  | { ok: false; reason: "invalid-json" | "unsupported-version" | "invalid-shape" };
+
+export function exportProgressBackup(progress: SavedProgress = loadProgress()): string {
+  return JSON.stringify(
+    {
+      version: PROGRESS_STORAGE_VERSION,
+      exportedAt: new Date().toISOString(),
+      levels: progress.levels,
+    },
+    null,
+    2,
+  );
+}
+
+export function parseProgressBackup(raw: string): ProgressBackupResult {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, reason: "invalid-json" };
+  }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return { ok: false, reason: "invalid-shape" };
+  }
+  const rec = parsed as Record<string, unknown>;
+  if (typeof rec.version === "number" && rec.version > PROGRESS_STORAGE_VERSION) {
+    return { ok: false, reason: "unsupported-version" };
+  }
+  const v1 = ProgressV1Schema.safeParse(parsed);
+  if (v1.success) {
+    return { ok: true, progress: v1.data, migrated: false };
+  }
+  const legacy = LegacyProgressSchema.safeParse(parsed);
+  if (legacy.success) {
+    return { ok: true, progress: fromLegacy(legacy.data), migrated: true };
+  }
+  return { ok: false, reason: "invalid-shape" };
+}
+
+export function importProgressBackup(raw: string): ProgressBackupResult {
+  const result = parseProgressBackup(raw);
+  if (!result.ok) return result;
+  try {
+    const existing = localStorage.getItem(PROGRESS_KEY);
+    if (existing) backupProgress(existing);
+  } catch {
+    // Ignore storage read errors in restricted environments.
+  }
+  writeProgressBlob(result.progress);
+  return result;
+}

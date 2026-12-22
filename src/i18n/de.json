@@ -218,5 +218,10 @@
   "measure.ruler.saved": "Auf diesem Gerät gespeichert.",
   "measure.ruler.saveFailed": "Speichern nicht möglich. Das Lineal funktioniert weiter, bis du die Seite verlässt.",
   "measure.ruler.usingSaved": "Deine gespeicherte Kalibrierung wird verwendet.",
-  "quiz.shortcuts": "Tastatur: 1–{max} zum Antworten, Enter für weiter."
+  "quiz.shortcuts": "Tastatur: 1–{max} zum Antworten, Enter für weiter.",
+  "home.backup.export": "Fortschritt exportieren",
+  "home.backup.import": "Fortschritt importieren",
+  "home.backup.exported": "Fortschritts-Backup heruntergeladen.",
+  "home.backup.imported": "Fortschritts-Backup wiederhergestellt.",
+  "home.backup.invalid": "Backup konnte nicht importiert werden. Dein gespeicherter Fortschritt blieb unverändert."
 }
