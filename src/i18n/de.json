@@ -225,5 +225,6 @@
   "home.backup.imported": "Fortschritts-Backup wiederhergestellt.",
   "home.backup.invalid": "Backup konnte nicht importiert werden. Dein gespeicherter Fortschritt blieb unverändert.",
   "home.backup.exportCsv": "Fortschritt als CSV exportieren",
-  "home.backup.csvExported": "Fortschritts-CSV heruntergeladen."
+  "home.backup.csvExported": "Fortschritts-CSV heruntergeladen.",
+  "common.print": "Drucken"
 }

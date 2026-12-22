@@ -777,3 +777,39 @@ a {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+@media print {
+  .skip-link,
+  .app-header .controls,
+  .pwa-status,
+  .pwa-banner,
+  .clue-pills,
+  .pill,
+  .clue-questions,
+  .no-print,
+  .site-footer {
+    display: none !important;
+  }
+
+  body,
+  .shell,
+  .app {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .panel,
+  .card-3d,
+  .mini-card {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+
+  figure,
+  .facts div {
+    break-inside: avoid;
+  }
+}

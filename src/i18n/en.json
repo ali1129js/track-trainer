@@ -225,5 +225,6 @@
   "home.backup.imported": "Progress backup restored.",
   "home.backup.invalid": "Could not import backup. Your saved progress was not changed.",
   "home.backup.exportCsv": "Export progress CSV",
-  "home.backup.csvExported": "Progress CSV downloaded."
+  "home.backup.csvExported": "Progress CSV downloaded.",
+  "common.print": "Print"
 }

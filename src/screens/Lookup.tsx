@@ -182,9 +182,12 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
             </>
           )}
         </div>
-        <div className="row">
+        <div className="row no-print">
           <button type="button" className="btn" onClick={() => setClues(EMPTY_CLUES)}>
             {t("lookup.clear")}
+          </button>
+          <button type="button" className="btn" onClick={() => window.print()}>
+            {t("common.print")}
           </button>
           <button type="button" className="btn" onClick={onHome}>
             {t("common.backToStart")}

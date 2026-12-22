@@ -137,9 +137,12 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
             </ul>
           </>
         ) : null}
-        <div className="row">
+        <div className="row no-print">
           <button type="button" className="btn" onClick={onBack}>
             {t("common.back")}
+          </button>
+          <button type="button" className="btn" onClick={() => window.print()}>
+            {t("common.print")}
           </button>
         </div>
       </section>
