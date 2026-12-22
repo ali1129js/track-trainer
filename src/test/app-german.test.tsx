@@ -55,7 +55,7 @@ describe("the app in German", () => {
     ).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("de");
     expect(
-      screen.getByText("Alle zwölf Tiere, vier Namen und die Begründung aus dem Gelände."),
+      await screen.findByText("Alle zwölf Tiere, vier Namen und die Begründung aus dem Gelände."),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Zum Inhalt springen" })).toBeInTheDocument();
     expect(screen.getByText("Rotfuchs")).toBeInTheDocument();
