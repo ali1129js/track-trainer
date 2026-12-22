@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { TrailDiagram } from "../components/TrailDiagram";
+import { formatAnimalText } from "../lib/animalText";
 import { useI18n } from "../i18n/useI18n";
 import { findAnimal, requireAnimal } from "../lib/animals";
 import { isAnimalInLevel } from "../lib/levels";
@@ -22,7 +24,18 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
   const { t } = i18n;
   const animal = requireAnimal(catalogue, animalId);
   const beginner = levelId === "beginner";
+  const [copied, setCopied] = useState(false);
   const lookalikes = animal.lookalikeIds.filter((id) => isAnimalInLevel(catalogue, levelId, id));
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(formatAnimalText(animal, i18n.lang));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <article className="stack" aria-labelledby="card-heading">
@@ -141,9 +154,15 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
           <button type="button" className="btn" onClick={onBack}>
             {t("common.back")}
           </button>
+          <button type="button" className="btn" onClick={() => void handleCopy()}>
+            {copied ? t("common.copied") : t("common.copy")}
+          </button>
           <button type="button" className="btn" onClick={() => window.print()}>
             {t("common.print")}
           </button>
+          <span className="visually-hidden" role="status" aria-live="polite">
+            {copied ? t("common.copied") : ""}
+          </span>
         </div>
       </section>
     </article>
