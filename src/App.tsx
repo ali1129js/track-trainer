@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { SHORTCUTS, isHelpKey } from "./lib/shortcuts";
 import { applyOverlay, loadOverlay } from "./i18n/content";
 import type { ContentOverlay } from "./i18n/content";
 import { I18nProvider } from "./i18n/I18nContext";
@@ -47,6 +48,9 @@ export function App() {
       : resolveInitialView(window.location.search, window.location.hash),
   );
   const [lang, setLang] = useState<Lang>(() => loadLang());
+  const [helpOpen, setHelpOpen] = useState(false);
+  const helpOpenerRef = useRef<HTMLElement | null>(null);
+  const helpCloseRef = useRef<HTMLButtonElement | null>(null);
   const [baseCatalogue, setBaseCatalogue] = useState<Catalogue | null>(null);
   const [overlay, setOverlay] = useState<ContentOverlay | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -139,6 +143,35 @@ export function App() {
     }
   }
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && helpOpen) {
+        event.preventDefault();
+        setHelpOpen(false);
+        return;
+      }
+      if (!isHelpKey(event)) return;
+      event.preventDefault();
+      if (!helpOpen && document.activeElement instanceof HTMLElement) {
+        helpOpenerRef.current = document.activeElement;
+      }
+      setHelpOpen((open) => !open);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [helpOpen]);
+
+  const wasHelpOpen = useRef(false);
+  useEffect(() => {
+    if (helpOpen) {
+      helpCloseRef.current?.focus();
+    } else if (wasHelpOpen.current) {
+      const opener = helpOpenerRef.current;
+      if (opener?.isConnected) opener.focus();
+    }
+    wasHelpOpen.current = helpOpen;
+  }, [helpOpen]);
+
   const labels = Object.fromEntries(
     (catalogue?.levels ?? []).map((item) => [item.id, item.label]),
   ) as Partial<Record<LevelId, string>>;
@@ -179,6 +212,17 @@ export function App() {
                   saveScheme(next);
                 }}
               />
+              <button
+                type="button"
+                className="btn shortcuts-btn"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  helpOpenerRef.current = event.currentTarget;
+                  setHelpOpen(true);
+                }}
+              >
+                {i18n.t("shortcuts.button")}
+              </button>
               <MotionToggle
                 value={motion}
                 locked={locked}
@@ -264,6 +308,35 @@ export function App() {
             )}
           </main>
         </div>
+        {helpOpen ? (
+          <div
+            className="panel card-3d shortcuts-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shortcuts-title"
+            data-shortcuts=""
+          >
+            <h2 id="shortcuts-title">{i18n.t("shortcuts.title")}</h2>
+            <dl>
+              {SHORTCUTS.map((item) => (
+                <div key={item.keys}>
+                  <dt>
+                    <kbd>{item.keys}</kbd>
+                  </dt>
+                  <dd>{i18n.t(item.labelKey)}</dd>
+                </div>
+              ))}
+            </dl>
+            <button
+              ref={helpCloseRef}
+              type="button"
+              className="btn"
+              onClick={() => setHelpOpen(false)}
+            >
+              {i18n.t("shortcuts.closeButton")}
+            </button>
+          </div>
+        ) : null}
         <footer className="site-footer">
           <p>{i18n.t("app.footer")}</p>
         </footer>

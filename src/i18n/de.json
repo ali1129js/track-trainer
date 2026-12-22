@@ -228,5 +228,12 @@
   "home.backup.csvExported": "Fortschritts-CSV heruntergeladen.",
   "common.print": "Drucken",
   "common.copy": "Kopieren",
-  "common.copied": "Kopiert"
+  "common.copied": "Kopiert",
+  "shortcuts.button": "Tastenkürzel (?)",
+  "shortcuts.title": "Tastenkürzel",
+  "shortcuts.pick": "Antwort 1 bis N im Quiz wählen",
+  "shortcuts.next": "Nach der Antwort zur nächsten Frage",
+  "shortcuts.help": "Diese Hilfe öffnen oder schließen",
+  "shortcuts.close": "Diese Hilfe schließen",
+  "shortcuts.closeButton": "Schließen"
 }

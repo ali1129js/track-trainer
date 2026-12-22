@@ -228,5 +228,12 @@
   "home.backup.csvExported": "Progress CSV downloaded.",
   "common.print": "Print",
   "common.copy": "Copy",
-  "common.copied": "Copied"
+  "common.copied": "Copied",
+  "shortcuts.button": "Keyboard shortcuts (?)",
+  "shortcuts.title": "Keyboard shortcuts",
+  "shortcuts.pick": "Pick answer 1 to N in the quiz",
+  "shortcuts.next": "Next question after answering",
+  "shortcuts.help": "Open or close this help",
+  "shortcuts.close": "Close this help",
+  "shortcuts.closeButton": "Close"
 }

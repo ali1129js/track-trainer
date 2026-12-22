@@ -114,6 +114,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
     );
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector("[data-shortcuts]")) return;
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isEditableTarget(event.target)) return;
 
