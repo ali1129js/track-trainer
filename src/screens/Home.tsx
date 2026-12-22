@@ -9,6 +9,7 @@ import {
   loadProgress,
   progressForLevel,
 } from "../lib/progress";
+import { progressToCsv } from "../lib/progressCsv";
 import type { Catalogue, LevelId } from "../lib/schema";
 
 interface Props {
@@ -41,6 +42,20 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
     link.remove();
     URL.revokeObjectURL(url);
     setBackupStatus(t("home.backup.exported"));
+  }
+
+  function handleExportCsv() {
+    const csv = progressToCsv(loadProgress());
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "track-trainer-progress.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setBackupStatus(t("home.backup.csvExported"));
   }
 
   async function handleImportChange(event: ChangeEvent<HTMLInputElement>) {
@@ -79,6 +94,9 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
         <div className="row" style={{ gap: "0.5rem", marginTop: "0.75rem", flexWrap: "wrap" }}>
           <button type="button" className="btn" onClick={handleExport}>
             {t("home.backup.export")}
+          </button>
+          <button type="button" className="btn" onClick={handleExportCsv}>
+            {t("home.backup.exportCsv")}
           </button>
           <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
             {t("home.backup.import")}
