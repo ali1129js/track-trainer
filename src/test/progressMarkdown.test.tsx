@@ -54,7 +54,7 @@ describe("Home Copy as Markdown button", () => {
     });
 
     render(
-      <I18nProvider>
+      <I18nProvider lang="de">
         <Home
           catalogue={catalogue}
           levelId="beginner"
