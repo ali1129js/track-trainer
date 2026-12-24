@@ -102,6 +102,8 @@
   "quiz.score": "{correct} out of {total} right.",
   "quiz.again": "Try the quiz again",
   "quiz.copyResult": "Copy result",
+  "quiz.downloadResultMd": "Download result .md",
+  "quiz.resultMdDownloaded": "Quiz result downloaded as Markdown.",
   "quiz.missed.title": "Review missed prints",
   "quiz.missed.picked": "(you picked {name})",
   "quiz.missed.none": "No missed prints this round.",

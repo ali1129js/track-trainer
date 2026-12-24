@@ -53,3 +53,29 @@ export async function copyQuizResultText(text: string): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * TT-28: Markdown version of the same quiz result "Copy result" copies: the level label as a
+ * heading, the score, the result sentence and the missed prints, in the current language.
+ */
+export function quizResultToMarkdown(input: QuizResultTextInput, lang: Lang): string {
+  const lines = formatQuizResultText(input, lang).split("\n");
+  lines[0] = `# ${input.levelLabel}`;
+  return `${lines.join("\n")}\n`;
+}
+
+/** TT-28: file name of the downloaded quiz result Markdown. */
+export const QUIZ_RESULT_MARKDOWN_FILENAME = "track-trainer-quiz-result.md";
+
+/** TT-28: saves the quiz result Markdown as track-trainer-quiz-result.md. */
+export function downloadQuizResultMarkdown(markdown: string): void {
+  const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = QUIZ_RESULT_MARKDOWN_FILENAME;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}

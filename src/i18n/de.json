@@ -102,6 +102,8 @@
   "quiz.score": "{correct} von {total} richtig.",
   "quiz.again": "Quiz noch einmal machen",
   "quiz.copyResult": "Ergebnis kopieren",
+  "quiz.downloadResultMd": "Ergebnis als .md herunterladen",
+  "quiz.resultMdDownloaded": "Quiz-Ergebnis als Markdown heruntergeladen.",
   "quiz.missed.title": "Verpasste Abdrücke ansehen",
   "quiz.missed.picked": "(du hast {name} gewählt)",
   "quiz.missed.none": "Diesmal keine verpassten Abdrücke.",

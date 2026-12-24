@@ -12,7 +12,13 @@ import {
   shuffleCopy,
 } from "../lib/quiz";
 import { formatProgressLine, loadProgress, progressForLevel, recordAttempt } from "../lib/progress";
-import { copyQuizResultText, formatQuizResultText } from "../lib/quizResultText";
+import {
+  copyQuizResultText,
+  downloadQuizResultMarkdown,
+  formatQuizResultText,
+  quizResultToMarkdown,
+  type QuizResultTextInput,
+} from "../lib/quizResultText";
 import type { Catalogue, LevelId, QuizItem } from "../lib/schema";
 import type { MissedAnswer } from "../lib/quiz";
 import { CluePills } from "../components/CluePills";
@@ -228,29 +234,24 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           <button type="button" className="btn primary" onClick={restart}>
             {t("quiz.again")}
           </button>
-          <CopyResultButton
-            text={() =>
-              formatQuizResultText(
-                {
-                  levelLabel: level.label,
-                  correct: score.correct,
-                  total: items.length,
-                  resultSentence: copy,
-                  missed: missedAnswers(score).flatMap((entry) => {
-                    const animal = findAnimal(catalogue, entry.animalId);
-                    if (!animal) return [];
-                    const picked = findAnimal(catalogue, entry.choiceId);
-                    return [
-                      {
-                        animalName: animal.commonName,
-                        pickedName: picked && picked.id !== animal.id ? picked.commonName : null,
-                      },
-                    ];
-                  }),
-                },
-                i18n.lang,
-              )
-            }
+          <ResultExportButtons
+            input={() => ({
+              levelLabel: level.label,
+              correct: score.correct,
+              total: items.length,
+              resultSentence: copy,
+              missed: missedAnswers(score).flatMap((entry) => {
+                const animal = findAnimal(catalogue, entry.animalId);
+                if (!animal) return [];
+                const picked = findAnimal(catalogue, entry.choiceId);
+                return [
+                  {
+                    animalName: animal.commonName,
+                    pickedName: picked && picked.id !== animal.id ? picked.commonName : null,
+                  },
+                ];
+              }),
+            })}
           />
           <button type="button" className="btn" onClick={onHome}>
             {t("common.backToStart")}
@@ -452,10 +453,15 @@ function MissedReview({
   );
 }
 
-/** TT-27: copies the quiz result as plain text, shows "Copied" for 2 seconds and announces it politely. */
-function CopyResultButton({ text }: { text: () => string }) {
-  const { t } = useI18n();
+/**
+ * TT-27 and TT-28: "Copy result" and "Download result .md" share one polite status, so the
+ * result screen keeps a single status region.
+ */
+function ResultExportButtons({ input }: { input: () => QuizResultTextInput }) {
+  const i18n = useI18n();
+  const { t } = i18n;
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   const timer = useRef<number | null>(null);
 
   useEffect(
@@ -466,11 +472,18 @@ function CopyResultButton({ text }: { text: () => string }) {
   );
 
   async function handleCopy(): Promise<void> {
-    const ok = await copyQuizResultText(text());
+    const ok = await copyQuizResultText(formatQuizResultText(input(), i18n.lang));
     if (!ok) return;
+    setDownloaded(false);
     setCopied(true);
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  function handleDownload(): void {
+    downloadQuizResultMarkdown(quizResultToMarkdown(input(), i18n.lang));
+    setCopied(false);
+    setDownloaded(true);
   }
 
   return (
@@ -483,8 +496,16 @@ function CopyResultButton({ text }: { text: () => string }) {
       >
         {copied ? t("common.copied") : t("quiz.copyResult")}
       </button>
+      <button
+        type="button"
+        className="btn"
+        data-testid="quiz-download-result-md"
+        onClick={handleDownload}
+      >
+        {t("quiz.downloadResultMd")}
+      </button>
       <span className="sr-only" role="status" aria-live="polite">
-        {copied ? t("common.copied") : ""}
+        {copied ? t("common.copied") : downloaded ? t("quiz.resultMdDownloaded") : ""}
       </span>
     </>
   );
