@@ -99,3 +99,22 @@ export function resultBand(correct: number, total: number): ResultBand {
 export function formatResultCopy(template: string, correct: number, total: number): string {
   return template.replaceAll("{correct}", String(correct)).replaceAll("{total}", String(total));
 }
+
+export interface MissedAnswer {
+  questionId: string;
+  /** The animal the print belonged to (the correct answer). */
+  animalId: string;
+  /** What the learner picked instead. */
+  choiceId: string;
+}
+
+/** TT-24: the answered questions that were wrong, in quiz order, for the result screen review list. */
+export function missedAnswers(score: QuizScore): MissedAnswer[] {
+  return score.answers
+    .filter((answer) => !answer.correct)
+    .map((answer) => ({
+      questionId: answer.questionId,
+      animalId: answer.correctId,
+      choiceId: answer.choiceId,
+    }));
+}

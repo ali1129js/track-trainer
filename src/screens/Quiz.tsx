@@ -5,6 +5,7 @@ import { requireLevel } from "../lib/levels";
 import {
   formatResultCopy,
   isCorrectChoice,
+  missedAnswers,
   mulberry32,
   resultBand,
   scoreQuiz,
@@ -12,6 +13,7 @@ import {
 } from "../lib/quiz";
 import { formatProgressLine, loadProgress, progressForLevel, recordAttempt } from "../lib/progress";
 import type { Catalogue, LevelId, QuizItem } from "../lib/schema";
+import type { MissedAnswer } from "../lib/quiz";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
 import { TrackImage } from "../components/TrackImage";
@@ -216,6 +218,11 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         </p>
         <p data-testid="quiz-result-copy">{copy}</p>
         <ProgressNote levelId={levelId} label={level.label} />
+        <MissedReview
+          missed={missedAnswers(score)}
+          catalogue={catalogue}
+          onOpenAnimal={onOpenAnimal}
+        />
         <div className="row">
           <button type="button" className="btn primary" onClick={restart}>
             {t("quiz.again")}
@@ -362,5 +369,60 @@ function ProgressNote({ levelId, label }: { levelId: LevelId; label: string }) {
     <p className="progress-line" data-testid="quiz-progress">
       {formatProgressLine(summary, label, i18n)} {i18n.t("common.savedOnDevice")}
     </p>
+  );
+}
+
+/** TT-24: lists the prints answered wrong, each with a button to open that animal's card. */
+function MissedReview({
+  missed,
+  catalogue,
+  onOpenAnimal,
+}: {
+  missed: readonly MissedAnswer[];
+  catalogue: Catalogue;
+  onOpenAnimal: (id: string) => void;
+}) {
+  const i18n = useI18n();
+  const { t } = i18n;
+  const rows = missed.flatMap((entry) => {
+    const animal = findAnimal(catalogue, entry.animalId);
+    return animal ? [{ entry, animal }] : [];
+  });
+  if (rows.length === 0) {
+    return (
+      <p className="missed-none" data-testid="quiz-missed-none">
+        {t("quiz.missed.none")}
+      </p>
+    );
+  }
+  return (
+    <section
+      className="missed-review"
+      aria-labelledby="quiz-missed-title"
+      data-testid="quiz-missed"
+    >
+      <h3 id="quiz-missed-title">{t("quiz.missed.title")}</h3>
+      <ul className="missed-list">
+        {rows.map(({ entry, animal }) => {
+          const picked = findAnimal(catalogue, entry.choiceId);
+          return (
+            <li key={entry.questionId} className="missed-item">
+              <span className="missed-text">
+                <strong>{animal.commonName}</strong>
+                {picked && picked.id !== animal.id ? (
+                  <span className="muted">
+                    {" "}
+                    {t("quiz.missed.picked", { name: picked.commonName })}
+                  </span>
+                ) : null}
+              </span>
+              <button type="button" className="btn" onClick={() => onOpenAnimal(animal.id)}>
+                {t("quiz.openCard", i18n.animal(animal))}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

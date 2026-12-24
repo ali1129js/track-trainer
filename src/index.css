@@ -839,3 +839,26 @@ a {
 .list-search-actions p {
   margin: 0;
 }
+
+/* TT-24: missed prints review on the quiz result screen */
+.missed-review {
+  margin-top: 1rem;
+  text-align: left;
+}
+.missed-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.missed-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.missed-none {
+  margin-top: 1rem;
+}
