@@ -63,6 +63,31 @@ export function buildViewUrl(pathname: string, search: string, view: View): stri
     params.set("view", view.name === "list" ? "animals" : view.name);
     params.delete("animal");
   }
+  // ?q= belongs to the animal list only.
+  if (view.name !== "list") params.delete("q");
   const query = params.toString();
   return `${pathname}?${query}${hashFor(view)}`;
+}
+
+/** Longest search text kept from ?q=, so a pasted URL cannot flood the input. */
+export const MAX_LIST_QUERY_LENGTH = 100;
+
+/** Reads the animal list search text from ?q=. Missing means an empty search. */
+export function readListQuery(search: string): string {
+  const raw = new URLSearchParams(search).get("q") ?? "";
+  return raw.slice(0, MAX_LIST_QUERY_LENGTH);
+}
+
+/** Builds a relative URL for the animal list with ?q= set, or removed when the search is blank. */
+export function buildListQueryUrl(
+  pathname: string,
+  search: string,
+  hash: string,
+  q: string,
+): string {
+  const params = new URLSearchParams(search);
+  if (q.trim()) params.set("q", q);
+  else params.delete("q");
+  const query = params.toString();
+  return `${pathname}${query ? `?${query}` : ""}${hash}`;
 }

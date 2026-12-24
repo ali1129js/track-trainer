@@ -238,5 +238,11 @@
   "shortcuts.closeButton": "Close",
   "home.backup.copyMarkdown": "Copy as Markdown",
   "home.backup.mdCopied": "Progress copied as Markdown.",
-  "home.backup.mdCopyFailed": "Could not copy progress."
+  "home.backup.mdCopyFailed": "Could not copy progress.",
+  "list.search.label": "Search animals",
+  "list.search.placeholder": "English or German name",
+  "list.search.clear": "Clear search",
+  "list.search.results.one": "{n} of {total} animals matches",
+  "list.search.results.other": "{n} of {total} animals match",
+  "list.search.empty": "No animals match your search. Try another name, in English or German."
 }

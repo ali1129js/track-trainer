@@ -238,5 +238,11 @@
   "shortcuts.closeButton": "Schließen",
   "home.backup.copyMarkdown": "Als Markdown kopieren",
   "home.backup.mdCopied": "Fortschritt als Markdown kopiert.",
-  "home.backup.mdCopyFailed": "Fortschritt konnte nicht kopiert werden."
+  "home.backup.mdCopyFailed": "Fortschritt konnte nicht kopiert werden.",
+  "list.search.label": "Tiere suchen",
+  "list.search.placeholder": "Deutscher oder englischer Name",
+  "list.search.clear": "Suche löschen",
+  "list.search.results.one": "{n} von {total} Tieren passt",
+  "list.search.results.other": "{n} von {total} Tieren passen",
+  "list.search.empty": "Keine Tiere passen zu deiner Suche. Versuche einen anderen Namen, auf Deutsch oder Englisch."
 }

@@ -27,7 +27,13 @@ import { MotionToggle } from "./theme/MotionToggle";
 import { SchemeSwitch } from "./theme/SchemeSwitch";
 import { ThemePicker } from "./theme/ThemePicker";
 import type { View } from "./lib/routes";
-import { buildViewUrl, parseHash, resolveInitialView } from "./lib/routes";
+import {
+  buildListQueryUrl,
+  buildViewUrl,
+  parseHash,
+  readListQuery,
+  resolveInitialView,
+} from "./lib/routes";
 import { OfflineReadyNote, UpdateReadyBanner } from "./components/PwaStatus";
 import { usePwaNotice } from "./lib/usePwaNotice";
 import { AnimalCard } from "./screens/AnimalCard";
@@ -48,6 +54,9 @@ export function App() {
       : resolveInitialView(window.location.search, window.location.hash),
   );
   const [lang, setLang] = useState<Lang>(() => loadLang());
+  const [listQuery, setListQuery] = useState<string>(() =>
+    typeof window === "undefined" ? "" : readListQuery(window.location.search),
+  );
   const [helpOpen, setHelpOpen] = useState(false);
   const helpOpenerRef = useRef<HTMLElement | null>(null);
   const helpCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -87,6 +96,17 @@ export function App() {
     [baseCatalogue, overlay, lang],
   );
   const i18n = useMemo(() => createI18n(lang), [lang]);
+  // English and German names from the untranslated file, so a search matches either language.
+  const englishNamesById = useMemo(
+    () =>
+      new Map<string, readonly string[]>(
+        (baseCatalogue?.animals ?? []).map((animal) => [
+          animal.id,
+          [animal.commonName, animal.germanName],
+        ]),
+      ),
+    [baseCatalogue],
+  );
 
   useEffect(() => {
     const onHash = () => {
@@ -97,9 +117,11 @@ export function App() {
         "",
         buildViewUrl(window.location.pathname, window.location.search, next),
       );
+      if (next.name !== "list") setListQuery("");
     };
     const onPopState = () => {
       setView(resolveInitialView(window.location.search, window.location.hash));
+      setListQuery(readListQuery(window.location.search));
     };
     window.addEventListener("hashchange", onHash);
     window.addEventListener("popstate", onPopState);
@@ -133,6 +155,21 @@ export function App() {
       buildViewUrl(window.location.pathname, window.location.search, next),
     );
     setView(next);
+    if (next.name !== "list") setListQuery("");
+  }
+
+  function changeListQuery(next: string): void {
+    window.history.replaceState(
+      null,
+      "",
+      buildListQueryUrl(
+        window.location.pathname,
+        window.location.search,
+        window.location.hash,
+        next,
+      ),
+    );
+    setListQuery(next);
   }
 
   function changeLevel(next: LevelId): void {
@@ -273,6 +310,9 @@ export function App() {
                 levelId={level}
                 onHome={() => go({ name: "home" })}
                 onOpenAnimal={(id) => go({ name: "card", id })}
+                query={listQuery}
+                onQueryChange={changeListQuery}
+                extraNamesById={englishNamesById}
               />
             ) : view.name === "card" ? (
               isAnimalInLevel(catalogue, level, view.id) ? (
