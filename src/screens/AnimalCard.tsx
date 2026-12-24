@@ -4,6 +4,7 @@ import { formatAnimalText } from "../lib/animalText";
 import { useI18n } from "../i18n/useI18n";
 import { findAnimal, requireAnimal } from "../lib/animals";
 import { isAnimalInLevel } from "../lib/levels";
+import { neighbouringAnimals } from "../lib/cardNav";
 import type { Catalogue, LevelId } from "../lib/schema";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
@@ -26,6 +27,9 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
   const beginner = levelId === "beginner";
   const [copied, setCopied] = useState(false);
   const lookalikes = animal.lookalikeIds.filter((id) => isAnimalInLevel(catalogue, levelId, id));
+  const neighbours = neighbouringAnimals(catalogue, levelId, animalId);
+  const previousAnimal = neighbours ? findAnimal(catalogue, neighbours.previous) : undefined;
+  const nextAnimal = neighbours ? findAnimal(catalogue, neighbours.next) : undefined;
 
   async function handleCopy() {
     try {
@@ -149,6 +153,20 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
               })}
             </ul>
           </>
+        ) : null}
+        {neighbours && previousAnimal && nextAnimal ? (
+          <nav className="row wrap card-nav no-print" aria-label={t("card.nav.label")}>
+            <button type="button" className="btn" onClick={() => onOpenAnimal(neighbours.previous)}>
+              <span aria-hidden="true">← </span>
+              {t("card.nav.previous")}
+              <span className="muted">: {previousAnimal.commonName}</span>
+            </button>
+            <button type="button" className="btn" onClick={() => onOpenAnimal(neighbours.next)}>
+              {t("card.nav.next")}
+              <span className="muted">: {nextAnimal.commonName}</span>
+              <span aria-hidden="true"> →</span>
+            </button>
+          </nav>
         ) : null}
         <div className="row no-print">
           <button type="button" className="btn" onClick={onBack}>
