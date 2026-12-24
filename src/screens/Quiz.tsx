@@ -12,6 +12,7 @@ import {
   shuffleCopy,
 } from "../lib/quiz";
 import { formatProgressLine, loadProgress, progressForLevel, recordAttempt } from "../lib/progress";
+import { copyQuizResultText, formatQuizResultText } from "../lib/quizResultText";
 import type { Catalogue, LevelId, QuizItem } from "../lib/schema";
 import type { MissedAnswer } from "../lib/quiz";
 import { CluePills } from "../components/CluePills";
@@ -227,6 +228,30 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           <button type="button" className="btn primary" onClick={restart}>
             {t("quiz.again")}
           </button>
+          <CopyResultButton
+            text={() =>
+              formatQuizResultText(
+                {
+                  levelLabel: level.label,
+                  correct: score.correct,
+                  total: items.length,
+                  resultSentence: copy,
+                  missed: missedAnswers(score).flatMap((entry) => {
+                    const animal = findAnimal(catalogue, entry.animalId);
+                    if (!animal) return [];
+                    const picked = findAnimal(catalogue, entry.choiceId);
+                    return [
+                      {
+                        animalName: animal.commonName,
+                        pickedName: picked && picked.id !== animal.id ? picked.commonName : null,
+                      },
+                    ];
+                  }),
+                },
+                i18n.lang,
+              )
+            }
+          />
           <button type="button" className="btn" onClick={onHome}>
             {t("common.backToStart")}
           </button>
@@ -424,5 +449,43 @@ function MissedReview({
         })}
       </ul>
     </section>
+  );
+}
+
+/** TT-27: copies the quiz result as plain text, shows "Copied" for 2 seconds and announces it politely. */
+function CopyResultButton({ text }: { text: () => string }) {
+  const { t } = useI18n();
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  async function handleCopy(): Promise<void> {
+    const ok = await copyQuizResultText(text());
+    if (!ok) return;
+    setCopied(true);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className="btn"
+        data-testid="quiz-copy-result"
+        onClick={() => void handleCopy()}
+      >
+        {copied ? t("common.copied") : t("quiz.copyResult")}
+      </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? t("common.copied") : ""}
+      </span>
+    </>
   );
 }

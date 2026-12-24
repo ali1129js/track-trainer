@@ -101,6 +101,7 @@
   "quiz.done.advanced": "End of the path",
   "quiz.score": "{correct} out of {total} right.",
   "quiz.again": "Try the quiz again",
+  "quiz.copyResult": "Copy result",
   "quiz.missed.title": "Review missed prints",
   "quiz.missed.picked": "(you picked {name})",
   "quiz.missed.none": "No missed prints this round.",
