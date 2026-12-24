@@ -26,6 +26,22 @@ export function progressToMarkdown(progress: SavedProgress, lang: Lang): string 
   return [title, "", header, "| --- | ---: | ---: | ---: |", ...rows, ""].join("\n");
 }
 
+/** TT-26: file name of the downloaded progress Markdown. */
+export const PROGRESS_MARKDOWN_FILENAME = "track-trainer-progress.md";
+
+/** TT-26: saves the progress Markdown (same text as Copy as Markdown) as track-trainer-progress.md. */
+export function downloadProgressMarkdown(markdown: string): void {
+  const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = PROGRESS_MARKDOWN_FILENAME;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 export async function copyProgressMarkdown(markdown: string): Promise<boolean> {
   if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
     return false;

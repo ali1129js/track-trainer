@@ -243,6 +243,8 @@
   "shortcuts.close": "Close this help",
   "shortcuts.closeButton": "Close",
   "home.backup.copyMarkdown": "Copy as Markdown",
+  "home.backup.downloadMarkdown": "Download .md",
+  "home.backup.mdDownloaded": "Progress downloaded as Markdown.",
   "home.backup.mdCopied": "Progress copied as Markdown.",
   "home.backup.mdCopyFailed": "Could not copy progress.",
   "list.search.label": "Search animals",

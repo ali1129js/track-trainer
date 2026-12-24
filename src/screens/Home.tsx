@@ -10,7 +10,11 @@ import {
   progressForLevel,
 } from "../lib/progress";
 import { progressToCsv } from "../lib/progressCsv";
-import { copyProgressMarkdown, progressToMarkdown } from "../lib/progressMarkdown";
+import {
+  copyProgressMarkdown,
+  downloadProgressMarkdown,
+  progressToMarkdown,
+} from "../lib/progressMarkdown";
 import type { Catalogue, LevelId } from "../lib/schema";
 
 interface Props {
@@ -65,6 +69,12 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
     setBackupStatus(t(ok ? "home.backup.mdCopied" : "home.backup.mdCopyFailed"));
   }
 
+  function handleDownloadMarkdown() {
+    // Same text as Copy as Markdown, in the current language.
+    downloadProgressMarkdown(progressToMarkdown(loadProgress(), lang));
+    setBackupStatus(t("home.backup.mdDownloaded"));
+  }
+
   async function handleImportChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -107,6 +117,9 @@ export function Home({ catalogue, levelId, onQuiz, onLookup, onBrowse, onMeasure
           </button>
           <button type="button" className="btn" onClick={() => void handleCopyMarkdown()}>
             {t("home.backup.copyMarkdown")}
+          </button>
+          <button type="button" className="btn" onClick={handleDownloadMarkdown}>
+            {t("home.backup.downloadMarkdown")}
           </button>
           <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
             {t("home.backup.import")}

@@ -243,6 +243,8 @@
   "shortcuts.close": "Diese Hilfe schließen",
   "shortcuts.closeButton": "Schließen",
   "home.backup.copyMarkdown": "Als Markdown kopieren",
+  "home.backup.downloadMarkdown": "Als .md herunterladen",
+  "home.backup.mdDownloaded": "Fortschritt als Markdown heruntergeladen.",
   "home.backup.mdCopied": "Fortschritt als Markdown kopiert.",
   "home.backup.mdCopyFailed": "Fortschritt konnte nicht kopiert werden.",
   "list.search.label": "Tiere suchen",
