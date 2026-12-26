@@ -244,6 +244,8 @@
   "shortcuts.next": "Nach der Antwort zur nächsten Frage",
   "shortcuts.help": "Diese Hilfe öffnen oder schließen",
   "shortcuts.close": "Diese Hilfe schließen",
+  "shortcuts.cardPrevious": "Vorheriges Tier auf der Tierkarte",
+  "shortcuts.cardNext": "Nächstes Tier auf der Tierkarte",
   "shortcuts.closeButton": "Schließen",
   "home.backup.copyMarkdown": "Als Markdown kopieren",
   "home.backup.downloadMarkdown": "Als .md herunterladen",

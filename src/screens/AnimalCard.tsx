@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TrailDiagram } from "../components/TrailDiagram";
 import { formatAnimalText } from "../lib/animalText";
 import { useI18n } from "../i18n/useI18n";
 import { findAnimal, requireAnimal } from "../lib/animals";
 import { isAnimalInLevel } from "../lib/levels";
 import { neighbouringAnimals } from "../lib/cardNav";
+import { cardArrowDirection } from "../lib/shortcuts";
 import type { Catalogue, LevelId } from "../lib/schema";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
@@ -26,10 +27,47 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
   const animal = requireAnimal(catalogue, animalId);
   const beginner = levelId === "beginner";
   const [copied, setCopied] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const openAnimalRef = useRef(onOpenAnimal);
+  useEffect(() => {
+    openAnimalRef.current = onOpenAnimal;
+  }, [onOpenAnimal]);
+  // TT-29: set when Previous/Next (button or arrow key) changes the animal, so focus
+  // moves to the new card heading once it renders.
+  const focusHeadingOnChange = useRef(false);
+
+  useEffect(() => {
+    if (!focusHeadingOnChange.current) return;
+    focusHeadingOnChange.current = false;
+    headingRef.current?.focus();
+  }, [animalId]);
+
   const lookalikes = animal.lookalikeIds.filter((id) => isAnimalInLevel(catalogue, levelId, id));
   const neighbours = neighbouringAnimals(catalogue, levelId, animalId);
   const previousAnimal = neighbours ? findAnimal(catalogue, neighbours.previous) : undefined;
   const nextAnimal = neighbours ? findAnimal(catalogue, neighbours.next) : undefined;
+
+  const previousId = neighbours?.previous;
+  const nextId = neighbours?.next;
+
+  function openNeighbour(id: string): void {
+    focusHeadingOnChange.current = true;
+    openAnimalRef.current(id);
+  }
+
+  useEffect(() => {
+    if (previousId === undefined || nextId === undefined) return;
+    const onKey = (event: KeyboardEvent) => {
+      const shortcutsOpen = document.querySelector("[data-shortcuts]") !== null;
+      const direction = cardArrowDirection(event, shortcutsOpen);
+      if (!direction) return;
+      event.preventDefault();
+      focusHeadingOnChange.current = true;
+      openAnimalRef.current(direction === "previous" ? previousId : nextId);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previousId, nextId]);
 
   async function handleCopy() {
     try {
@@ -51,7 +89,7 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
               : t("card.eyebrowFallback")
             : animal.scientificName}
         </p>
-        <h2 id="card-heading">
+        <h2 id="card-heading" ref={headingRef} tabIndex={-1}>
           {animal.commonName}{" "}
           {beginner || animal.germanName === animal.commonName ? null : (
             <span className="de">({animal.germanName})</span>
@@ -156,12 +194,16 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         ) : null}
         {neighbours && previousAnimal && nextAnimal ? (
           <nav className="row wrap card-nav no-print" aria-label={t("card.nav.label")}>
-            <button type="button" className="btn" onClick={() => onOpenAnimal(neighbours.previous)}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => openNeighbour(neighbours.previous)}
+            >
               <span aria-hidden="true">← </span>
               {t("card.nav.previous")}
               <span className="muted">: {previousAnimal.commonName}</span>
             </button>
-            <button type="button" className="btn" onClick={() => onOpenAnimal(neighbours.next)}>
+            <button type="button" className="btn" onClick={() => openNeighbour(neighbours.next)}>
               {t("card.nav.next")}
               <span className="muted">: {nextAnimal.commonName}</span>
               <span aria-hidden="true"> →</span>

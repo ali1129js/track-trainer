@@ -244,6 +244,8 @@
   "shortcuts.next": "Next question after answering",
   "shortcuts.help": "Open or close this help",
   "shortcuts.close": "Close this help",
+  "shortcuts.cardPrevious": "Previous animal on the animal card",
+  "shortcuts.cardNext": "Next animal on the animal card",
   "shortcuts.closeButton": "Close",
   "home.backup.copyMarkdown": "Copy as Markdown",
   "home.backup.downloadMarkdown": "Download .md",
