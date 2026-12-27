@@ -862,3 +862,35 @@ a {
 .missed-none {
   margin-top: 1rem;
 }
+
+/* TT-31: side-by-side comparison with a lookalike. */
+.lookalike-compare {
+  min-width: 0;
+  margin-block: var(--space-4);
+}
+.lookalike-compare select {
+  max-width: 100%;
+  justify-self: start;
+}
+.lookalike-compare-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lookalike-compare-table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+.lookalike-compare-table caption {
+  padding-bottom: var(--space-2);
+  font-weight: 700;
+  text-align: left;
+}
+.lookalike-compare-table th,
+.lookalike-compare-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-strong);
+  vertical-align: top;
+  text-align: left;
+}

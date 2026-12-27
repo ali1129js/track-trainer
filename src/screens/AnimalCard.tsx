@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { TrailDiagram } from "../components/TrailDiagram";
 import { formatAnimalText } from "../lib/animalText";
 import { useI18n } from "../i18n/useI18n";
@@ -6,7 +6,7 @@ import { findAnimal, requireAnimal } from "../lib/animals";
 import { isAnimalInLevel } from "../lib/levels";
 import { neighbouringAnimals } from "../lib/cardNav";
 import { cardArrowDirection } from "../lib/shortcuts";
-import type { Catalogue, LevelId } from "../lib/schema";
+import type { Animal, Catalogue, LevelId } from "../lib/schema";
 import { CluePills } from "../components/CluePills";
 import { TrackDiagram } from "../components/TrackDiagram";
 import { TrackImage } from "../components/TrackImage";
@@ -192,6 +192,15 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
             </ul>
           </>
         ) : null}
+        {lookalikes.length > 0 ? (
+          <LookalikeComparison
+            key={animalId + ":" + levelId}
+            catalogue={catalogue}
+            animal={animal}
+            lookalikes={lookalikes}
+            beginner={beginner}
+          />
+        ) : null}
         {neighbours && previousAnimal && nextAnimal ? (
           <nav className="row wrap card-nav no-print" aria-label={t("card.nav.label")}>
             <button
@@ -226,5 +235,140 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         </div>
       </section>
     </article>
+  );
+}
+
+/** TT-31: temporary side-by-side comparison. Nothing here is saved or counted as progress. */
+function LookalikeComparison({
+  catalogue,
+  animal,
+  lookalikes,
+  beginner,
+}: {
+  catalogue: Catalogue;
+  animal: Animal;
+  lookalikes: readonly string[];
+  beginner: boolean;
+}) {
+  const i18n = useI18n();
+  const { t } = i18n;
+  const selectId = useId();
+  const [selected, setSelected] = useState("");
+  const options = lookalikes.flatMap((id) => {
+    const other = findAnimal(catalogue, id);
+    return other ? [other] : [];
+  });
+  if (options.length === 0) return null;
+  const chosen = options.find((other) => other.id === selected);
+  const columns = chosen ? [animal, chosen] : [];
+
+  const diagram = {
+    label: t("card.compare.diagram"),
+    render: (a: Animal): ReactNode => <TrackDiagram animal={a} className="diagram compact" />,
+  };
+  const rows: { label: string; render: (a: Animal) => ReactNode }[] = beginner
+    ? [
+        diagram,
+        {
+          label: t("card.toesOrMarks"),
+          render: (a) =>
+            t("card.usually", {
+              what:
+                a.toes.lookup[0] === 2
+                  ? t("card.twoHoofMarks")
+                  : t("card.nToes", { n: a.toes.lookup[0] ?? "" }),
+            }),
+        },
+        { label: t("card.claws"), render: (a) => t(`card.clawsPlain.${a.claws.visible}`) },
+      ]
+    : [
+        diagram,
+        {
+          label: t("card.toes"),
+          render: (a) => (
+            <>
+              {t("card.toesCount", { front: a.toes.front, hind: a.toes.hind })} {a.toes.note}
+            </>
+          ),
+        },
+        {
+          label: t("card.claws"),
+          render: (a) => (
+            <>
+              {clawLabel(a.claws.visible, i18n)}. {a.claws.note}
+            </>
+          ),
+        },
+        {
+          label: t("card.width"),
+          render: (a) => (
+            <>
+              {a.widthCm.min}–{a.widthCm.max} cm. {a.widthCm.typical}
+            </>
+          ),
+        },
+        {
+          label: t("card.gait"),
+          render: (a) => (
+            <>
+              {t("card.gaitTypically", {
+                gaitInline: t(`gait.${a.gait.typical}.inline`),
+                gait: gaitLabel(a.gait.typical, i18n),
+              })}{" "}
+              {a.gait.note}
+            </>
+          ),
+        },
+      ];
+
+  const caption = chosen
+    ? t("card.compare.caption", { list: animal.commonName + " / " + chosen.commonName })
+    : "";
+  return (
+    <div className="lookalike-compare">
+      <div className="field">
+        <label htmlFor={selectId}>{t("card.compare.label")}</label>
+        <select
+          id={selectId}
+          className="theme-select"
+          value={chosen?.id ?? ""}
+          onChange={(event) => setSelected(event.target.value)}
+        >
+          <option value="">{t("card.compare.none")}</option>
+          {options.map((other) => (
+            <option key={other.id} value={other.id}>
+              {other.commonName}
+            </option>
+          ))}
+        </select>
+      </div>
+      {chosen ? (
+        <div className="lookalike-compare-scroll" role="region" aria-label={caption} tabIndex={0}>
+          <table className="lookalike-compare-table">
+            <caption>{caption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t("card.compare.feature")}</th>
+                {columns.map((a) => (
+                  <th scope="col" key={a.id}>
+                    {a.commonName}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {columns.map((a) => (
+                    <td key={a.id}>{row.render(a)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </div>
   );
 }
