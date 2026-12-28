@@ -52,10 +52,17 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
   const [choiceId, setChoiceId] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [answers, setAnswers] = useState<{ questionId: string; choiceId: string }[]>([]);
+  // TT-30: question ids of a "Missed prints practise" round, or null for a normal round.
+  // A practise round uses only the prints missed in the round it started from, and its
+  // result is shown for that round only: it never calls recordAttempt.
+  const [practiceIds, setPracticeIds] = useState<readonly string[] | null>(null);
+  const practising = practiceIds !== null;
+  const roundItems =
+    practiceIds === null ? items : items.filter((entry) => practiceIds.includes(entry.id));
 
-  const item = items[index];
-  const finished = phase === "question" && index >= items.length;
-  const score = scoreQuiz(items, answers);
+  const item = roundItems[index];
+  const finished = phase === "question" && index >= roundItems.length;
+  const score = scoreQuiz(roundItems, answers);
   const beginner = levelId === "beginner";
 
   const orderedChoices = item
@@ -105,12 +112,12 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
     setChoiceId(null);
     setShowHint(false);
     setIndex((n) => n + 1);
-    if (index + 1 === items.length) {
-      const nextScore = scoreQuiz(items, nextAnswers);
+    if (index + 1 === roundItems.length && !practising) {
+      const nextScore = scoreQuiz(roundItems, nextAnswers);
       recordAttempt({
         level: levelId,
         correct: nextScore.correct,
-        total: items.length,
+        total: roundItems.length,
       });
     }
   }
@@ -151,12 +158,12 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
         setChoiceId(null);
         setShowHint(false);
         setIndex((n) => n + 1);
-        if (index + 1 === items.length) {
-          const nextScore = scoreQuiz(items, nextAnswers);
+        if (index + 1 === roundItems.length && !practising) {
+          const nextScore = scoreQuiz(roundItems, nextAnswers);
           recordAttempt({
             level: levelId,
             correct: nextScore.correct,
-            total: items.length,
+            total: roundItems.length,
           });
         }
       }
@@ -164,10 +171,34 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [answers, catalogue, choiceId, finished, index, item, items, levelId, phase, seed]);
+  }, [
+    answers,
+    catalogue,
+    choiceId,
+    finished,
+    index,
+    item,
+    levelId,
+    phase,
+    practising,
+    roundItems,
+    seed,
+  ]);
 
   function restart(): void {
+    setPracticeIds(null);
     setPhase(level.introSteps.length > 0 ? "intro" : "question");
+    setIndex(0);
+    setChoiceId(null);
+    setShowHint(false);
+    setAnswers([]);
+  }
+
+  function practiseMissed(): void {
+    const missed = missedAnswers(score);
+    if (missed.length === 0) return;
+    setPracticeIds(missed.map((entry) => entry.questionId));
+    setPhase("question");
     setIndex(0);
     setChoiceId(null);
     setShowHint(false);
@@ -212,8 +243,8 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
   }
 
   if (finished || !item) {
-    const band = resultBand(score.correct, items.length);
-    const copy = formatResultCopy(level.result[band], score.correct, items.length);
+    const band = resultBand(score.correct, roundItems.length);
+    const copy = formatResultCopy(level.result[band], score.correct, roundItems.length);
     return (
       <section className="panel card-3d" aria-labelledby="quiz-done">
         <p className="eyebrow">{level.label}</p>
@@ -221,7 +252,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           {t(beginner ? "quiz.done.beginner" : "quiz.done.advanced")}
         </h2>
         <p className="score" data-testid="quiz-score">
-          {t("quiz.score", { correct: score.correct, total: items.length })}
+          {t("quiz.score", { correct: score.correct, total: roundItems.length })}
         </p>
         <p data-testid="quiz-result-copy">{copy}</p>
         <ProgressNote levelId={levelId} label={level.label} />
@@ -234,11 +265,21 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
           <button type="button" className="btn primary" onClick={restart}>
             {t("quiz.again")}
           </button>
+          {missedAnswers(score).length > 0 ? (
+            <button
+              type="button"
+              className="btn"
+              data-testid="quiz-missed-practise"
+              onClick={practiseMissed}
+            >
+              {t("quiz.missed.practise")}
+            </button>
+          ) : null}
           <ResultExportButtons
             input={() => ({
               levelLabel: level.label,
               correct: score.correct,
-              total: items.length,
+              total: roundItems.length,
               resultSentence: copy,
               missed: missedAnswers(score).flatMap((entry) => {
                 const animal = findAnimal(catalogue, entry.animalId);
@@ -280,7 +321,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="quiz-heading">
         <p className="eyebrow">
-          {t("quiz.eyebrow", { level: level.label, n: index + 1, total: items.length })}
+          {t("quiz.eyebrow", { level: level.label, n: index + 1, total: roundItems.length })}
         </p>
         <h2 id="quiz-heading" ref={headingRef} tabIndex={-1}>
           {item.prompt}
@@ -334,7 +375,7 @@ export function Quiz({ catalogue, levelId, seed = 1, onOpenAnimal, onHome }: Pro
             {beginner ? null : <CluePills animal={animal} />}
             <div className="row">
               <button type="button" className="btn primary" ref={nextBtnRef} onClick={advance}>
-                {t(index + 1 === items.length ? "quiz.seeScore" : "quiz.next")}
+                {t(index + 1 === roundItems.length ? "quiz.seeScore" : "quiz.next")}
               </button>
               <button type="button" className="btn" onClick={() => onOpenAnimal(animal.id)}>
                 {t("quiz.openCard", i18n.animal(animal))}

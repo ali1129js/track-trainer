@@ -106,6 +106,7 @@
   "quiz.resultMdDownloaded": "Quiz result downloaded as Markdown.",
   "quiz.missed.title": "Review missed prints",
   "quiz.missed.picked": "(you picked {name})",
+  "quiz.missed.practise": "Missed prints practise",
   "quiz.missed.none": "No missed prints this round.",
   "quiz.eyebrow": "{level} quiz {n} of {total}",
   "quiz.hint": "Hint",
