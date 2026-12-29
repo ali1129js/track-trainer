@@ -1,5 +1,5 @@
 import { TrailDiagram } from "../components/TrailDiagram";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/useI18n";
 import type { GaitPattern, LevelId, WidthBucket } from "../lib/schema";
 import type { Catalogue } from "../lib/schema";
@@ -22,12 +22,38 @@ interface Props {
   onOpenAnimal: (id: string) => void;
   onHome: () => void;
   onMeasure?: () => void;
+  /** Controlled clues, when the app keeps them while other screens are open. */
+  clues?: LookupClues;
+  onCluesChange?: (change: (current: LookupClues) => LookupClues) => void;
+  focusAnimalId?: string | null;
 }
 
-export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: Props) {
+export function Lookup({
+  catalogue,
+  levelId,
+  onOpenAnimal,
+  onHome,
+  onMeasure,
+  clues: controlledClues,
+  onCluesChange,
+  focusAnimalId = null,
+}: Props) {
   const i18n = useI18n();
   const { t } = i18n;
-  const [clues, setClues] = useState<LookupClues>(EMPTY_CLUES);
+  const [localClues, setLocalClues] = useState<LookupClues>(EMPTY_CLUES);
+  const clues = controlledClues ?? localClues;
+  const setClues = onCluesChange ?? setLocalClues;
+  const resultsRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (focusAnimalId === null) return;
+    const buttons = resultsRef.current?.querySelectorAll<HTMLButtonElement>(
+      "button[data-lookup-animal]",
+    );
+    Array.from(buttons ?? [])
+      .find((button) => button.dataset.lookupAnimal === focusAnimalId)
+      ?.focus();
+  }, [focusAnimalId]);
   const beginner = levelId === "beginner";
   const scoped = scopedCatalogue(catalogue, levelId);
   const result = narrowCatalogue(scoped, clues, i18n);
@@ -183,7 +209,7 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
           )}
         </div>
         <div className="row no-print">
-          <button type="button" className="btn" onClick={() => setClues(EMPTY_CLUES)}>
+          <button type="button" className="btn" onClick={() => setClues(() => EMPTY_CLUES)}>
             {t("lookup.clear")}
           </button>
           <button type="button" className="btn" onClick={() => window.print()}>
@@ -209,12 +235,13 @@ export function Lookup({ catalogue, levelId, onOpenAnimal, onHome, onMeasure }: 
         {result.candidates.length === 0 ? (
           <p>{t(`lookup.noMatch.${mode}`)}</p>
         ) : (
-          <ul className="card-grid">
+          <ul className="card-grid" ref={resultsRef}>
             {result.candidates.map((row) => (
               <li key={row.animal.id}>
                 <button
                   type="button"
                   className="mini-card card-3d"
+                  data-lookup-animal={row.animal.id}
                   onClick={() => onOpenAnimal(row.animal.id)}
                 >
                   <TrackDiagram animal={row.animal} className="diagram compact" />

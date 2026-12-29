@@ -19,9 +19,17 @@ interface Props {
   levelId: LevelId;
   onOpenAnimal: (id: string) => void;
   onBack: () => void;
+  backToLookup?: boolean;
 }
 
-export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack }: Props) {
+export function AnimalCard({
+  catalogue,
+  animalId,
+  levelId,
+  onOpenAnimal,
+  onBack,
+  backToLookup = false,
+}: Props) {
   const i18n = useI18n();
   const { t } = i18n;
   const animal = requireAnimal(catalogue, animalId);
@@ -221,7 +229,7 @@ export function AnimalCard({ catalogue, animalId, levelId, onOpenAnimal, onBack 
         ) : null}
         <div className="row no-print">
           <button type="button" className="btn" onClick={onBack}>
-            {t("common.back")}
+            {t(backToLookup ? "card.backToLookup" : "common.back")}
           </button>
           <button type="button" className="btn" onClick={() => void handleCopy()}>
             {copied ? t("common.copied") : t("common.copy")}

@@ -8,6 +8,8 @@ import type { Lang } from "./i18n/lang";
 import { createI18n } from "./i18n/strings";
 import { loadCatalogue } from "./lib/animals";
 import { isAnimalInLevel } from "./lib/levels";
+import { EMPTY_CLUES } from "./lib/lookup";
+import type { LookupClues } from "./lib/lookup";
 import {
   loadLevel,
   loadMotion,
@@ -57,6 +59,10 @@ export function App() {
   const [listQuery, setListQuery] = useState<string>(() =>
     typeof window === "undefined" ? "" : readListQuery(window.location.search),
   );
+  // TT-32: lookup clues and the return path live only in memory.
+  const [lookupClues, setLookupClues] = useState<LookupClues>(EMPTY_CLUES);
+  const [lookupAnimal, setLookupAnimal] = useState<string | null>(null);
+  const [lookupFocus, setLookupFocus] = useState<string | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const helpOpenerRef = useRef<HTMLElement | null>(null);
   const helpCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -108,9 +114,19 @@ export function App() {
     [baseCatalogue],
   );
 
+  function clearLookup(): void {
+    setLookupClues(EMPTY_CLUES);
+    setLookupAnimal(null);
+    setLookupFocus(null);
+  }
+
   useEffect(() => {
+    // A direct link in the browser starts an independent view.
     const onHash = () => {
       const next = parseHash(window.location.hash);
+      setLookupClues(EMPTY_CLUES);
+      setLookupAnimal(null);
+      setLookupFocus(null);
       setView(next);
       window.history.replaceState(
         null,
@@ -120,6 +136,9 @@ export function App() {
       if (next.name !== "list") setListQuery("");
     };
     const onPopState = () => {
+      setLookupClues(EMPTY_CLUES);
+      setLookupAnimal(null);
+      setLookupFocus(null);
       setView(resolveInitialView(window.location.search, window.location.hash));
       setListQuery(readListQuery(window.location.search));
     };
@@ -155,6 +174,8 @@ export function App() {
       buildViewUrl(window.location.pathname, window.location.search, next),
     );
     setView(next);
+    setLookupFocus(null);
+    if (next.name === "home" || next.name === "quiz" || next.name === "list") clearLookup();
     if (next.name !== "list") setListQuery("");
   }
 
@@ -173,6 +194,7 @@ export function App() {
   }
 
   function changeLevel(next: LevelId): void {
+    if (next !== level) clearLookup();
     setLevel(next);
     saveLevel(next);
     if (view.name === "card" && catalogue && !isAnimalInLevel(catalogue, next, view.id)) {
@@ -295,8 +317,14 @@ export function App() {
                 key={level}
                 catalogue={catalogue}
                 levelId={level}
+                clues={lookupClues}
+                onCluesChange={setLookupClues}
+                focusAnimalId={lookupFocus}
                 onHome={() => go({ name: "home" })}
-                onOpenAnimal={(id) => go({ name: "card", id })}
+                onOpenAnimal={(id) => {
+                  go({ name: "card", id });
+                  setLookupAnimal(id);
+                }}
                 onMeasure={() => go({ name: "measure" })}
               />
             ) : view.name === "measure" ? (
@@ -320,7 +348,15 @@ export function App() {
                   catalogue={catalogue}
                   animalId={view.id}
                   levelId={level}
-                  onBack={() => go({ name: "list" })}
+                  backToLookup={lookupAnimal !== null}
+                  onBack={() => {
+                    if (lookupAnimal !== null) {
+                      go({ name: "lookup" });
+                      setLookupFocus(lookupAnimal);
+                    } else {
+                      go({ name: "list" });
+                    }
+                  }}
                   onOpenAnimal={(id) => go({ name: "card", id })}
                 />
               ) : (
