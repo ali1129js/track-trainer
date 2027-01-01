@@ -8,6 +8,8 @@ import type { Lang } from "./i18n/lang";
 import { createI18n } from "./i18n/strings";
 import { loadCatalogue } from "./lib/animals";
 import { isAnimalInLevel } from "./lib/levels";
+import { widthForMeasurement } from "./lib/measure";
+import type { CarriedMeasurement } from "./lib/measure";
 import { EMPTY_CLUES } from "./lib/lookup";
 import type { LookupClues } from "./lib/lookup";
 import {
@@ -329,7 +331,16 @@ export function App() {
               />
             ) : view.name === "measure" ? (
               <Measure
-                onLookup={() => go({ name: "lookup" })}
+                onLookup={(measurement?: CarriedMeasurement) => {
+                  if (measurement) {
+                    setLookupClues((current) => ({
+                      ...current,
+                      width: widthForMeasurement(measurement),
+                      measurement,
+                    }));
+                  }
+                  go({ name: "lookup" });
+                }}
                 onHome={() => go({ name: "home" })}
               />
             ) : view.name === "list" ? (

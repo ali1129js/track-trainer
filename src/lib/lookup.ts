@@ -1,3 +1,4 @@
+import type { CarriedMeasurement } from "./measure";
 import { ENGLISH } from "../i18n/strings";
 import type { I18n } from "../i18n/strings";
 import type { Animal, Catalogue, GaitPattern, WidthBucket } from "./schema";
@@ -15,6 +16,8 @@ export interface LookupClues {
   width: WidthBucket | Unsure | null;
   gait: GaitPattern | Unsure | null;
   kind: PrintKind | Unsure | null;
+  /** TT-33: the measurement carried into this lookup, kept only in memory. */
+  measurement?: CarriedMeasurement;
 }
 
 export const EMPTY_CLUES: LookupClues = {

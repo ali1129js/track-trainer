@@ -4,24 +4,38 @@ import { widthLabel } from "../lib/lookup";
 import {
   CARD_MM,
   REFERENCES,
+  carriedMeasurement,
   distance,
   estimateWidth,
   loadRuler,
   pxPerMmFromCard,
   referenceMm,
   saveRuler,
+  type CarriedMeasurement,
   type Estimate,
   type Point,
   type ReferenceId,
 } from "../lib/measure";
 
 interface Props {
-  onLookup: () => void;
+  onLookup: (measurement?: CarriedMeasurement) => void;
   onHome: () => void;
 }
 
+type ReportMeasurement = (source: CarriedMeasurement["source"], estimate: Estimate | null) => void;
+
 export function Measure({ onLookup, onHome }: Props) {
   const { t } = useI18n();
+  // Valid measurements in the order they were completed; the last one is the most recent.
+  const [recent, setRecent] = useState<CarriedMeasurement[]>([]);
+  const latest = recent.at(-1);
+  const report: ReportMeasurement = (source, estimate) => {
+    const measurement = estimate ? carriedMeasurement(estimate, source) : null;
+    setRecent((previous) => {
+      const others = previous.filter((item) => item.source !== source);
+      return measurement ? [...others, measurement] : others;
+    });
+  };
   return (
     <div className="stack">
       <section className="panel card-3d" aria-labelledby="measure-heading">
@@ -30,12 +44,16 @@ export function Measure({ onLookup, onHome }: Props) {
         <p>{t("measure.intro")}</p>
         <p className="muted">{t("measure.privacy")}</p>
       </section>
-      <PhotoMeasure onLookup={onLookup} />
-      <ManualMeasure />
+      <PhotoMeasure onLookup={onLookup} onReport={report} />
+      <ManualMeasure onLookup={onLookup} onReport={report} />
       <ScreenRuler />
       <div className="row">
-        <button type="button" className="btn" onClick={onLookup}>
-          {t("measure.useInLookup")}
+        <button
+          type="button"
+          className="btn"
+          onClick={() => (latest ? onLookup(latest) : onLookup())}
+        >
+          {t(latest ? "measure.useInLookup" : "measure.openLookup")}
         </button>
         <button type="button" className="btn" onClick={onHome}>
           {t("measure.backToStart")}
@@ -104,7 +122,13 @@ export function EstimateText({ estimate }: { estimate: Estimate }) {
   );
 }
 
-function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
+function PhotoMeasure({
+  onLookup,
+  onReport,
+}: {
+  onLookup: (measurement?: CarriedMeasurement) => void;
+  onReport: ReportMeasurement;
+}) {
   const { t } = useI18n();
   const ids = useId();
   const [url, setUrl] = useState<string | null>(null);
@@ -119,11 +143,32 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
     };
   }, [url]);
 
+  // Tap error: about 1 % of the image width, at least 2 px. A rough but honest allowance.
+  function photoEstimate(
+    marks: Point[],
+    ref: ReferenceId,
+    imageSize: { w: number; h: number } | null,
+  ): Estimate {
+    const [a, b, c, d] = marks;
+    return estimateWidth({
+      referenceLength: a && b ? distance(a, b) : null,
+      referenceMm: referenceMm(ref),
+      printLength: c && d ? distance(c, d) : null,
+      pointError: Math.max(2, (imageSize?.w ?? 0) / 100),
+    });
+  }
+
+  function changePoints(next: Point[]): void {
+    setPoints(next);
+    onReport("photo", photoEstimate(next, reference, size));
+  }
+
   function pick(file: File | undefined): void {
     if (!file) return;
     setUrl(URL.createObjectURL(file));
     setPoints([]);
     setSize(null);
+    onReport("photo", null);
   }
 
   function tap(event: MouseEvent<HTMLImageElement>): void {
@@ -132,18 +177,12 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
     const rect = img.getBoundingClientRect();
     const scale = rect.width > 0 ? (img.naturalWidth || rect.width) / rect.width : 1;
     const p = { x: (event.clientX - rect.left) * scale, y: (event.clientY - rect.top) * scale };
-    setPoints((prev) => [...prev, p]);
+    changePoints([...points, p]);
   }
 
   const [a, b, c, d] = points;
-  // Tap error: about 1 % of the image width, at least 2 px. A rough but honest allowance.
-  const tapError = Math.max(2, (size?.w ?? 0) / 100);
-  const estimate = estimateWidth({
-    referenceLength: a && b ? distance(a, b) : null,
-    referenceMm: referenceMm(reference),
-    printLength: c && d ? distance(c, d) : null,
-    pointError: tapError,
-  });
+  const estimate = photoEstimate(points, reference, size);
+  const measurement = carriedMeasurement(estimate, "photo");
 
   return (
     <section className="panel card-3d" aria-labelledby={`${ids}-photo`}>
@@ -159,7 +198,14 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
             onChange={(e) => pick(e.target.files?.[0])}
           />
         </div>
-        <ReferencePicker id={`${ids}-ref`} value={reference} onChange={setReference} />
+        <ReferencePicker
+          id={`${ids}-ref`}
+          value={reference}
+          onChange={(next) => {
+            setReference(next);
+            onReport("photo", photoEstimate(points, next, size));
+          }}
+        />
       </div>
       {url ? (
         <>
@@ -177,9 +223,15 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
               src={url}
               alt={t("measure.photo.alt")}
               onClick={tap}
-              onLoad={(e) =>
-                setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })
-              }
+              onLoad={(e) => {
+                const next = {
+                  w: e.currentTarget.naturalWidth,
+                  h: e.currentTarget.naturalHeight,
+                };
+                setSize(next);
+                if (estimate.kind === "estimate")
+                  onReport("photo", photoEstimate(points, reference, next));
+              }}
             />
             {size ? (
               <svg
@@ -202,18 +254,18 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
             <button
               type="button"
               className="btn"
-              onClick={() => setPoints((prev) => prev.slice(0, -1))}
+              onClick={() => changePoints(points.slice(0, -1))}
               disabled={points.length === 0}
             >
               {t("measure.photo.undo")}
             </button>
-            <button type="button" className="btn" onClick={() => setPoints([])}>
+            <button type="button" className="btn" onClick={() => changePoints([])}>
               {t("measure.photo.again")}
             </button>
           </div>
           <EstimateText estimate={estimate} />
-          {estimate.kind === "estimate" ? (
-            <button type="button" className="btn primary" onClick={onLookup}>
+          {measurement ? (
+            <button type="button" className="btn primary" onClick={() => onLookup(measurement)}>
               {t("measure.photo.narrow")}
             </button>
           ) : null}
@@ -225,7 +277,13 @@ function PhotoMeasure({ onLookup }: { onLookup: () => void }) {
   );
 }
 
-function ManualMeasure() {
+function ManualMeasure({
+  onLookup,
+  onReport,
+}: {
+  onLookup: (measurement?: CarriedMeasurement) => void;
+  onReport: ReportMeasurement;
+}) {
   const { t } = useI18n();
   const ids = useId();
   const [reference, setReference] = useState<ReferenceId>("coin-2e");
@@ -235,27 +293,40 @@ function ManualMeasure() {
     const n = Number(text.replace(",", "."));
     return text.trim() === "" || !Number.isFinite(n) ? null : n;
   };
-  const estimate = estimateWidth({
-    referenceLength: toNumber(refText),
-    referenceMm: referenceMm(reference),
-    printLength: toNumber(printText),
-    // A ruler held on a screen or a printed photo reads to about half a millimetre.
-    pointError: 0.5,
-  });
+  const manualEstimate = (ref: ReferenceId, refValue: string, printValue: string) =>
+    estimateWidth({
+      referenceLength: toNumber(refValue),
+      referenceMm: referenceMm(ref),
+      printLength: toNumber(printValue),
+      // A ruler held on a screen or a printed photo reads to about half a millimetre.
+      pointError: 0.5,
+    });
+  const estimate = manualEstimate(reference, refText, printText);
+  const measurement = carriedMeasurement(estimate, "manual");
 
   return (
     <section className="panel card-3d" aria-labelledby={`${ids}-manual`}>
       <h3 id={`${ids}-manual`}>{t("measure.manual.heading")}</h3>
       <p>{t("measure.manual.body")}</p>
       <div className="measure-controls">
-        <ReferencePicker id={`${ids}-ref`} value={reference} onChange={setReference} />
+        <ReferencePicker
+          id={`${ids}-ref`}
+          value={reference}
+          onChange={(next) => {
+            setReference(next);
+            onReport("manual", manualEstimate(next, refText, printText));
+          }}
+        />
         <div className="field">
           <label htmlFor={`${ids}-reflen`}>{t("measure.manual.refLen")}</label>
           <input
             id={`${ids}-reflen`}
             inputMode="decimal"
             value={refText}
-            onChange={(e) => setRefText(e.target.value)}
+            onChange={(e) => {
+              setRefText(e.target.value);
+              onReport("manual", manualEstimate(reference, e.target.value, printText));
+            }}
           />
         </div>
         <div className="field">
@@ -264,11 +335,21 @@ function ManualMeasure() {
             id={`${ids}-printlen`}
             inputMode="decimal"
             value={printText}
-            onChange={(e) => setPrintText(e.target.value)}
+            onChange={(e) => {
+              setPrintText(e.target.value);
+              onReport("manual", manualEstimate(reference, refText, e.target.value));
+            }}
           />
         </div>
       </div>
       <EstimateText estimate={estimate} />
+      {measurement ? (
+        <div className="row">
+          <button type="button" className="btn primary" onClick={() => onLookup(measurement)}>
+            {t("measure.manual.useWidth")}
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

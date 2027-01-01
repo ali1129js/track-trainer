@@ -160,3 +160,31 @@ export function saveRuler(pxPerMm: number, now: Date = new Date()): RulerV1 | nu
     return null;
   }
 }
+
+export interface CarriedMeasurement {
+  source: "photo" | "manual";
+  cm: number;
+  lowCm: number;
+  highCm: number;
+  buckets: WidthBucket[];
+}
+
+export function carriedMeasurement(
+  estimate: Estimate,
+  source: CarriedMeasurement["source"],
+): CarriedMeasurement | null {
+  if (estimate.kind !== "estimate") return null;
+  return {
+    source,
+    cm: estimate.cm,
+    lowCm: estimate.lowCm,
+    highCm: estimate.highCm,
+    buckets: [...estimate.buckets],
+  };
+}
+
+/** Use a bucket only when the whole measured range fits into it. */
+export function widthForMeasurement(measurement: CarriedMeasurement): WidthBucket | "unsure" {
+  const buckets = measurement.buckets;
+  return buckets.length === 1 && buckets[0] ? buckets[0] : "unsure";
+}

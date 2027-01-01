@@ -155,7 +155,7 @@ describe("TT-32 return to the lookup with the same clues", () => {
     const before = await chooseClues();
     await u.click(screen.getByRole("button", { name: en("lookup.measureLink") }));
     expect(window.location.hash).toBe("#/measure");
-    await u.click(screen.getByRole("button", { name: en("measure.useInLookup") }));
+    await u.click(screen.getByRole("button", { name: en("measure.openLookup") }));
     expect(window.location.hash).toBe("#/lookup");
     expect(clue("lookup.q.toes", "4")).toHaveAttribute("aria-pressed", "true");
     expect(clue("lookup.q.claws", "Yes")).toHaveAttribute("aria-pressed", "true");
